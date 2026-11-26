@@ -1,8 +1,9 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, MessageCircle, Rss } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Rss, Search } from 'lucide-react';
 import Toc from '../content/Toc';
 import SidebarUserCard from './SidebarUserCard';
+import { openSearch } from '../../lib/search';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
@@ -49,7 +50,7 @@ export default function SiteSidebar({
     widgets,
     toc = [],
     tocTitle = '',
-    modules = ['toc', 'user-card', 'site-card', 'recent-posts', 'categories', 'tags'],
+    modules = ['search', 'toc', 'user-card', 'site-card', 'recent-posts', 'categories', 'tags'],
     api,
 }: Props) {
     const { stats, recent, categories, tags } = widgets;
@@ -61,6 +62,37 @@ export default function SiteSidebar({
     ];
 
     const panels: Record<string, ReactNode> = {
+        search: (
+            <Panel title="搜索">
+                <button
+                    type="button"
+                    className="flex w-full items-center gap-2 rounded-[8px] border border-line bg-surface-2 px-3 py-2 text-left text-[12px] text-ink-faint transition-colors hover:border-brand hover:text-brand"
+                    onClick={() => openSearch()}
+                >
+                    <Search className="size-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="min-w-0 flex-1 truncate">搜索文章、圈子与页面…</span>
+                </button>
+            </Panel>
+        ),
+        stats: (
+            <Panel title="站点统计" aside={<span>实时</span>}>
+                <dl className="grid grid-cols-2 gap-2">
+                    {counters.map((counter) => (
+                        <div
+                            key={counter.label}
+                            className="grid min-w-0 gap-0.5 rounded-[8px] border border-line bg-surface-2 px-2.5 py-2"
+                        >
+                            <dt className="truncate text-[11px] leading-4 text-ink-faint">
+                                {counter.label}
+                            </dt>
+                            <dd className="text-[16px] font-semibold leading-5 text-ink">
+                                {counter.value}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </Panel>
+        ),
         toc:
             toc.length > 0 ? (
                 <Panel title={tocTitle || '本页目录'}>

@@ -88,9 +88,11 @@ return [
                 'placeholder' => '选择侧栏模块…',
                 'reorder' => ['drag', 'buttons'],
                 'options' => [
+                    'search' => ['label' => '搜索框'],
                     'toc' => ['label' => '文章目录'],
                     'user-card' => ['label' => '用户信息'],
                     'site-card' => ['label' => '站点卡片'],
+                    'stats' => ['label' => '站点统计'],
                     'recent-posts' => ['label' => '最新文章'],
                     'categories' => ['label' => '文章分类'],
                     'tags' => ['label' => '热门标签'],

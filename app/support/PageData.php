@@ -34,7 +34,16 @@ final class PageData
 
     private const LAYOUT_MODULES = ['reading-progress', 'header', 'main', 'footer', 'action-rail'];
 
-    private const SIDEBAR_MODULES = ['toc', 'user-card', 'site-card', 'recent-posts', 'categories', 'tags'];
+    private const SIDEBAR_MODULES = [
+        'search',
+        'toc',
+        'user-card',
+        'site-card',
+        'stats',
+        'recent-posts',
+        'categories',
+        'tags',
+    ];
 
     private const SIDEBAR_PAGES = ['home', 'archive', 'post', 'page'];
 

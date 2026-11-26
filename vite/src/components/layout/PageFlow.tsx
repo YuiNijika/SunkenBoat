@@ -1,4 +1,6 @@
+import { Fragment } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { splitSegments } from '../../lib/segments';
 
 export interface PageFlowItem {
     key: string;
@@ -13,10 +15,15 @@ export interface PageFlowItem {
 interface Props {
     items: PageFlowItem[];
     extra?: ReactNode;
-    sidebar?: ReactNode;
+    sidebar?: PageFlowSidebar;
     sidebarPosition: 'left' | 'right';
     sidebarSticky: boolean;
     topPadding: boolean;
+}
+
+export interface PageFlowSidebar {
+    modules: string[];
+    render: (modules: string[]) => ReactNode;
 }
 
 interface FlowEntry {
@@ -88,16 +95,20 @@ export default function PageFlow({
 
         return acc;
     }, []);
-    const firstGroupRow = groupRows.length > 0 ? groupRows[0] : -1;
-    const lastGroupRow = groupRows.length > 0 ? groupRows[groupRows.length - 1] : -1;
-
-    const hasHalfBlock = items.some((item) => item.width === 'half');
-    const hasMidWideBlock = rows.some(
-        (row, index) =>
-            row.kind === 'wide' && index > firstGroupRow && index < lastGroupRow
-    );
-    const hasSidebar =
-        Boolean(sidebar) && !hasHalfBlock && !hasMidWideBlock && firstGroupRow >= 0;
+    const sidebarConfig =
+        sidebar && sidebar.modules.length > 0 ? sidebar : undefined;
+    const hasSidebar = Boolean(sidebarConfig) && groupRows.length > 0;
+    const sidebarModules =
+        sidebarConfig && hasSidebar
+            ? splitSegments(sidebarConfig.modules, groupRows.length)
+            : [];
+    const sidebarByRow = new Map<number, string[]>();
+    groupRows.forEach((rowIndex, index) => {
+        const modules = sidebarModules[index] ?? [];
+        if (modules.length > 0) {
+            sidebarByRow.set(rowIndex, modules);
+        }
+    });
 
     const classes = [
         'page-flow',
@@ -110,64 +121,74 @@ export default function PageFlow({
 
     return (
         <div className={classes}>
-            {rows.map((row, rowIndex) =>
-                row.kind === 'wide' ? (
-                    <div
-                        key={`${row.item.key}-${row.index}`}
-                        className={`page-flow-row page-flow-wide page-flow-${row.item.width}`}
-                        data-block={row.item.type}
-                        data-block-index={row.item.settingsIndex}
-                        style={{ gridRow: rowIndex + 1 }}
-                    >
-                        <div className="page-flow-bleed" style={row.item.style}>
-                            <div
-                                className={
-                                    row.item.width === 'full'
-                                        ? 'page-wide-full'
-                                        : 'page-wide-half'
-                                }
-                            >
-                                {row.item.content}
+            {rows.map((row, rowIndex) => {
+                if (row.kind === 'wide') {
+                    return (
+                        <div
+                            key={`${row.item.key}-${row.index}`}
+                            className={`page-flow-row page-flow-wide page-flow-${row.item.width}`}
+                            data-block={row.item.type}
+                            data-block-index={row.item.settingsIndex}
+                            style={{ gridRow: rowIndex + 1 }}
+                        >
+                            <div className="page-flow-bleed" style={row.item.style}>
+                                <div
+                                    className={
+                                        row.item.width === 'full'
+                                            ? 'page-wide-full'
+                                            : 'page-wide-half'
+                                    }
+                                >
+                                    {row.item.content}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ) : (
-                    <div
-                        key={`group-${rowIndex}`}
-                        className="page-flow-row page-flow-group"
-                        style={{ gridRow: rowIndex + 1 }}
-                    >
-                        <div className="page-flow-stack">
-                            {row.entries.map((entry) =>
-                                entry.animate ? (
-                                    <div
-                                        key={entry.key}
-                                        data-block={entry.type}
-                                        data-block-index={entry.settingsIndex}
-                                        style={entry.style}
-                                    >
-                                        {entry.content}
-                                    </div>
-                                ) : (
-                                    <div key={entry.key} style={entry.style}>
-                                        {entry.content}
-                                    </div>
-                                )
-                            )}
+                    );
+                }
+
+                const segmentModules = sidebarByRow.get(rowIndex);
+                const segmentIndex = groupRows.indexOf(rowIndex);
+
+                return (
+                    <Fragment key={`group-${rowIndex}`}>
+                        <div
+                            className="page-flow-row page-flow-group"
+                            style={{ gridRow: rowIndex + 1 }}
+                        >
+                            <div className="page-flow-stack">
+                                {row.entries.map((entry) =>
+                                    entry.animate ? (
+                                        <div
+                                            key={entry.key}
+                                            data-block={entry.type}
+                                            data-block-index={entry.settingsIndex}
+                                            style={entry.style}
+                                        >
+                                            {entry.content}
+                                        </div>
+                                    ) : (
+                                        <div key={entry.key} style={entry.style}>
+                                            {entry.content}
+                                        </div>
+                                    )
+                                )}
+                            </div>
                         </div>
-                    </div>
-                )
-            )}
-            {hasSidebar ? (
-                <aside
-                    className="page-flow-sidebar"
-                    style={{
-                        gridRow: `${firstGroupRow + 1} / span ${lastGroupRow - firstGroupRow + 1}`,
-                    }}
-                >
-                    <div className={sidebarSticky ? 'sidebar-sticky' : ''}>{sidebar}</div>
-                </aside>
-            ) : null}
+                        {segmentModules ? (
+                            <aside
+                                className="page-flow-sidebar"
+                                data-sidebar-segment={segmentIndex + 1}
+                                aria-label={`侧栏第 ${segmentIndex + 1} 段`}
+                                style={{ gridRow: rowIndex + 1 }}
+                            >
+                                <div className={sidebarSticky ? 'sidebar-sticky' : ''}>
+                                    {sidebarConfig?.render(segmentModules)}
+                                </div>
+                            </aside>
+                        ) : null}
+                    </Fragment>
+                );
+            })}
         </div>
     );
 }

@@ -281,16 +281,21 @@ function SiteApp({ data, appStyle }: { data: PageData; appStyle: CSSProperties }
                 userCenter={data.theme.userCenter}
             />
         ) : null;
-    const sidebarNode = twoColumn ? (
-        <SiteSidebar
-            site={sidebarSite}
-            widgets={widgets}
-            toc={toc}
-            tocTitle={prose?.tocTitle ?? ''}
-            modules={data.theme.sidebarModules}
-            api={data.api?.user}
-        />
-    ) : null;
+    const sidebarSpec = twoColumn
+        ? {
+              modules: data.theme.sidebarModules,
+              render: (modules: string[]) => (
+                  <SiteSidebar
+                      site={sidebarSite}
+                      widgets={widgets}
+                      toc={toc}
+                      tocTitle={prose?.tocTitle ?? ''}
+                      modules={modules}
+                      api={data.api?.user}
+                  />
+              ),
+          }
+        : undefined;
     const pageTopPadding = !topBlock || (!isWideBlock(topBlock) && !flushTop);
 
     const modules: Record<string, ReactNode> = {
@@ -353,7 +358,7 @@ function SiteApp({ data, appStyle }: { data: PageData; appStyle: CSSProperties }
                     <PageFlow
                         items={flowItems}
                         extra={pageExtra}
-                        sidebar={sidebarNode}
+                        sidebar={sidebarSpec}
                         sidebarPosition={sidebarFirst ? 'left' : 'right'}
                         sidebarSticky={data.theme.sidebarSticky}
                         topPadding={pageTopPadding}

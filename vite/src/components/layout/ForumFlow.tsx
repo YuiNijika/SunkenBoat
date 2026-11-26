@@ -1,10 +1,12 @@
+import { Fragment } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { splitSegments } from '../../lib/segments';
 import type { PageFlowItem } from './PageFlow';
 
 interface Props {
     items: PageFlowItem[];
-    left?: ReactNode;
-    right?: ReactNode;
+    left?: ReactNode[];
+    right?: ReactNode[];
     topPadding: boolean;
 }
 
@@ -56,21 +58,15 @@ export default function ForumFlow({ items, left, right, topPadding }: Props) {
 
         return acc;
     }, []);
-    const firstGroupRow = groupRows.length > 0 ? groupRows[0] : -1;
-    const lastGroupRow = groupRows.length > 0 ? groupRows[groupRows.length - 1] : -1;
-    const hasHalfBlock = items.some((item) => item.width === 'half');
-    const hasMidWideBlock = rows.some(
-        (row, index) =>
-            row.kind === 'wide' && index > firstGroupRow && index < lastGroupRow
-    );
-    const singleColumn = hasHalfBlock || hasMidWideBlock || firstGroupRow < 0;
-    const showLeft = Boolean(left) && !singleColumn;
-    const showRight = Boolean(right) && !singleColumn;
-    const railStyle = {
-        '--forum-rail-row': `${firstGroupRow + 1} / span ${
-            lastGroupRow - firstGroupRow + 1
-        }`,
-    } as CSSProperties;
+    const hasRails = groupRows.length > 0;
+    const leftSegments = hasRails && left && left.length > 0
+        ? splitSegments(left, groupRows.length)
+        : [];
+    const rightSegments = hasRails && right && right.length > 0
+        ? splitSegments(right, groupRows.length)
+        : [];
+    const showLeft = leftSegments.some((segment) => segment.length > 0);
+    const showRight = rightSegments.some((segment) => segment.length > 0);
 
     const classes = [
         'forum-flow',
@@ -83,72 +79,85 @@ export default function ForumFlow({ items, left, right, topPadding }: Props) {
 
     return (
         <div className={classes}>
-            {rows.map((row, rowIndex) =>
-                row.kind === 'wide' ? (
-                    <div
-                        key={`${row.item.key}-${row.index}`}
-                        className={`forum-flow-row page-flow-wide page-flow-${row.item.width} forum-flow-wide`}
-                        data-block={row.item.type}
-                        data-block-index={row.item.settingsIndex}
-                        data-block-slot="main"
-                        data-forum-slot="main"
-                        style={{ gridRow: rowIndex + 1 }}
-                    >
-                        <div className="page-flow-bleed" style={row.item.style}>
-                            <div
-                                className={
-                                    row.item.width === 'full'
-                                        ? 'page-wide-full'
-                                        : 'page-wide-half'
-                                }
-                            >
-                                {row.item.content}
+            {rows.map((row, rowIndex) => {
+                if (row.kind === 'wide') {
+                    return (
+                        <div
+                            key={`${row.item.key}-${row.index}`}
+                            className={`forum-flow-row page-flow-wide page-flow-${row.item.width} forum-flow-wide`}
+                            data-block={row.item.type}
+                            data-block-index={row.item.settingsIndex}
+                            data-block-slot="main"
+                            data-forum-slot="main"
+                            style={{ gridRow: rowIndex + 1 }}
+                        >
+                            <div className="page-flow-bleed" style={row.item.style}>
+                                <div
+                                    className={
+                                        row.item.width === 'full'
+                                            ? 'page-wide-full'
+                                            : 'page-wide-half'
+                                    }
+                                >
+                                    {row.item.content}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ) : (
-                    <div
-                        key={`forum-group-${rowIndex}`}
-                        className="forum-flow-row forum-flow-group"
-                        data-block-slot="main"
-                        data-forum-slot="main"
-                        style={{ gridRow: rowIndex + 1 }}
-                    >
-                        <div className="forum-flow-stack">
-                            {row.entries.map((entry) => (
-                                <div
-                                    key={entry.key}
-                                    data-block={entry.type}
-                                    data-block-index={entry.settingsIndex}
-                                    style={entry.style}
-                                >
-                                    {entry.content}
-                                </div>
-                            ))}
+                    );
+                }
+
+                const segmentIndex = groupRows.indexOf(rowIndex);
+                const leftItems = leftSegments[segmentIndex] ?? [];
+                const rightItems = rightSegments[segmentIndex] ?? [];
+
+                return (
+                    <Fragment key={`forum-group-${rowIndex}`}>
+                        <div
+                            className="forum-flow-row forum-flow-group"
+                            data-block-slot="main"
+                            data-forum-slot="main"
+                            style={{ gridRow: rowIndex + 1 }}
+                        >
+                            <div className="forum-flow-stack">
+                                {row.entries.map((entry) => (
+                                    <div
+                                        key={entry.key}
+                                        data-block={entry.type}
+                                        data-block-index={entry.settingsIndex}
+                                        style={entry.style}
+                                    >
+                                        {entry.content}
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                    </div>
-                )
-            )}
-            {showLeft ? (
-                <aside
-                    className="forum-flow-left"
-                    data-block-slot="left"
-                    data-forum-slot="left"
-                    style={railStyle}
-                >
-                    {left}
-                </aside>
-            ) : null}
-            {showRight ? (
-                <aside
-                    className="forum-flow-right"
-                    data-block-slot="right"
-                    data-forum-slot="right"
-                    style={railStyle}
-                >
-                    {right}
-                </aside>
-            ) : null}
+                        {leftItems.length > 0 ? (
+                            <aside
+                                className="forum-flow-left"
+                                data-block-slot="left"
+                                data-forum-slot="left"
+                                data-forum-rail-segment={segmentIndex + 1}
+                                aria-label={`左侧栏第 ${segmentIndex + 1} 段`}
+                                style={{ gridRow: rowIndex + 1 } as CSSProperties}
+                            >
+                                {leftItems}
+                            </aside>
+                        ) : null}
+                        {rightItems.length > 0 ? (
+                            <aside
+                                className="forum-flow-right"
+                                data-block-slot="right"
+                                data-forum-slot="right"
+                                data-forum-rail-segment={segmentIndex + 1}
+                                aria-label={`右侧栏第 ${segmentIndex + 1} 段`}
+                                style={{ gridRow: rowIndex + 1 } as CSSProperties}
+                            >
+                                {rightItems}
+                            </aside>
+                        ) : null}
+                    </Fragment>
+                );
+            })}
         </div>
     );
 }
