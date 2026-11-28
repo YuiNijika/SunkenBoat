@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, LockKeyhole } from 'lucide-react';
 import type { CommentsData } from '../../types';
 import {
     CommentLoginGate,
@@ -36,6 +36,8 @@ interface ApiComment {
     created: string;
     authorId: number;
     ownerId: number;
+    status?: string;
+    private?: boolean;
 }
 
 interface Props {
@@ -307,6 +309,23 @@ function LegacyComments({ data }: Props) {
                             </div>
                         )}
 
+                        {data.privateEnabled ? (
+                            data.loggedIn ? (
+                                <label className="comment-private-toggle">
+                                    <input type="checkbox" name="private" value="1" />
+                                    <LockKeyhole aria-hidden="true" />
+                                    <span>
+                                        <strong>私密评论</strong>
+                                        <small>仅文章作者、评论者与被回复者可见</small>
+                                    </span>
+                                </label>
+                            ) : (
+                                <p className="comment-private-hint">
+                                    登录后可以选择私密评论。
+                                </p>
+                            )
+                        ) : null}
+
                         <div className="comment-submit">
                             <Button type="submit">提交评论</Button>
                         </div>
@@ -343,6 +362,8 @@ export default function CommentsBlock({ data }: Props) {
     const [captchaOpen, setCaptchaOpen] = useState(false);
     const [expanded, setExpanded] = useState(!data.collapsed);
     const [sortOrder, setSortOrder] = useState<CommentSortOrder>('latest');
+    const [privateComment, setPrivateComment] = useState(false);
+    const [parentIsPrivate, setParentIsPrivate] = useState(false);
     const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
     const formRef = useRef<HTMLFormElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -455,6 +476,8 @@ export default function CommentsBlock({ data }: Props) {
 
         setParent(comment.coid);
         setParentTarget(comment.author || '匿名');
+        setParentIsPrivate(comment.private === true);
+        setPrivateComment(comment.private === true);
         formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         textareaRef.current?.focus();
     };
@@ -484,6 +507,7 @@ export default function CommentsBlock({ data }: Props) {
                     author,
                     mail,
                     url,
+                    private: privateComment,
                     ...(captchaValue ? { captcha: captchaValue } : {}),
                 }),
             });
@@ -495,11 +519,15 @@ export default function CommentsBlock({ data }: Props) {
             setText('');
             setParent(0);
             setParentTarget('');
+            setParentIsPrivate(false);
+            setPrivateComment(false);
             setCaptcha(null);
             setCaptchaOpen(false);
             const status = String(payload.data?.status ?? '');
             notifySuccess(
-                status === 'waiting'
+                status === 'private'
+                    ? '私密评论已发布，仅相关参与者可见。'
+                    : status === 'waiting'
                     ? '评论已提交，审核通过后会显示。'
                     : '评论已发布。'
             );
@@ -587,6 +615,8 @@ export default function CommentsBlock({ data }: Props) {
                                       onCancel: () => {
                                           setParent(0);
                                           setParentTarget('');
+                                          setParentIsPrivate(false);
+                                          setPrivateComment(false);
                                       },
                                   }
                                 : null
@@ -672,6 +702,40 @@ export default function CommentsBlock({ data }: Props) {
                                 </div>
                             )
                         }
+                        privateOption={
+                            data.privateEnabled ? (
+                                data.loggedIn ? (
+                                <label
+                                    className={
+                                        'comment-private-toggle'
+                                        + (parentIsPrivate ? ' is-locked' : '')
+                                    }
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={privateComment}
+                                        disabled={parentIsPrivate}
+                                        onChange={(event) =>
+                                            setPrivateComment(event.target.checked)
+                                        }
+                                    />
+                                    <LockKeyhole aria-hidden="true" />
+                                    <span>
+                                        <strong>私密评论</strong>
+                                        <small>
+                                            {parentIsPrivate
+                                                ? '回复私密评论时会自动保持私密'
+                                                : '仅文章作者、评论者与被回复者可见'}
+                                        </small>
+                                    </span>
+                                </label>
+                                ) : (
+                                    <p className="comment-private-hint">
+                                        登录后可以选择私密评论。
+                                    </p>
+                                )
+                            ) : null
+                        }
                     />
                     )}
                     <MediaLibrary
@@ -752,6 +816,7 @@ export default function CommentsBlock({ data }: Props) {
                                             comment.created
                                         )}
                                         createdIso={comment.created}
+                                        private={comment.private}
                                         contentHtml={
                                             comment.html || comment.text
                                         }
@@ -775,6 +840,7 @@ export default function CommentsBlock({ data }: Props) {
                                                     reply.created
                                                 )}
                                                 createdIso={reply.created}
+                                                private={reply.private}
                                                 replyToLabel={threads.authors.get(
                                                     reply.parent
                                                 )}

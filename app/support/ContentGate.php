@@ -221,7 +221,7 @@ final class ContentGate
             $html,
             static function (array $match) use ($canLogin, $canReply, $uid): string {
                 $type = strtolower((string) ($match[1] ?? ''));
-                $inner = (string) ($match[2] ?? '');
+                $inner = self::trimBoundaryBreaks((string) ($match[2] ?? ''));
                 $allowed = $type === 'reply' ? $canReply : $canLogin;
 
                 if ($allowed) {
@@ -247,6 +247,21 @@ final class ContentGate
         );
 
         return self::unwrapSections($html);
+    }
+
+    /**
+     * Typecho's Markdown renderer turns the line breaks around standalone
+     * gate shortcodes into direct `<br>` children. They contribute layout
+     * even when the surrounding paragraph wrappers are removed, so discard
+     * those wrapper-created breaks while preserving line breaks inside the
+     * actual protected body.
+     */
+    private static function trimBoundaryBreaks(string $body): string
+    {
+        $body = trim($body);
+        $body = (string) preg_replace('/^(?:\s*<br\b[^>]*>\s*)+/i', '', $body);
+
+        return (string) preg_replace('/(?:\s*<br\b[^>]*>\s*)+$/i', '', $body);
     }
 
     /**

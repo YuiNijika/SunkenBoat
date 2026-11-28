@@ -126,6 +126,7 @@ export default function BlockRenderer({ block }: Props) {
                     empty={block.empty}
                     limit={block.limit}
                     columns={block.columns}
+                    showThumbnails={block.showThumbnails}
                     showPagination={block.showPagination}
                 />
             );

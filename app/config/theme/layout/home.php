@@ -83,6 +83,13 @@ return [
                                     '5' => '五列',
                                 ],
                             ],
+                            [
+                                'type' => 'Switch',
+                                'name' => 'show_thumbnails',
+                                'label' => '显示文章缩略图',
+                                'value' => true,
+                                'description' => '关闭后使用纯文字卡片列表，保留标题、摘要、作者、日期与评论数。',
+                            ],
                             ['type' => 'Switch', 'name' => 'show_pagination', 'label' => '显示分页', 'value' => false],
                             ...$blockLayoutFields,
                         ],

@@ -1,6 +1,6 @@
 import { Children } from 'react';
 import type { FormEvent, ReactNode, RefObject } from 'react';
-import { BadgeCheck, MessageCircle, MessageSquareText } from 'lucide-react';
+import { BadgeCheck, LockKeyhole, MessageCircle, MessageSquareText } from 'lucide-react';
 import MarkdownToolbar from './MarkdownToolbar';
 import { memeShortcode } from './MemePicker';
 import type { MemeItem } from './MemePicker';
@@ -160,6 +160,7 @@ interface CommentComposerProps {
     quickReply?: ReactNode;
     guestFields?: ReactNode;
     verification?: ReactNode;
+    privateOption?: ReactNode;
     footerNote?: ReactNode;
     meme?: MemeConfig | null;
     id?: string;
@@ -185,6 +186,7 @@ export function CommentComposer({
     quickReply,
     guestFields,
     verification,
+    privateOption,
     footerNote,
     meme,
     id = 'comment-text',
@@ -255,6 +257,9 @@ export function CommentComposer({
                     {verification ? (
                         <div className="comment-composer-extra">{verification}</div>
                     ) : null}
+                    {privateOption ? (
+                        <div className="comment-composer-extra">{privateOption}</div>
+                    ) : null}
 
                     <div className="comment-composer-footer">
                         <span className="comment-composer-note">
@@ -288,6 +293,7 @@ interface CommentEntryProps {
     replyToLabel?: string;
     children?: ReactNode;
     depth?: number;
+    private?: boolean;
     onReply?: () => void;
     replyLabel?: string;
 }
@@ -341,6 +347,7 @@ export function CommentEntry({
     replyToLabel,
     children,
     depth = 0,
+    private: isPrivate = false,
     onReply,
     replyLabel = '回复',
 }: CommentEntryProps) {
@@ -357,6 +364,12 @@ export function CommentEntry({
                         <span className="comment-reply-head">
                             <AuthorName author={author} />
                             <AuthorBadges author={author} />
+                            {isPrivate ? (
+                                <span className="comment-private-badge">
+                                    <LockKeyhole aria-hidden="true" />
+                                    私密
+                                </span>
+                            ) : null}
                             {replyToLabel ? (
                                 <span className="comment-reply-at">
                                     回复 @{replyToLabel}
@@ -395,7 +408,7 @@ export function CommentEntry({
     return (
         <li
             id={commentId !== undefined ? `comment-${commentId}` : undefined}
-            className="comment-item"
+            className={'comment-item' + (isPrivate ? ' comment-private-item' : '')}
         >
             <div className="comment-item-shell">
                 <UserAvatar
@@ -408,6 +421,12 @@ export function CommentEntry({
                         <div className="comment-item-author-row">
                             <AuthorName author={author} />
                             <AuthorBadges author={author} />
+                            {isPrivate ? (
+                                <span className="comment-private-badge">
+                                    <LockKeyhole aria-hidden="true" />
+                                    私密
+                                </span>
+                            ) : null}
                         </div>
                         <time
                             className="comment-item-time"

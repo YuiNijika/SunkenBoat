@@ -37,23 +37,28 @@ final class CommentPolicy
         array $input,
         mixed $identity
     ): mixed {
-        unset($input);
-
-        if ($allowed !== true || !self::required()) {
+        if ($allowed !== true) {
             return $allowed;
         }
 
-        if (!in_array((string) ($content['type'] ?? ''), ['post', 'page'], true)) {
-            return true;
+        if (in_array((string) ($content['type'] ?? ''), ['post', 'page'], true)) {
+            if (
+                self::required()
+                && (!is_array($identity) || (int) ($identity['uid'] ?? 0) <= 0)
+            ) {
+                Response::error('请先登录后再发表评论', 401, [
+                    'code' => 'comment_login_required',
+                ]);
+            }
+
+            CommentPrivacy::prepareApi(
+                $content,
+                $input,
+                is_array($identity) ? $identity : null
+            );
         }
 
-        if (is_array($identity) && (int) ($identity['uid'] ?? 0) > 0) {
-            return true;
-        }
-
-        Response::error('请先登录后再发表评论', 401, [
-            'code' => 'comment_login_required',
-        ]);
+        return true;
     }
 
     private static function registerNativeGuard(): void
@@ -69,7 +74,10 @@ final class CommentPolicy
                     throw new \Typecho\Exception('请先登录后再发表评论', 403);
                 }
 
-                return $comment;
+                return CommentPrivacy::prepareNative($comment);
+            };
+            $feedback->finishComment = static function (object $feedback): void {
+                CommentPrivacy::finishNative($feedback);
             };
         } catch (\Throwable) {
             // The REST guard still covers the React comment form if the

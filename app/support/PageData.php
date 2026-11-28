@@ -1201,6 +1201,8 @@ final class PageData
         $columns = is_numeric($data['columns'] ?? null) ? (int) $data['columns'] : 0;
         $showPagination = $order !== 'random'
             && (!isset($data['show_pagination']) || (string) $data['show_pagination'] !== '0');
+        $showThumbnails = !array_key_exists('show_thumbnails', $data)
+            || in_array($data['show_thumbnails'], [true, 1, '1', 'true', 'on'], true);
         $fetchLimit = $limit > 0 ? min(30, $limit) : 30;
         $articles = $source === 'forum'
             ? []
@@ -1250,6 +1252,7 @@ final class PageData
             'source' => $source,
             'limit' => max(0, min(30, $limit)),
             'columns' => max(0, min(5, $columns)),
+            'showThumbnails' => $showThumbnails,
             'showPagination' => $showPagination,
             'posts' => $posts,
             'paginationHtml' => $source !== 'articles' || $category !== '' || !$showPagination
@@ -4926,7 +4929,7 @@ final class PageData
 
         $data['cid'] = (int) ($archive->cid ?? 0);
         $data['apiUrl'] = rtrim($indexUrl, '/') . '/' . Prefixes::v2() . '/comments';
-        $data['apiEnabled'] = ThemeConfig::restEnabled() && ThemeConfig::restV2Enabled();
+        $data['apiEnabled'] = ThemeConfig::restV2Enabled();
         $data['mediaEndpoint'] = rtrim($indexUrl, '/') . '/' . Prefixes::v2() . '/media';
         $data['mediaEnabled'] = ThemeConfig::restV2Enabled() && UserProfile::canWrite();
         $data['captcha'] = Captcha::client();
@@ -4935,6 +4938,9 @@ final class PageData
         $data['collapsed'] = ($values['Comments_Collapsed'] ?? true) === true;
         $data['requireLogin'] = ($values['Comments_Require_Login'] ?? false) === true;
         $data['meme'] = ($values['Comments_Memes'] ?? true) === true ? Meme::client() : null;
+        $data['privateEnabled'] = ($values['Comments_Private_Enabled'] ?? false) === true
+            && CommentPrivacy::available();
+        $data['privateRequiresLogin'] = true;
         $data['auth'] = null;
         if (ThemeConfig::restV2Enabled()) {
             $api = self::api();

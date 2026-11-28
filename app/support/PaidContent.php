@@ -120,7 +120,7 @@ final class PaidContent
             self::INNER_PATTERN,
             static function (array $match) use ($contentType, $contentId, $uid, $unlocked, $purchased, &$index): string {
                 $attributes = self::attributes((string) ($match[1] ?? ''));
-                $body = (string) ($match[2] ?? '');
+                $body = self::trimBoundaryBreaks((string) ($match[2] ?? ''));
                 $quote = self::quote($attributes, $contentType, $contentId, $index++);
                 if ($unlocked || ($uid > 0 && $quote['blockKey'] !== '' && isset($purchased[$quote['blockKey']]))) {
                     return $body;
@@ -405,7 +405,7 @@ final class PaidContent
             self::INNER_PATTERN,
             static function (array $match) use ($contentType, $contentId, $uid, $unlocked, $purchased, $returnUrl, &$index): string {
                 $attributes = self::attributes((string) ($match[1] ?? ''));
-                $body = (string) ($match[2] ?? '');
+                $body = self::trimBoundaryBreaks((string) ($match[2] ?? ''));
                 $quote = self::quote($attributes, $contentType, $contentId, $index++);
                 $quote['returnUrl'] = $returnUrl;
 
@@ -556,6 +556,14 @@ final class PaidContent
             . '</div>'
             . '<div class="content-gate-open-body">' . $body . '</div>'
             . '</section>';
+    }
+
+    private static function trimBoundaryBreaks(string $body): string
+    {
+        $body = trim($body);
+        $body = (string) preg_replace('/^(?:\s*<br\b[^>]*>\s*)+/i', '', $body);
+
+        return (string) preg_replace('/(?:\s*<br\b[^>]*>\s*)+$/i', '', $body);
     }
 
     /**

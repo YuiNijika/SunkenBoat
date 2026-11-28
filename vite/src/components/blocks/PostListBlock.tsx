@@ -16,6 +16,7 @@ interface Props {
     empty: string;
     limit?: number;
     columns?: number;
+    showThumbnails?: boolean;
     showPagination?: boolean;
 }
 
@@ -67,6 +68,26 @@ function HeadlineList({ posts }: { posts: PostSummary[] }) {
     );
 }
 
+function TextCard({ post }: { post: PostSummary }) {
+    const markerSource = post.categories[0]?.label || post.title;
+    const marker = markerSource.trim().slice(0, 1) || '文';
+
+    return (
+        <article className="post-text-card">
+            <div className="post-text-card-head">
+                <span className="post-text-card-marker" aria-hidden="true">
+                    {marker}
+                </span>
+                <h3>
+                    <a href={post.url}>{post.title}</a>
+                </h3>
+            </div>
+            {post.excerpt ? <p>{post.excerpt}</p> : null}
+            <PostMetrics post={post} variant="text" />
+        </article>
+    );
+}
+
 function chunk<T>(items: T[], size: number): T[][] {
     const groups: T[][] = [];
     for (let index = 0; index < items.length; index += size) {
@@ -86,6 +107,7 @@ export default function PostListBlock({
     empty,
     limit = 0,
     columns = 0,
+    showThumbnails = true,
     showPagination = true,
 }: Props) {
     const items = limit > 0 ? posts.slice(0, limit) : posts;
@@ -94,6 +116,24 @@ export default function PostListBlock({
     const body = (() => {
         if (items.length === 0) {
             return <p className="surface-card card-pad text-sm text-ink-mute">{empty}</p>;
+        }
+
+        if (!showThumbnails && mode !== 'headline') {
+            return (
+                <div
+                    className={
+                        'post-text-layout'
+                        + (columns >= 2 && columns <= 5 ? ' is-custom' : '')
+                    }
+                    style={
+                        columns >= 2 && columns <= 5
+                            ? ({ '--post-text-cols': columns } as CSSProperties)
+                            : undefined
+                    }
+                >
+                    {items.map((post) => <TextCard key={post.url} post={post} />)}
+                </div>
+            );
         }
 
         if (mode === 'feature') {

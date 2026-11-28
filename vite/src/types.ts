@@ -440,6 +440,8 @@ export interface CommentsData {
     };
     requireMail: boolean;
     requireUrl: boolean;
+    privateEnabled: boolean;
+    privateRequiresLogin: boolean;
 }
 
 export interface MemeConfig {
@@ -501,6 +503,7 @@ export interface PostListBlock extends BlockBase {
     source: 'articles' | 'forum' | 'mixed';
     limit: number;
     columns: number;
+    showThumbnails: boolean;
     showPagination: boolean;
     posts: PostSummary[];
     paginationHtml: string;

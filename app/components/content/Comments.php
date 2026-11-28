@@ -171,11 +171,20 @@ if (!function_exists('threadedComments')) {
 
 $archive->comments()->to($comments);
 
-$countText = $capture(static fn () => $archive->commentsNum(
-    '还没有评论',
-    '1 条评论',
-    '%d 条评论'
-));
+$visibleCommentCount = 0;
+if (\SunkenBoat\Support\CommentPrivacy::available()) {
+    $visibleCommentCount = \SunkenBoat\Support\CommentPrivacy::visibleCount(
+        (int) ($archive->cid ?? 0),
+        $user->hasLogin() ? (int) $user->uid : 0
+    );
+}
+$countText = $visibleCommentCount > 0
+    ? ($visibleCommentCount === 1 ? '1 条评论' : $visibleCommentCount . ' 条评论')
+    : $capture(static fn () => $archive->commentsNum(
+        '还没有评论',
+        '1 条评论',
+        '%d 条评论'
+    ));
 
 $listHtml = $comments->have()
     ? $capture(static fn () => $comments->listComments([
@@ -185,10 +194,21 @@ $listHtml = $comments->have()
         'avatarSize' => 45,
     ]))
     : '';
+$respondId = (string) $archive->respondId;
+$privateItems = \SunkenBoat\Support\CommentPrivacy::legacyItems(
+    (int) ($archive->cid ?? 0),
+    $user->hasLogin() ? (int) $user->uid : 0,
+    (string) $archive->permalink,
+    $respondId
+);
+if ($privateItems !== '') {
+    $listHtml = $listHtml !== ''
+        ? preg_replace('/<\/ol>\s*$/i', $privateItems . '</ol>', $listHtml) ?? $listHtml
+        : '<ol class="comment-list">' . $privateItems . '</ol>';
+}
 
 $paginationHtml = $capture(static fn () => $comments->pageNav('上一页', '下一页'));
 $cancelReplyHtml = $capture(static fn () => $comments->cancelReply());
-$respondId = (string) $archive->respondId;
 $commentUrl = (string) $archive->commentUrl;
 $viewerAvatar = $user->hasLogin()
     ? \SunkenBoat\Support\Avatar::forUser(
@@ -222,6 +242,8 @@ $payload = [
     ],
     'requireMail' => (bool) $options->commentsRequireMail,
     'requireUrl' => (bool) $options->commentsRequireUrl,
+    'privateEnabled' => \SunkenBoat\Support\CommentPrivacy::enabled()
+        && \SunkenBoat\Support\CommentPrivacy::available(),
 ];
 
 echo json_encode(

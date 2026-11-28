@@ -150,6 +150,14 @@ return [
                 'description' => '读取 assets/meme.json，表情图片由访客浏览器直连 B 站 CDN 加载，不占用站点服务器出站带宽。',
             ],
             [
+                'type' => 'Switch',
+                'name' => 'Comments_Private_Enabled',
+                'value' => false,
+                'inline' => true,
+                'label' => '启用私密评论',
+                'description' => '登录用户可选择私密评论；仅文章作者、评论者本人与被回复者可见。私密回复会自动继承父评论的私密状态。',
+            ],
+            [
                 'type' => 'Select',
                 'name' => 'Footer_Layout',
                 'value' => 'columns',

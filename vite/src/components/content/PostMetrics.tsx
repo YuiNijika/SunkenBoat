@@ -3,11 +3,36 @@ import type { PostSummary } from '../../types';
 
 interface Props {
     post: PostSummary;
-    variant?: 'simple' | 'card';
+    variant?: 'simple' | 'card' | 'text';
     compact?: boolean;
 }
 
 export default function PostMetrics({ post, variant = 'simple', compact = false }: Props) {
+    if (variant === 'text') {
+        return (
+            <div className="post-text-meta">
+                {post.author ? (
+                    <span>
+                        <UserRound aria-hidden="true" />
+                        {post.author}
+                    </span>
+                ) : null}
+                {post.date ? (
+                    <span>
+                        <CalendarDays aria-hidden="true" />
+                        <time dateTime={post.dateIso}>{post.date}</time>
+                    </span>
+                ) : null}
+                {post.comments > 0 ? (
+                    <span>
+                        <MessageCircle aria-hidden="true" />
+                        {post.comments} 条评论
+                    </span>
+                ) : null}
+            </div>
+        );
+    }
+
     if (variant === 'simple') {
         return (
             <div className="post-list-meta">

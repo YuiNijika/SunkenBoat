@@ -244,6 +244,51 @@ a.comment-author:hover {
     color: var(--accent);
 }
 
+.comment-private-badge {
+    display: inline-flex;
+    height: 18px;
+    flex: none;
+    align-items: center;
+    gap: 3px;
+    padding: 0 6px;
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface));
+    color: var(--accent);
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.comment-private-badge svg {
+    width: 10px;
+    height: 10px;
+}
+
+.comment-private-item {
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent-soft) 20%, transparent);
+}
+
+.comment-private-notice {
+    margin: 6px 0 10px;
+    padding: 8px 11px;
+    border: 1px dashed color-mix(in srgb, var(--accent) 25%, var(--line));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--accent-soft) 26%, var(--surface));
+    color: var(--ink-faint);
+    font-size: 10.5px;
+    line-height: 1.55;
+}
+
+.comment-private-reply-to {
+    margin: 3px 0 0;
+    color: var(--accent);
+    font-size: 10.5px;
+    line-height: 1.5;
+}
+
 .comment-role,
 .comment-status {
     display: inline-flex;
@@ -753,6 +798,74 @@ a.comment-time:hover {
 
 .comment-composer-extra {
     margin-top: 9px;
+}
+
+.comment-private-toggle,
+.comment-private-hint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: var(--surface-2);
+    color: var(--ink-mute);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.comment-private-toggle {
+    cursor: pointer;
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease;
+}
+
+.comment-private-toggle:hover {
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+    background: color-mix(in srgb, var(--accent-soft) 28%, var(--surface-2));
+}
+
+.comment-private-toggle.is-locked {
+    cursor: default;
+}
+
+.comment-private-toggle input {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.comment-private-toggle > svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--accent);
+}
+
+.comment-private-toggle > span {
+    display: grid;
+    min-width: 0;
+    gap: 1px;
+}
+
+.comment-private-toggle strong {
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 620;
+}
+
+.comment-private-toggle small {
+    color: var(--ink-faint);
+    font-size: 10px;
+}
+
+.comment-private-hint {
+    margin: 10px 0;
+    border-style: dashed;
 }
 
 .comment-composer-footer {
