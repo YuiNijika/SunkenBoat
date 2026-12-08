@@ -7,6 +7,7 @@ import EditorWorkspace from './components/layout/EditorWorkspace';
 import ForumFlow from './components/layout/ForumFlow';
 import ForumTopicEditor from './components/layout/ForumTopicEditor';
 import OperationsCenter from './components/layout/OperationsCenter';
+import MobileArticleTools from './components/layout/MobileArticleTools';
 import PageFlow from './components/layout/PageFlow';
 import ReadingProgress from './components/layout/ReadingProgress';
 import SiteFooter from './components/layout/SiteFooter';
@@ -271,7 +272,11 @@ function SiteApp({ data, appStyle }: { data: PageData; appStyle: CSSProperties }
     });
     const pageExtra =
         data.kind === 'operations' ? (
-            <OperationsCenter api={data.api?.user} enabled={data.operationsEnabled !== false} />
+            <OperationsCenter
+                api={data.api?.user}
+                enabled={data.operationsEnabled !== false}
+                comments={data.comments}
+            />
         ) : data.kind === 'account' ? (
             <AccountPanel
                 key={data.userSection ?? 'profile'}
@@ -399,6 +404,9 @@ function SiteApp({ data, appStyle }: { data: PageData; appStyle: CSSProperties }
             {layoutModules.map((module) => (
                 <Fragment key={module}>{modules[module] ?? null}</Fragment>
             ))}
+            {data.kind === 'post' || data.kind === 'page' ? (
+                <MobileArticleTools toc={toc} tocTitle={prose?.tocTitle ?? ''} />
+            ) : null}
         </div>
     );
 }

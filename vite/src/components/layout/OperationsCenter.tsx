@@ -85,9 +85,10 @@ import type {
     UserProfile,
 } from '../../types';
 import LevelBadge from '../content/LevelBadge';
+import OpsComments from './OpsComments';
 import TabsNav from './TabsNav';
 
-type Tab = 'overview' | 'moderation' | 'articles' | 'certification' | 'users';
+type Tab = 'overview' | 'moderation' | 'comments' | 'articles' | 'certification' | 'users';
 type TopicFilter = 'all' | 'waiting' | 'rejected' | 'deleted' | 'pinned' | 'featured';
 type ArticleFilter = 'all' | 'publish' | 'draft' | 'waiting';
 
@@ -145,6 +146,7 @@ interface CertificationReview {
 interface Props {
     api?: UserApiEndpoints;
     enabled: boolean;
+    comments?: { endpoint: string; nonce: string } | null;
 }
 
 const GROUP_LABELS: Record<string, string> = {
@@ -284,7 +286,7 @@ function Metric({
     );
 }
 
-export default function OperationsCenter({ api, enabled }: Props) {
+export default function OperationsCenter({ api, enabled, comments }: Props) {
     const operations = api?.operations;
     const forum = api?.forum;
     const [tab, setTab] = useState<Tab>('overview');
@@ -1137,6 +1139,13 @@ export default function OperationsCenter({ api, enabled }: Props) {
             icon: <ShieldCheck className="size-4" aria-hidden="true" />,
         });
     }
+    if (comments?.endpoint && operations.admin) {
+        tabs.push({
+            id: 'comments',
+            label: '评论治理',
+            icon: <MessageSquare className="size-4" aria-hidden="true" />,
+        });
+    }
     if (operations.admin) {
         if (api?.apiReady) {
             tabs.push({
@@ -1469,6 +1478,10 @@ export default function OperationsCenter({ api, enabled }: Props) {
                         </section>
                     </div>
                 </>
+            ) : null}
+
+            {tab === 'comments' ? (
+                <OpsComments config={comments} />
             ) : null}
 
             {tab === 'moderation' ? (

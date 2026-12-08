@@ -1540,6 +1540,7 @@ export interface PageData {
     forumEditor?: ForumEditorData;
     forumLayout?: ForumLayout;
     operationsEnabled?: boolean;
+    comments?: { endpoint: string; nonce: string } | null;
     site: SiteInfo;
     theme: ThemeOptions;
     api?: ApiEndpoints;

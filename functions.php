@@ -36,6 +36,7 @@ if (PHP_VERSION_ID < 80200) {
 \TTDF\Hooks\Hooks::addAction('framework.boot', [\SunkenBoat\Support\Captcha::class, 'register']);
 \TTDF\Hooks\Hooks::addAction('framework.boot', [\SunkenBoat\Support\CommentPolicy::class, 'register']);
 \TTDF\Hooks\Hooks::addAction('framework.boot', [\SunkenBoat\Support\CommentMarkup::class, 'register']);
+\TTDF\Hooks\Hooks::addAction('framework.boot', [\SunkenBoat\Support\CommentOps::class, 'register']);
 \TTDF\Hooks\Hooks::addAction('framework.boot', [\SunkenBoat\Support\ContentGate::class, 'register']);
 \TTDF\Hooks\Hooks::addAction('framework.boot', [\SunkenBoat\Support\ContentGuard::class, 'register']);
 \TTDF\Hooks\Hooks::addAction('framework.boot', [\SunkenBoat\Support\CommentPrivacy::class, 'register']);

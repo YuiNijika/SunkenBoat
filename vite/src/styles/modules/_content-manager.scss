@@ -617,6 +617,68 @@
     height: 12px;
 }
 
+/*
+ * Shared tab strip for the account/operations consoles. The buttons keep their
+ * icon and label on one line and the strip scrolls instead of wrapping, so
+ * adding a tab never breaks the row.
+ */
+.account-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.account-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.account-tabs > a,
+.account-tabs > button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--ink-mute);
+    font-size: 12.5px;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.account-tabs > a:hover,
+.account-tabs > button:hover {
+    background: var(--surface-3);
+    color: var(--ink);
+}
+
+.account-tabs > a.is-active,
+.account-tabs > button.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
+}
+
+.account-tabs > a:focus-visible,
+.account-tabs > button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
 @media (min-width: 1024px) {
     .content-editor-grid {
         grid-template-columns: minmax(0, 1fr) 260px;
@@ -653,10 +715,9 @@
 
     .account-tabs a,
     .account-tabs button {
-        min-width: 0;
-        flex: 1 1 0;
+        flex: 0 0 auto;
         gap: 5px;
-        padding: 8px 6px;
+        padding: 8px 10px;
         font-size: 12px;
     }
 

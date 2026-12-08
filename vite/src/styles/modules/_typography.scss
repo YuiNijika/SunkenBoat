@@ -3,7 +3,8 @@
 /* Content typography: Typecho renders the body HTML, so this cannot be JSX. */
 .prose {
     color: var(--ink-soft);
-    font-size: 1rem;
+    /* Mobile reading tools scale the body; 1 is the design default. */
+    font-size: calc(1rem * var(--prose-scale, 1));
     line-height: 1.92;
     overflow-wrap: anywhere;
 }
@@ -23,18 +24,18 @@
 
 .prose h2 {
     margin-top: 2.15em;
-    font-size: 1.3rem;
+    font-size: calc(1.3rem * var(--prose-scale, 1));
     letter-spacing: -0.015em;
 }
 
 .prose h3 {
     margin-top: 1.8em;
-    font-size: 1.15rem;
+    font-size: calc(1.15rem * var(--prose-scale, 1));
 }
 
 .prose h4 {
     margin-top: 1.5em;
-    font-size: 1.02rem;
+    font-size: calc(1.02rem * var(--prose-scale, 1));
 }
 
 .prose a {

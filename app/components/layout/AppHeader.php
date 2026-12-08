@@ -48,6 +48,12 @@ $structuredData = \SunkenBoat\Support\Seo::structuredData(
     <?php endif; ?>
     <meta name="robots" content="<?php echo Escaper::attr($seo['robots']); ?>">
     <link rel="canonical" href="<?php echo Escaper::url($seo['canonical']); ?>">
+    <?php if (($seo['prev'] ?? '') !== ''): ?>
+        <link rel="prev" href="<?php echo Escaper::url((string) $seo['prev']); ?>">
+    <?php endif; ?>
+    <?php if (($seo['next'] ?? '') !== ''): ?>
+        <link rel="next" href="<?php echo Escaper::url((string) $seo['next']); ?>">
+    <?php endif; ?>
     <meta property="og:locale" content="<?php echo Escaper::attr($seo['locale']); ?>">
     <meta property="og:type" content="<?php echo Escaper::attr($seo['type']); ?>">
     <meta property="og:title" content="<?php echo Escaper::attr($seo['title']); ?>">

@@ -158,12 +158,16 @@ final class Seo
             $robots = $noindex ? 'noindex,follow' : 'index,follow';
         }
 
+        $pagination = self::pagination($archive);
+
         return [
             'title' => self::documentTitle($pageTitle, $siteTitle, $siteSubtitle),
             'siteName' => $siteTitle,
             'description' => $description,
-            'canonical' => self::canonical($viewData, $archive),
+            'canonical' => self::canonical($viewData, $archive, $pagination),
             'robots' => $robots,
+            'prev' => $pagination['prev'],
+            'next' => $pagination['next'],
             'type' => $isSingle ? 'article' : 'website',
             'locale' => 'zh_CN',
             'image' => self::image($archive),
@@ -254,8 +258,9 @@ final class Seo
 
     /**
      * @param array<string, mixed> $viewData
+     * @param array{page: int, totalPage: int, base: string, prev: string, next: string} $pagination
      */
-    private static function canonical(array $viewData, ?Archive $archive): string
+    private static function canonical(array $viewData, ?Archive $archive, array $pagination = []): string
     {
         $canonical = self::str($viewData['canonical'] ?? '');
         if ($canonical !== '') {
@@ -268,11 +273,21 @@ final class Seo
                 if ($permalink !== '') {
                     return $permalink;
                 }
+            } elseif ($archive->is('index')) {
+                // Home page two and later must not collapse into the home page.
+                if ($pagination['page'] > 1 && $pagination['base'] !== '') {
+                    return self::pageUrl($pagination['base'], $pagination['page'], $archive);
+                }
             } elseif (
-                !$archive->is('index')
-                && !$archive->is('search')
+                !$archive->is('search')
                 && !$archive->is('404')
             ) {
+                // Paginated archives keep a self-referencing canonical so page
+                // two and later are not collapsed into the first page.
+                if ($pagination['page'] > 1 && $pagination['base'] !== '') {
+                    return self::pageUrl($pagination['base'], $pagination['page'], $archive);
+                }
+
                 $archiveUrl = is_callable([$archive, 'getArchiveUrl'])
                     ? self::str($archive->getArchiveUrl())
                     : '';
@@ -292,6 +307,92 @@ final class Seo
         }
 
         return \TTDF\Compat\Typecho::siteUrl();
+    }
+
+    /**
+     * Pagination state plus the adjacent page URLs Typecho itself would print.
+     *
+     * @return array{page: int, totalPage: int, base: string, prev: string, next: string}
+     */
+    private static function pagination(?Archive $archive): array
+    {
+        $empty = ['page' => 1, 'totalPage' => 0, 'base' => '', 'prev' => '', 'next' => ''];
+
+        if ($archive === null || !is_callable([$archive, 'getCurrentPage'])) {
+            return $empty;
+        }
+
+        /*
+         * Empty archives (a 404 page, or page two of an empty list) never run
+         * Typecho's count query, and `getTotalPage()` then touches an
+         * uninitialised typed property. Reading pagination must stay optional.
+         */
+        try {
+            $page = max(1, (int) $archive->getCurrentPage());
+        } catch (\Throwable) {
+            return $empty;
+        }
+
+        try {
+            $totalPage = is_callable([$archive, 'getTotalPage']) ? (int) $archive->getTotalPage() : 0;
+        } catch (\Throwable) {
+            $totalPage = 0;
+        }
+
+        try {
+            $base = is_callable([$archive, 'getArchiveUrl'])
+                ? self::str($archive->getArchiveUrl())
+                : '';
+        } catch (\Throwable) {
+            $base = '';
+        }
+        if ($base === '') {
+            $base = self::str($archive->permalink ?? '');
+        }
+        if ($base === '') {
+            return ['page' => $page, 'totalPage' => $totalPage, 'base' => '', 'prev' => '', 'next' => ''];
+        }
+
+        return [
+            'page' => $page,
+            'totalPage' => $totalPage,
+            'base' => $base,
+            'prev' => $page > 1
+                ? ($page === 2 ? self::trailingSlash($base) : self::pageUrl($base, $page - 1, $archive))
+                : '',
+            'next' => $totalPage > $page
+                ? self::pageUrl($base, $page + 1, $archive)
+                : '',
+        ];
+    }
+
+    /**
+     * Typecho routes page two differently per archive type:
+     * `/page/2/` for the index and date archives, `/{page}/` after the slug or
+     * keyword for category, tag, author and search archives.
+     *
+     * @return string
+     */
+    private static function pageUrl(string $base, int $page, ?Archive $archive): string
+    {
+        if ($page < 2) {
+            return self::trailingSlash($base);
+        }
+
+        $base = self::trailingSlash($base);
+        $before = $archive !== null && is_callable([$archive, 'is'])
+            ? ($archive->is('category')
+                || $archive->is('tag')
+                || $archive->is('author')
+                || $archive->is('search'))
+            : false;
+
+        return $base . ($before ? '' : 'page/') . $page . '/';
+    }
+
+    private static function trailingSlash(string $url): string
+    {
+        return str_ends_with($url, '/') ? $url : $url . '/';
     }
 
     private static function requestUrl(): string
@@ -691,7 +792,16 @@ final class Seo
             $html .= '</li>';
         }
 
-        return $html . '</ul>' . PHP_EOL;
+        $html .= '</ul>';
+
+        // Keep pagination crawlable without JavaScript: the pager markup comes
+        // from Typecho itself, so the fallback never re-implements page URLs.
+        $pagination = self::str($block['paginationHtml'] ?? '');
+        if ($pagination !== '') {
+            $html .= '<nav class="ttdf-seo-pagination" aria-label="分页">' . $pagination . '</nav>';
+        }
+
+        return $html . PHP_EOL;
     }
 
     /**

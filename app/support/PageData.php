@@ -192,6 +192,12 @@ final class PageData
             'blocks' => [],
             'widgets' => self::widgets(),
             'title' => $title,
+            'comments' => $enabled
+                ? [
+                    'endpoint' => CommentOps::endpoint(),
+                    'nonce' => CommentOps::nonce(),
+                ]
+                : null,
             'documentTitle' => Seo::documentTitle(
                 $title,
                 (string) ($site['title'] ?? ''),

@@ -1,5 +1,16 @@
 /* polish */
 
+/*
+ * The floating rail sits in the outer gutter. When the viewport is only just
+ * wider than the content column there is no gutter, so reserve space instead of
+ * letting the rail cover cards and buttons.
+ */
+@media (min-width: 1024px) and (max-width: 1459px) {
+    [data-kind].has-action-rail > main {
+        padding-inline-end: 72px;
+    }
+}
+
 /* Interaction polish */
 .user-space-signature,
 .user-space-meta,
