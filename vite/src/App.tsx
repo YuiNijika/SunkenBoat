@@ -391,7 +391,10 @@ function SiteApp({ data, appStyle }: { data: PageData; appStyle: CSSProperties }
         ),
         'action-rail':
             showActionRail ? (
-                <ActionRail colorMode={data.theme.colorMode} />
+                <ActionRail
+                    colorMode={data.theme.colorMode}
+                    readingTools={data.kind === 'post' || data.kind === 'page'}
+                />
             ) : null,
     };
 

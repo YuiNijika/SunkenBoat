@@ -9,7 +9,7 @@ declare(strict_types=1);
  *
  * @package Sunken Boat
  * @author YuiNijika
- * @version 1.4.0
+ * @version 1.4.1
  * @link https://blog.miomoe.cn
  */
 

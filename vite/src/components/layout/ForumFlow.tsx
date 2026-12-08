@@ -89,7 +89,7 @@ export default function ForumFlow({ items, left, right, topPadding }: Props) {
                             data-block-index={row.item.settingsIndex}
                             data-block-slot="main"
                             data-forum-slot="main"
-                            style={{ gridRow: rowIndex + 1 }}
+                            style={{ '--flow-row': rowIndex + 1 } as CSSProperties}
                         >
                             <div className="page-flow-bleed" style={row.item.style}>
                                 <div
@@ -116,7 +116,7 @@ export default function ForumFlow({ items, left, right, topPadding }: Props) {
                             className="forum-flow-row forum-flow-group"
                             data-block-slot="main"
                             data-forum-slot="main"
-                            style={{ gridRow: rowIndex + 1 }}
+                            style={{ '--flow-row': rowIndex + 1 } as CSSProperties}
                         >
                             <div className="forum-flow-stack">
                                 {row.entries.map((entry) => (
@@ -138,7 +138,7 @@ export default function ForumFlow({ items, left, right, topPadding }: Props) {
                                 data-forum-slot="left"
                                 data-forum-rail-segment={segmentIndex + 1}
                                 aria-label={`左侧栏第 ${segmentIndex + 1} 段`}
-                                style={{ gridRow: rowIndex + 1 } as CSSProperties}
+                                style={{ '--flow-row': rowIndex + 1 } as CSSProperties}
                             >
                                 {leftItems}
                             </aside>
@@ -150,7 +150,7 @@ export default function ForumFlow({ items, left, right, topPadding }: Props) {
                                 data-forum-slot="right"
                                 data-forum-rail-segment={segmentIndex + 1}
                                 aria-label={`右侧栏第 ${segmentIndex + 1} 段`}
-                                style={{ gridRow: rowIndex + 1 } as CSSProperties}
+                                style={{ '--flow-row': rowIndex + 1 } as CSSProperties}
                             >
                                 {rightItems}
                             </aside>

@@ -5,22 +5,62 @@ import { openSearch } from '../../lib/search';
 
 interface Props {
     colorMode: string;
+    /** The page renders its own bottom reading toolbar below 1024px. */
+    readingTools?: boolean;
+}
+
+type RailMode = 'floating' | 'compact' | 'hidden';
+
+const RAIL_SPACE = 72;
+
+/**
+ * A floating rail only works when the page column leaves a gutter wide enough
+ * for it. Below that it either covers cards or forces an asymmetric page, so it
+ * falls back to the bottom bar instead.
+ */
+function measureRail(readingTools: boolean): RailMode {
+    const width = window.innerWidth;
+    const pageMax = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--page-max')
+    ) || width;
+    const content = Math.min(pageMax, width - 2 * 15);
+    const gutter = (width - content) / 2;
+    const narrow = width <= 1023;
+
+    if (narrow) {
+        return readingTools ? 'hidden' : 'compact';
+    }
+
+    /*
+     * On desktop the header already exposes search and colour mode, so a page
+     * that leaves no gutter simply loses the rail instead of gaining a
+     * mobile-shaped bar at the bottom of a wide screen.
+     */
+    return gutter >= RAIL_SPACE ? 'floating' : 'hidden';
 }
 
 /**
  * Sticky shortcut column that mirrors the shortcuts visitors expect from long
  * reading pages: search, colour mode and back to top.
  */
-export default function ActionRail({ colorMode }: Props) {
+export default function ActionRail({ colorMode, readingTools = false }: Props) {
     const { theme, toggle } = useTheme(colorMode);
     const [visible, setVisible] = useState(false);
+    const [mode, setMode] = useState<RailMode>(() => measureRail(readingTools));
 
     useEffect(() => {
         const onScroll = () => setVisible(window.scrollY > 240);
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
+
+        const onResize = () => setMode(measureRail(readingTools));
+        window.addEventListener('resize', onResize);
+
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onResize);
+        };
+    }, [readingTools]);
 
     const scrollToTop = () => {
         window.scrollTo({
@@ -33,8 +73,9 @@ export default function ActionRail({ colorMode }: Props) {
 
     return (
         <>
+            {mode === 'floating' ? (
             <nav
-                className="fixed right-4 top-1/3 z-30 hidden flex-col gap-2 lg:flex"
+                className="fixed right-4 top-1/3 z-30 flex flex-col gap-2"
                 aria-label="页面快捷操作"
             >
                 <button
@@ -76,7 +117,9 @@ export default function ActionRail({ colorMode }: Props) {
                     <ArrowUp className="size-4" strokeWidth={1.8} aria-hidden="true" />
                 </button>
             </nav>
+            ) : null}
 
+            {mode === 'compact' ? (
             <nav
                 className={
                     'action-rail-mobile' + (visible ? ' is-scrolled' : '')
@@ -109,6 +152,7 @@ export default function ActionRail({ colorMode }: Props) {
                     <span>顶部</span>
                 </button>
             </nav>
+            ) : null}
         </>
     );
 }

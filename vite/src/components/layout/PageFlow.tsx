@@ -137,7 +137,7 @@ export default function PageFlow({
                             className={`page-flow-row page-flow-wide page-flow-${row.item.width}`}
                             data-block={row.item.type}
                             data-block-index={row.item.settingsIndex}
-                            style={{ gridRow: rowIndex + 1 }}
+                            style={{ '--flow-row': rowIndex + 1 } as CSSProperties}
                         >
                             <div className="page-flow-bleed" style={row.item.style}>
                                 <div
@@ -161,7 +161,7 @@ export default function PageFlow({
                     <Fragment key={`group-${rowIndex}`}>
                         <div
                             className="page-flow-row page-flow-group"
-                            style={{ gridRow: rowIndex + 1 }}
+                            style={{ '--flow-row': rowIndex + 1 } as CSSProperties}
                         >
                             <div className="page-flow-stack">
                                 {row.entries.map((entry) =>
@@ -187,7 +187,7 @@ export default function PageFlow({
                                 className="page-flow-sidebar"
                                 data-sidebar-segment={segmentIndex + 1}
                                 aria-label={`侧栏第 ${segmentIndex + 1} 段`}
-                                style={{ gridRow: rowIndex + 1 }}
+                                style={{ '--flow-row': rowIndex + 1 } as CSSProperties}
                             >
                                 <div className={sidebarSticky ? 'sidebar-sticky' : ''}>
                                     {sidebarConfig?.render(segmentModules.blocks, segmentModules.offset)}

@@ -443,6 +443,12 @@
     padding-block: 9px;
 }
 
+/* Enlarge the crumb hit area without changing the visual rhythm. */
+.breadcrumbs-block a {
+    padding-block: 6px;
+    margin-block: -6px;
+}
+
 @media (max-width: 1023px) {
     .forum-action-rail {
         position: static;

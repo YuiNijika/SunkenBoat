@@ -127,6 +127,24 @@
     background: #fff;
 }
 
+/* Dots stay 6px tall visually but grow to a proper touch target. */
+@media (max-width: 767px) {
+    .carousel-dots {
+        gap: 0;
+    }
+
+    .carousel-dots button {
+        width: 22px;
+        height: 22px;
+        padding: 8px;
+        background-clip: content-box;
+    }
+
+    .carousel-dots button.is-active {
+        width: 30px;
+    }
+}
+
 .carousel-dots button:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;

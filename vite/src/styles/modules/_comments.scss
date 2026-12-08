@@ -1472,8 +1472,15 @@ a.comment-time:hover {
     }
 
     .comment-sort-button {
-        height: 22px;
-        padding-inline: 7px;
+        height: 30px;
+        padding-inline: 10px;
+        font-size: 11.5px;
+    }
+
+    /* Reply sits in a dense meta row; keep a real touch target. */
+    .comment-action {
+        min-height: 32px;
+        padding-inline: 2px;
     }
 
     .comment-item {

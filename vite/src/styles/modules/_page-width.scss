@@ -117,6 +117,21 @@
     min-width: 0;
 }
 
+/*
+ * Rows carry their index as `--flow-row`. Placement only applies in the
+ * multi-column desktop grid: below 1024px both rails are stacked, and a pinned
+ * row number would put the main column and the right rail in the same cell.
+ */
+@media (min-width: 1024px) {
+    .page-flow-row,
+    .page-flow-sidebar,
+    .forum-flow-row,
+    .forum-flow-left,
+    .forum-flow-right {
+        grid-row: var(--flow-row, auto);
+    }
+}
+
 @media (min-width: 1024px) {
     .page-flow.has-sidebar {
         grid-template-columns: minmax(0, 1fr) var(--sidebar-width);

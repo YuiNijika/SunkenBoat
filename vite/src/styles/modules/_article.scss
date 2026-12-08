@@ -90,6 +90,16 @@
     transition: background-color 160ms ease;
 }
 
+@media (max-width: 767px) {
+    .content-gate-btn,
+    .prose .content-gate-btn,
+    .forum-prose .content-gate-btn {
+        min-height: 36px;
+        padding: 0 16px;
+        font-size: 12.5px;
+    }
+}
+
 .content-gate-btn:hover,
 .prose .content-gate-btn:hover,
 .forum-prose .content-gate-btn:hover,
