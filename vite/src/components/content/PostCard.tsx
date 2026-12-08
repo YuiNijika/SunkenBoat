@@ -73,7 +73,7 @@ export default function PostCard({ post, variant }: Props) {
     const hasThumb = post.thumb !== '';
 
     return (
-        <Card className="surface-card group flex flex-col gap-0 p-5 transition-shadow sm:flex-row">
+        <Card className="surface-card group flex flex-col gap-0 p-4 transition-shadow sm:flex-row sm:p-5">
             {hasThumb ? <PostThumb post={post} layout="list" /> : null}
 
             <div className={'flex min-w-0 flex-1 flex-col ' + (hasThumb ? 'sm:ml-5' : '')}>

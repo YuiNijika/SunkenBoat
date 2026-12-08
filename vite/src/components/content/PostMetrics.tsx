@@ -60,7 +60,7 @@ export default function PostMetrics({ post, variant = 'simple', compact = false 
     const icon = compact ? 'size-3' : 'size-3.5';
 
     return (
-        <div className={'mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-ink-faint ' + size}>
+        <div className={'mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-3 text-ink-faint sm:gap-x-3 ' + size}>
             {post.date ? (
                 <span className="inline-flex items-center gap-1">
                     <CalendarDays className={icon} strokeWidth={1.6} aria-hidden="true" />

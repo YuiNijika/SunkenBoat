@@ -30,8 +30,9 @@
     left: 0;
     z-index: 35;
     isolation: isolate;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     align-items: stretch;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     width: 100%;
     padding: 4px calc(10px + env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));

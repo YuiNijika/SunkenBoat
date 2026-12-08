@@ -35,15 +35,42 @@
     position: relative;
     min-width: 0;
     max-width: 100%;
-    min-height: 180px;
-    aspect-ratio: 21 / 9;
+    /* Phones get a squarer frame so the baked-in artwork is not cropped. */
+    min-height: 200px;
+    aspect-ratio: 16 / 10;
+    max-height: 380px;
     overflow: hidden;
     background: var(--surface-3);
 }
 
+@media (min-width: 640px) {
+    .carousel-slide {
+        min-height: 260px;
+        aspect-ratio: 16 / 9;
+        max-height: 440px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .carousel-slide {
+        min-height: 320px;
+        aspect-ratio: 21 / 9;
+        max-height: 480px;
+    }
+}
+
 .carousel-shell.is-full .carousel-slide {
-    min-height: 220px;
-    aspect-ratio: 21 / 7;
+    min-height: 240px;
+    aspect-ratio: 16 / 9;
+    max-height: 460px;
+}
+
+@media (min-width: 1024px) {
+    .carousel-shell.is-full .carousel-slide {
+        min-height: 300px;
+        aspect-ratio: 21 / 8;
+        max-height: 560px;
+    }
 }
 
 .carousel-placeholder {
@@ -102,20 +129,22 @@
 
 .carousel-dots {
     position: absolute;
-    bottom: 12px;
+    bottom: 8px;
     left: 50%;
     display: flex;
-    gap: 6px;
+    gap: 2px;
     transform: translateX(-50%);
 }
 
+/* Dots stay 6px tall visually but keep a real hit area at every width. */
 .carousel-dots button {
-    width: 6px;
-    height: 6px;
-    padding: 0;
+    width: 18px;
+    height: 18px;
+    padding: 6px;
     border: 0;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.45);
+    background-clip: content-box;
     cursor: pointer;
     transition:
         width 180ms ease,
@@ -123,26 +152,9 @@
 }
 
 .carousel-dots button.is-active {
-    width: 20px;
+    width: 26px;
     background: #fff;
-}
-
-/* Dots stay 6px tall visually but grow to a proper touch target. */
-@media (max-width: 767px) {
-    .carousel-dots {
-        gap: 0;
-    }
-
-    .carousel-dots button {
-        width: 22px;
-        height: 22px;
-        padding: 8px;
-        background-clip: content-box;
-    }
-
-    .carousel-dots button.is-active {
-        width: 30px;
-    }
+    background-clip: content-box;
 }
 
 .carousel-dots button:focus-visible {
@@ -156,13 +168,27 @@
 }
 
 .carousel-shell.is-height-md .carousel-slide {
-    min-height: 340px;
+    min-height: 280px;
     aspect-ratio: auto;
+    max-height: none;
+}
+
+@media (min-width: 640px) {
+    .carousel-shell.is-height-md .carousel-slide {
+        min-height: 340px;
+    }
 }
 
 .carousel-shell.is-height-lg .carousel-slide {
-    min-height: 480px;
+    min-height: 360px;
     aspect-ratio: auto;
+    max-height: none;
+}
+
+@media (min-width: 640px) {
+    .carousel-shell.is-height-lg .carousel-slide {
+        min-height: 480px;
+    }
 }
 
 .carousel-shell.is-height-screen .carousel-slide {

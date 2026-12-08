@@ -41,6 +41,7 @@ export interface ThemeOptions {
     showSidebar: boolean;
     sidebarPages: string[];
     sidebarModules: string[];
+    mobileBar?: { enabled: boolean; items: string[] };
     sidebarBlocks?: Array<{ name: string; variant?: string; data?: { title?: string; limit?: number } }>;
     showUserCenter: boolean;
     sidebarPosition: 'left' | 'right';

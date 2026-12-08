@@ -27,7 +27,7 @@ export default function PostThumb({ post, layout = 'plain' }: Props) {
     const frame =
         layout === 'grid'
             ? 'aspect-[10/7] w-full'
-            : 'aspect-[10/7] w-full sm:w-[190px]';
+            : 'aspect-[16/10] w-full sm:aspect-[10/7] sm:w-[190px]';
 
     return (
         <span className={'relative block shrink-0 overflow-hidden rounded-[8px] bg-surface-3 ' + frame}>

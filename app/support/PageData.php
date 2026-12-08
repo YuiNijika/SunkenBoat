@@ -34,6 +34,10 @@ final class PageData
 
     private const LAYOUT_MODULES = ['reading-progress', 'header', 'main', 'footer', 'action-rail'];
 
+    private const MOBILE_BAR_ITEMS = ['home', 'search', 'theme', 'top'];
+
+    private const DEFAULT_MOBILE_BAR = ['home', 'search', 'theme', 'top'];
+
     private const SIDEBAR_MODULES = [
         'search',
         'toc',
@@ -3324,6 +3328,10 @@ final class PageData
             'showReadingProgress' => ($values['Show_ReadingProgress'] ?? true) === true,
             'showSidebar' => ($values['Show_Sidebar'] ?? true) === true,
             'sidebarPages' => self::sidebarPages($values['Sidebar_Pages'] ?? null),
+            'mobileBar' => self::mobileBar(
+                $values['Mobile_Bar_Items'] ?? null,
+                ($values['Mobile_Bar_Enabled'] ?? true) === true
+            ),
             'sidebarBlocks' => $sidebarBlocks,
             'sidebarModules' => array_map(
                 static fn (array $block): string => (string) $block['name'],
@@ -3484,6 +3492,33 @@ final class PageData
         }
 
         return array_values(array_unique($pages));
+    }
+
+    /**
+     * Bottom button bar for phone/tablet widths. `enabled` is the master switch;
+     * unknown items are dropped so a renamed module cannot break the bar.
+     *
+     * @return array{enabled: bool, items: list<string>}
+     */
+    private static function mobileBar(mixed $value, bool $enabled): array
+    {
+        $items = is_array($value) ? $value : [];
+        $names = [];
+
+        foreach ($items as $item) {
+            $name = is_string($item)
+                ? $item
+                : (is_array($item) ? (string) ($item['name'] ?? '') : '');
+
+            if (in_array($name, self::MOBILE_BAR_ITEMS, true) && !in_array($name, $names, true)) {
+                $names[] = $name;
+            }
+        }
+
+        return [
+            'enabled' => $enabled,
+            'items' => $names !== [] ? $names : self::DEFAULT_MOBILE_BAR,
+        ];
     }
 
     /**

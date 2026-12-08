@@ -394,6 +394,9 @@ function SiteApp({ data, appStyle }: { data: PageData; appStyle: CSSProperties }
                 <ActionRail
                     colorMode={data.theme.colorMode}
                     readingTools={data.kind === 'post' || data.kind === 'page'}
+                    enabled={data.theme.mobileBar?.enabled ?? true}
+                    items={data.theme.mobileBar?.items}
+                    homeUrl={data.site.url}
                 />
             ) : null,
     };
