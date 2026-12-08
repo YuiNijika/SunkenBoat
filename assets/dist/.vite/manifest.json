@@ -1,6 +1,6 @@
 {
   "src/lib/highlight.ts": {
-    "file": "highlight-vxibIKnF.js",
+    "file": "highlight-B22b9cD-.js",
     "name": "highlight",
     "src": "src/lib/highlight.ts",
     "isDynamicEntry": true,
@@ -9,7 +9,7 @@
     ]
   },
   "src/main.tsx": {
-    "file": "main-DylpbSBJ.js",
+    "file": "main-BUCKl3bA.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,

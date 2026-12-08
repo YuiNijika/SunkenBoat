@@ -14,7 +14,7 @@ function Badges({ post, compact = false }: { post: PostSummary; compact?: boolea
     const tags = post.tags.filter((tag) => tag.label !== '').slice(0, compact ? 2 : 3);
 
     return (
-        <div className="mb-1.5 flex flex-wrap items-center gap-[5px]">
+        <div className="mt-1.5 mb-1.5 flex flex-wrap items-center gap-[5px]">
             {categories.slice(0, 2).map((category) => (
                 <Badge
                     key={category.url + category.label}
