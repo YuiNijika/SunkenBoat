@@ -43,44 +43,10 @@ $structuredData = \SunkenBoat\Support\Seo::structuredData(
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo Escaper::html($seo['title']); ?></title>
-    <?php if ($seo['description'] !== ''): ?>
-        <meta name="description" content="<?php echo Escaper::attr($seo['description']); ?>">
-    <?php endif; ?>
-    <meta name="robots" content="<?php echo Escaper::attr($seo['robots']); ?>">
-    <link rel="canonical" href="<?php echo Escaper::url($seo['canonical']); ?>">
-    <?php if (($seo['prev'] ?? '') !== ''): ?>
-        <link rel="prev" href="<?php echo Escaper::url((string) $seo['prev']); ?>">
-    <?php endif; ?>
-    <?php if (($seo['next'] ?? '') !== ''): ?>
-        <link rel="next" href="<?php echo Escaper::url((string) $seo['next']); ?>">
-    <?php endif; ?>
-    <meta property="og:locale" content="<?php echo Escaper::attr($seo['locale']); ?>">
-    <meta property="og:type" content="<?php echo Escaper::attr($seo['type']); ?>">
-    <meta property="og:title" content="<?php echo Escaper::attr($seo['title']); ?>">
-    <?php if ($seo['description'] !== ''): ?>
-        <meta property="og:description" content="<?php echo Escaper::attr($seo['description']); ?>">
-    <?php endif; ?>
-    <meta property="og:url" content="<?php echo Escaper::url($seo['canonical']); ?>">
-    <meta property="og:site_name" content="<?php echo Escaper::attr($seo['siteName']); ?>">
-    <?php if ($seo['image'] !== ''): ?>
-        <meta property="og:image" content="<?php echo Escaper::url($seo['image']); ?>">
-        <meta property="og:image:alt" content="<?php echo Escaper::attr($seo['title']); ?>">
-    <?php endif; ?>
-    <?php if ($seo['publishedTime'] !== ''): ?>
-        <meta property="article:published_time" content="<?php echo Escaper::attr($seo['publishedTime']); ?>">
-    <?php endif; ?>
-    <?php if ($seo['modifiedTime'] !== ''): ?>
-        <meta property="article:modified_time" content="<?php echo Escaper::attr($seo['modifiedTime']); ?>">
-    <?php endif; ?>
-    <meta name="twitter:card" content="<?php echo $seo['image'] !== '' ? 'summary_large_image' : 'summary'; ?>">
-    <meta name="twitter:title" content="<?php echo Escaper::attr($seo['title']); ?>">
-    <?php if ($seo['description'] !== ''): ?>
-        <meta name="twitter:description" content="<?php echo Escaper::attr($seo['description']); ?>">
-    <?php endif; ?>
-    <?php if ($seo['image'] !== ''): ?>
-        <meta name="twitter:image" content="<?php echo Escaper::url($seo['image']); ?>">
-    <?php endif; ?>
-    <meta name="theme-color" content="<?php echo Escaper::attr($lightThemeColor); ?>">
+    <?php
+    // Platform meta, feeds and the social block all come from Typecho's header().
+    Hooks::doAction('theme.head', $archive, $seo);
+    ?>
     <script type="application/ld+json"><?php
         echo json_encode(
             $structuredData,
@@ -119,7 +85,6 @@ $structuredData = \SunkenBoat\Support\Seo::structuredData(
     <link rel="stylesheet" href="<?php echo Escaper::url(Assets::url('style.css')); ?>">
     <noscript><style>#ttdf-loader{display:none}</style></noscript>
     <?php Components::render(\TTDF\Framework::root(), 'layout/ThemeColors'); ?>
-    <?php Hooks::doAction('theme.head', $archive); ?>
 </head>
 <body class="min-h-dvh bg-bg text-ink">
 <?php echo \SunkenBoat\Support\Loader::render(); ?>

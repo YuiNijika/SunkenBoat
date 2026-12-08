@@ -25,9 +25,13 @@ final class Seo
     private const DESCRIPTION_LIMIT = 160;
 
     /**
-     * This theme owns SEO metadata, but Typecho's header still carries feed
-     * links, plugin hooks, comment reply helpers and the anti-spam script.
-     * Keep that output and suppress only the duplicate meta/canonical tags.
+     * All head metadata is produced from Typecho's own `header()` output.
+     *
+     * Typecho already owns the platform tags — feed alternates, generator,
+     * template, pingback/EditURI, the comment-reply helper and the anti-spam
+     * script — and it now also owns the description, keywords and social
+     * block. The theme only patches what Typecho cannot express: paginated
+     * canonicals, prev/next, robots, locale, share images and theme colour.
      */
     public static function register(): void
     {
@@ -35,32 +39,211 @@ final class Seo
             'theme.head',
             [\TTDF\Theme\ArchiveLayout::class, 'renderHeader']
         );
-        \TTDF\Hooks\Hooks::addAction('theme.head', [self::class, 'renderTypechoHeader'], 1);
+        /*
+         * Priority -10 runs before FrontendAssets (0) so the metadata block is
+         * printed ahead of the stylesheet and module links.
+         */
+        \TTDF\Hooks\Hooks::addAction('theme.head', [self::class, 'renderTypechoHeader'], -10);
     }
 
     public static function renderTypechoHeader(mixed ...$args): void
     {
+        $archive = null;
+        $seo = null;
+
         foreach ($args as $arg) {
-            if (!is_object($arg) || !is_callable([$arg, 'header'])) {
+            if (is_array($arg) && isset($arg['canonical'])) {
+                $seo = $arg;
                 continue;
             }
 
-            ob_start();
-            try {
-                $arg->header('description=&keywords=&social=0');
-            } finally {
-                $header = (string) ob_get_clean();
+            if (is_object($arg) && is_callable([$arg, 'header'])) {
+                $archive = $arg;
             }
-
-            $header = (string) preg_replace(
-                '#\s*<link\s+rel="canonical"[^>]*>\s*#i',
-                "\n",
-                $header
-            );
-            echo $header;
-
-            return;
         }
+
+        if ($seo === null) {
+            $seo = self::pageMeta([], $archive instanceof Archive ? $archive : null);
+        }
+
+        $scripts = [];
+        $header = self::typechoHeader($archive, $seo, $scripts);
+
+        echo $header;
+        echo self::themeMeta($seo);
+
+        if ($scripts !== []) {
+            echo "\n    " . implode("\n    ", $scripts) . "\n    ";
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $seo
+     */
+    /**
+     * @param array<string, mixed> $seo
+     * @param list<string> $scripts Collects inline scripts moved after the meta.
+     */
+    private static function typechoHeader(?object $archive, array $seo, array &$scripts = []): string
+    {
+        if ($archive === null) {
+            return '';
+        }
+
+        ob_start();
+        try {
+            $archive->header(http_build_query([
+                'description' => self::str($seo['description'] ?? ''),
+                'keywords' => implode(',', self::keywords()),
+                'social' => 1,
+            ]));
+        } finally {
+            $header = (string) ob_get_clean();
+        }
+
+        /*
+         * Typecho prints its canonical for single entries only, so it would
+         * collapse every paginated archive into the first page. The social
+         * block also keeps the raw archive title and description, which ignore
+         * the theme separator and the fallback paragraph.
+         */
+        $header = (string) preg_replace('#\s*<link\s+rel="canonical"[^>]*>\s*#i', "\n", $header);
+
+        $title = self::str($seo['title'] ?? '');
+        $description = self::str($seo['description'] ?? '');
+        $header = self::rewriteMeta($header, 'og:url', self::str($seo['canonical'] ?? ''));
+        $header = self::rewriteMeta($header, 'og:title', $title);
+        $header = self::rewriteMeta($header, 'twitter:title', $title);
+        $header = self::rewriteMeta($header, 'og:description', $description);
+        $header = self::rewriteMeta($header, 'twitter:description', $description);
+        $header = self::rewriteMeta(
+            $header,
+            'twitter:card',
+            self::str($seo['image'] ?? '') !== '' ? 'summary_large_image' : 'summary'
+        );
+
+        /*
+         * Typecho drops the comment-reply helper and the anti-spam script into
+         * the middle of the meta block. Move them behind the metadata so the
+         * head reads meta → canonical → scripts.
+         */
+        $header = (string) preg_replace_callback(
+            '#<script\b[^>]*>.*?</script>#is',
+            static function (array $match) use (&$scripts): string {
+                $scripts[] = $match[0];
+
+                return '';
+            },
+            $header
+        );
+
+        return rtrim($header) . "\n    ";
+    }
+
+    /**
+     * Replace the `content` attribute of the first `<meta>` carrying a key.
+     *
+     * Typecho prints combined tags (`name="twitter:title" property="og:title"`),
+     * so rewriting by content keeps both names consistent in one pass.
+     */
+    private static function rewriteMeta(string $header, string $key, string $value): string
+    {
+        if ($value === '') {
+            return $header;
+        }
+
+        return (string) preg_replace_callback(
+            '#<meta\b[^>]*' . preg_quote($key, '#') . '[^>]*>#i',
+            static function (array $match) use ($value): string {
+                return (string) preg_replace(
+                    '#content="[^"]*"#i',
+                    'content="' . Escaper::attr($value) . '"',
+                    $match[0],
+                    1
+                );
+            },
+            $header,
+            1
+        );
+    }
+
+    /**
+     * Metadata Typecho does not emit: paginated canonical, prev/next, robots,
+     * locale, share image, article timestamps and the browser theme colour.
+     *
+     * @param array<string, mixed> $seo
+     */
+    private static function themeMeta(array $seo): string
+    {
+        $values = \TTDF\Theme\Settings::values();
+        $light = self::str($values['Color_Background'] ?? '');
+        $dark = self::str($values['Color_Background_Dark'] ?? '');
+        $lines = [];
+
+        $canonical = self::str($seo['canonical'] ?? '');
+        if ($canonical !== '') {
+            $lines[] = '<link rel="canonical" href="' . Escaper::url($canonical) . '" />';
+        }
+
+        $prev = self::str($seo['prev'] ?? '');
+        if ($prev !== '') {
+            $lines[] = '<link rel="prev" href="' . Escaper::url($prev) . '" />';
+        }
+
+        $next = self::str($seo['next'] ?? '');
+        if ($next !== '') {
+            $lines[] = '<link rel="next" href="' . Escaper::url($next) . '" />';
+        }
+
+        $lines[] = '<meta name="robots" content="' . Escaper::attr(self::str($seo['robots'] ?? 'index,follow')) . '" />';
+        $lines[] = '<meta property="og:locale" content="' . Escaper::attr(self::str($seo['locale'] ?? 'zh_CN')) . '" />';
+
+        $image = self::str($seo['image'] ?? '');
+        if ($image !== '') {
+            $lines[] = '<meta property="og:image" content="' . Escaper::url($image) . '" />';
+            $lines[] = '<meta property="og:image:alt" content="' . Escaper::attr(self::str($seo['title'] ?? '')) . '" />';
+            $lines[] = '<meta name="twitter:image" content="' . Escaper::url($image) . '" />';
+        }
+
+        $published = self::str($seo['publishedTime'] ?? '');
+        if ($published !== '') {
+            $lines[] = '<meta property="article:published_time" content="' . Escaper::attr($published) . '" />';
+        }
+
+        $modified = self::str($seo['modifiedTime'] ?? '');
+        if ($modified !== '') {
+            $lines[] = '<meta property="article:modified_time" content="' . Escaper::attr($modified) . '" />';
+        }
+
+        $lines[] = '<meta name="theme-color" content="' . Escaper::attr($light !== '' ? $light : '#f3f5f7') . '" />';
+
+        return "\n    " . implode("\n    ", $lines) . "\n    ";
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function keywords(): array
+    {
+        $values = \TTDF\Theme\Settings::values();
+        $raw = self::str($values['Seo_Keywords'] ?? '');
+        if ($raw === '') {
+            return [];
+        }
+
+        $keywords = [];
+
+        // The field accepts one keyword per line or comma/顿号 separated lists.
+        foreach (preg_split('/[\r\n]+/u', $raw) ?: [] as $line) {
+            foreach (preg_split('/[,，、]+/u', $line) ?: [] as $item) {
+                $item = trim(strip_tags($item));
+                if ($item !== '' && !in_array($item, $keywords, true)) {
+                    $keywords[] = $item;
+                }
+            }
+        }
+
+        return $keywords;
     }
 
     /**
@@ -278,10 +461,11 @@ final class Seo
                 if ($pagination['page'] > 1 && $pagination['base'] !== '') {
                     return self::pageUrl($pagination['base'], $pagination['page'], $archive);
                 }
-            } elseif (
-                !$archive->is('search')
-                && !$archive->is('404')
-            ) {
+            } elseif (!$archive->is('404')) {
+                /*
+                 * Search results stay noindex, but their canonical still points
+                 * at the query instead of collapsing into the home page.
+                 */
                 // Paginated archives keep a self-referencing canonical so page
                 // two and later are not collapsed into the first page.
                 if ($pagination['page'] > 1 && $pagination['base'] !== '') {
