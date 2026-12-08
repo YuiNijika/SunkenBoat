@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SunkenBoat\Support;
 
-use TTDF\Compat\Typecho;
 use TTDF\Hooks\Hooks;
 use TTDF\Http\Request;
 use TTDF\Http\Response;
@@ -24,6 +23,10 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
  * approved-comment queries, feeds and public widgets cannot expose them. The
  * companion table stores the three intended recipients: the article author,
  * the comment author and the comment being replied to.
+ *
+ * The public listing keeps the framework in charge of filtering, ordering and
+ * pagination: `rest.v2.comment.scope` widens the status set for participants
+ * and `rest.v2.comment.item` restores the theme markup plus the `private` flag.
  */
 final class CommentPrivacy
 {
@@ -45,16 +48,125 @@ final class CommentPrivacy
 
     private static bool $installed = false;
 
-    private static bool $settingsWrite = false;
-
     public static function register(): void
     {
-        Hooks::addAction('rest.request', [self::class, 'settingsRequest']);
-        Hooks::addFilter('rest.response', [self::class, 'settingsResponse'], 30);
+        Hooks::addFilter('rest.v2.comment.scope', [self::class, 'commentScope'], 30);
+        Hooks::addFilter('rest.v2.comment.item', [self::class, 'commentItem'], 30);
         Hooks::addAction('rest.v2.comment.created', [self::class, 'commentCreated'], 5);
         Hooks::addFilter('rest.v2.comment.status', [self::class, 'commentStatus'], 30);
         Hooks::addFilter('rest.v2.response', [self::class, 'filterRestResponse'], 30);
+        Hooks::addAction('framework.settings.saved', [self::class, 'settingsSaved'], 10);
     }
+
+    /**
+     * Widen the public comment scope for participants without leaving SQL.
+     *
+     * The framework always applies `status IN (…)` and ANDs the extra clause,
+     * so totals and pagination stay correct for every viewer.
+     *
+     * Typecho's column filter quotes every bare word inside a where() string,
+     * which makes subqueries unusable. The visible private ids are therefore
+     * resolved first and passed as an IN list.
+     *
+     * @param array<string, mixed>|null $identity
+     * @return array{statuses: list<string>, where: array{0: string, 1: list<mixed>}}|null
+     */
+    public static function commentScope(mixed $scope, int $cid, mixed $identity): ?array
+    {
+        unset($scope);
+        if ($cid <= 0 || !self::enabled() || !self::available()) {
+            return null;
+        }
+
+        $viewerUid = is_array($identity) ? max(0, (int) ($identity['uid'] ?? 0)) : 0;
+        if ($viewerUid <= 0) {
+            return null;
+        }
+
+        $coids = self::participantCoids($viewerUid);
+        if ($coids === []) {
+            return null;
+        }
+
+        return [
+            'statuses' => ['approved', 'private'],
+            'where' => ['(status <> ? OR coid IN ?)', ['private', $coids]],
+        ];
+    }
+
+    /**
+     * Comment ids this user is allowed to see even though they are private.
+     *
+     * @return list<int>
+     */
+    private static function participantCoids(int $viewerUid): array
+    {
+        if ($viewerUid <= 0) {
+            return [];
+        }
+
+        try {
+            $db = Db::get();
+            $rows = $db->fetchAll(
+                $db->select('coid')
+                    ->from(self::TABLE)
+                    ->where(
+                        'comment_author_id = ? OR article_author_id = ? OR parent_author_id = ?',
+                        $viewerUid,
+                        $viewerUid,
+                        $viewerUid
+                    )
+                    ->limit(500)
+            );
+        } catch (\Throwable) {
+            return [];
+        }
+
+        $coids = [];
+        foreach ($rows as $row) {
+            $coid = (int) (is_array($row) ? ($row['coid'] ?? 0) : 0);
+            if ($coid > 0) {
+                $coids[] = $coid;
+            }
+        }
+
+        return $coids;
+    }
+
+    /**
+     * Restore the theme's comment markup and expose the privacy flag.
+     *
+     * @param array<string, mixed> $item
+     * @param array<string, mixed>|null $row
+     * @return array<string, mixed>
+     */
+    public static function commentItem(mixed $item, mixed $identity, mixed $row = null): array
+    {
+        unset($identity);
+        $item = is_array($item) ? $item : [];
+        $raw = is_array($row) ? (string) ($row['text'] ?? '') : '';
+
+        if ($raw !== '') {
+            $item['text'] = $raw;
+            $item['html'] = CommentMarkup::html($raw);
+        }
+
+        $item['private'] = (string) ($item['status'] ?? '') === 'private';
+
+        return $item;
+    }
+
+    /**
+     * @param array<string, mixed> $settings
+     */
+    public static function settingsSaved(array $settings, string $theme = ''): void
+    {
+        unset($theme);
+        if (($settings['Comments_Private_Enabled'] ?? false) === true) {
+            self::install();
+        }
+    }
+
 
     public static function enabled(): bool
     {
@@ -315,6 +427,12 @@ final class CommentPrivacy
      * Replace the public v2 comment list with an exact, filtered projection of
      * approved comments plus private comments visible to the current viewer.
      */
+    /**
+     * Mark created and updated payloads whose row is private.
+     *
+     * Visibility itself is handled by `rest.v2.comment.scope`, so list payloads
+     * are no longer rewritten here.
+     */
     public static function filterRestResponse(mixed $payload, int $status, string $scope): mixed
     {
         if (
@@ -327,31 +445,6 @@ final class CommentPrivacy
 
         $method = strtoupper(Request::method());
         $path = self::requestPath();
-        if ($method === 'GET' && $path === 'comments') {
-            $cid = Request::queryInt('cid', 0);
-            if ($cid <= 0) {
-                return $payload;
-            }
-
-            $page = max(1, Request::queryInt('page', 1));
-            $pageSize = max(1, min(50, Request::queryInt('pageSize', 10)));
-            $descending = Request::queryString('order', 'asc') === 'desc';
-            $result = self::commentPage($cid, self::viewerUid(), $page, $pageSize, $descending);
-            $payload['data'] = $result['items'];
-            $payload['meta'] = array_replace(
-                is_array($payload['meta'] ?? null) ? $payload['meta'] : [],
-                [
-                    'page' => $page,
-                    'pageSize' => $pageSize,
-                    'total' => $result['total'],
-                    'lastPage' => $result['total'] === 0
-                        ? 0
-                        : (int) ceil($result['total'] / $pageSize),
-                ]
-            );
-
-            return $payload;
-        }
 
         if ($method === 'POST' && $path === 'comments' && is_array($payload['data'] ?? null)) {
             $coid = (int) ($payload['data']['coid'] ?? 0);
@@ -535,90 +628,6 @@ final class CommentPrivacy
             . '私密评论仅对文章作者、评论者及被回复者可见</li>';
 
         return $notice . implode('', $items);
-    }
-
-    /**
-     * @return array{page: int, pageSize: int, total: int, lastPage: int}
-     */
-    private static function commentPage(
-        int $cid,
-        int $viewerUid,
-        int $page,
-        int $pageSize,
-        bool $descending
-    ): array {
-        try {
-            $db = Db::get();
-            $rows = $db->fetchAll(
-                $db->select(
-                    'coid',
-                    'cid',
-                    'author',
-                    'authorId',
-                    'ownerId',
-                    'mail',
-                    'url',
-                    'text',
-                    'status',
-                    'parent',
-                    'created'
-                )
-                    ->from('table.comments')
-                    ->where('cid = ?', $cid)
-                    ->where('status IN ?', ['approved', 'private'])
-                    ->order('created', $descending ? Db::SORT_DESC : Db::SORT_ASC)
-            );
-        } catch (\Throwable) {
-            return ['page' => $page, 'pageSize' => $pageSize, 'total' => 0, 'lastPage' => 0];
-        }
-
-        $visible = [];
-        foreach ($rows as $row) {
-            if (!is_array($row)) {
-                continue;
-            }
-            $private = (string) ($row['status'] ?? '') === 'private';
-            if ($private && !self::canView((int) ($row['coid'] ?? 0), $viewerUid)) {
-                continue;
-            }
-            $visible[] = $row;
-        }
-
-        $total = count($visible);
-        $items = array_slice($visible, ($page - 1) * $pageSize, $pageSize);
-        $items = array_map(static function (array $row): array {
-            $authorId = (int) ($row['authorId'] ?? 0);
-            $text = (string) ($row['text'] ?? '');
-            $html = CommentMarkup::html($text);
-
-            return [
-                'coid' => (int) ($row['coid'] ?? 0),
-                'cid' => (int) ($row['cid'] ?? 0),
-                'author' => (string) ($row['author'] ?? ''),
-                'authorId' => $authorId,
-                'ownerId' => (int) ($row['ownerId'] ?? 0),
-                'avatar' => Avatar::forUser(
-                    $authorId,
-                    (string) ($row['mail'] ?? ''),
-                    90
-                ),
-                'url' => self::safeUrl((string) ($row['url'] ?? '')),
-                'text' => $text,
-                'html' => $html,
-                'parent' => (int) ($row['parent'] ?? 0),
-                'created' => date('c', (int) ($row['created'] ?? 0)),
-                'status' => (string) ($row['status'] ?? 'approved'),
-                'private' => (string) ($row['status'] ?? '') === 'private',
-            ];
-        }, $items);
-
-        return [
-            'page' => $page,
-            'pageSize' => $pageSize,
-            'total' => $total,
-            'lastPage' => $total === 0 ? 0 : (int) ceil($total / $pageSize),
-            'items' => $items,
-        ];
     }
 
     /**
@@ -853,25 +862,6 @@ final class CommentPrivacy
         return $authors;
     }
 
-    private static function viewerUid(): int
-    {
-        try {
-            $identity = \TTDF\Http\Rest\V2\Auth::identity();
-            if (is_array($identity) && (int) ($identity['uid'] ?? 0) > 0) {
-                return (int) $identity['uid'];
-            }
-        } catch (\Throwable) {
-            // Fall back to Typecho's cookie-backed user widget below.
-        }
-
-        try {
-            $user = User::alloc();
-
-            return $user->hasLogin() ? max(0, (int) $user->uid) : 0;
-        } catch (\Throwable) {
-            return 0;
-        }
-    }
 
     private static function requested(mixed $value): bool
     {
@@ -935,23 +925,5 @@ final class CommentPrivacy
         }
 
         return date('Y-m-d', $timestamp);
-    }
-
-    public static function settingsRequest(string $method, string $path, string $scope): void
-    {
-        unset($scope);
-        self::$settingsWrite = in_array(strtoupper($method), ['POST', 'PUT', 'PATCH'], true)
-            && ($path === 'admin/options' || str_starts_with($path, 'admin/options/'));
-    }
-
-    public static function settingsResponse(mixed $payload, int $status, string $scope): array
-    {
-        unset($scope);
-        if (self::$settingsWrite && $status < 400) {
-            self::install();
-        }
-        self::$settingsWrite = false;
-
-        return is_array($payload) ? $payload : [];
     }
 }
