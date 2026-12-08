@@ -3316,6 +3316,7 @@ final class PageData
         $values = Settings::values();
         $sidebarPosition = (string) ($values['Sidebar_Position'] ?? 'right');
         $footerLayout = (string) ($values['Footer_Layout'] ?? 'columns');
+        $sidebarBlocks = self::sidebarBlocks($values['Sidebar_Modules'] ?? null);
 
         return [
             'colorMode' => (string) ($values['Color_Mode'] ?? 'auto'),
@@ -3323,7 +3324,11 @@ final class PageData
             'showReadingProgress' => ($values['Show_ReadingProgress'] ?? true) === true,
             'showSidebar' => ($values['Show_Sidebar'] ?? true) === true,
             'sidebarPages' => self::sidebarPages($values['Sidebar_Pages'] ?? null),
-            'sidebarModules' => self::sidebarModules($values['Sidebar_Modules'] ?? null),
+            'sidebarBlocks' => $sidebarBlocks,
+            'sidebarModules' => array_map(
+                static fn (array $block): string => (string) $block['name'],
+                $sidebarBlocks
+            ),
             'showUserCenter' => ($values['Show_UserCenter'] ?? false) === true,
             'sidebarPosition' => in_array($sidebarPosition, ['left', 'right'], true)
                 ? $sidebarPosition
@@ -3482,24 +3487,56 @@ final class PageData
     }
 
     /**
-     * @return list<string>
+     * Sidebar entries keep their settings order because the customizer binds a
+     * rendered widget back to its row in the `Blocks` field.
+     *
+     * @return list<array{name: string, variant: string, data: array{title: string, limit: int}}>
      */
-    private static function sidebarModules(mixed $value): array
+    private static function sidebarBlocks(mixed $value): array
     {
         $items = is_array($value) ? $value : [];
-        $modules = [];
+        $blocks = [];
 
         foreach ($items as $item) {
-            $name = is_string($item)
-                ? $item
-                : (is_array($item) ? (string) ($item['name'] ?? '') : '');
-
-            if (in_array($name, self::SIDEBAR_MODULES, true) && !in_array($name, $modules, true)) {
-                $modules[] = $name;
+            $spec = self::normalizeSpec($item);
+            if ($spec === null || !in_array($spec['name'], self::SIDEBAR_MODULES, true)) {
+                continue;
             }
+
+            $blocks[] = [
+                'name' => $spec['name'],
+                'variant' => $spec['variant'],
+                'data' => self::sidebarModuleData($spec['data']),
+            ];
         }
 
-        return $modules !== [] ? $modules : self::SIDEBAR_MODULES;
+        if ($blocks !== []) {
+            return $blocks;
+        }
+
+        foreach (self::SIDEBAR_MODULES as $name) {
+            $blocks[] = [
+                'name' => $name,
+                'variant' => '',
+                'data' => ['title' => '', 'limit' => 0],
+            ];
+        }
+
+        return $blocks;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     * @return array{title: string, limit: int}
+     */
+    private static function sidebarModuleData(array $data): array
+    {
+        $limit = isset($data['limit']) && is_numeric($data['limit']) ? (int) $data['limit'] : 0;
+
+        return [
+            'title' => self::text($data, 'title', ''),
+            'limit' => max(0, min(20, $limit)),
+        ];
     }
 
     /**

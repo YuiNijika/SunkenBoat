@@ -13,6 +13,7 @@ import ReadingProgress from './components/layout/ReadingProgress';
 import SiteFooter from './components/layout/SiteFooter';
 import SiteHeader from './components/layout/SiteHeader';
 import SiteSidebar from './components/layout/SiteSidebar';
+import type { SidebarBlock } from './components/layout/SiteSidebar';
 import PaidContentRuntime from './components/content/PaidContentRuntime';
 import { Toaster } from './components/ui/sonner';
 import { parseArticle } from './lib/article';
@@ -109,7 +110,9 @@ function useBlockEntrance(enabled: boolean, effect: string) {
 
         const scan = () => {
             document.querySelectorAll<HTMLElement>('[data-block]').forEach((node) => {
-                if (animated.has(node)) {
+                // Sidebar widgets carry `data-block` for the customizer bridge
+                // only; they should not join the flow entrance animation.
+                if (animated.has(node) || node.closest('[data-block-slot="sidebar"]')) {
                     return;
                 }
 
@@ -288,14 +291,15 @@ function SiteApp({ data, appStyle }: { data: PageData; appStyle: CSSProperties }
         ) : null;
     const sidebarSpec = twoColumn
         ? {
-              modules: data.theme.sidebarModules,
-              render: (modules: string[]) => (
+              blocks: data.theme.sidebarBlocks ?? [],
+              render: (blocks: SidebarBlock[], offset: number) => (
                   <SiteSidebar
                       site={sidebarSite}
                       widgets={widgets}
                       toc={toc}
                       tocTitle={prose?.tocTitle ?? ''}
-                      modules={modules}
+                      blocks={blocks}
+                      offset={offset}
                       api={data.api?.user}
                   />
               ),

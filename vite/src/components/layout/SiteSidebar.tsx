@@ -10,13 +10,35 @@ import { Card } from '../ui/card';
 import type { TocItem } from '../../lib/article';
 import type { SiteInfo, UserApiEndpoints, WidgetsData } from '../../types';
 
+export interface SidebarBlock {
+    name: string;
+    variant?: string;
+    data?: { title?: string; limit?: number };
+}
+
 interface Props {
     site: SiteInfo;
     widgets: WidgetsData;
     toc?: TocItem[];
     tocTitle?: string;
+    /** Settings-backed entries; `modules` stays as a name-only fallback. */
+    blocks?: SidebarBlock[];
     modules?: string[];
+    /** Settings offset when the sidebar is split across layout rows. */
+    offset?: number;
     api?: UserApiEndpoints;
+}
+
+function entryTitle(entry: SidebarBlock, fallback: string): string {
+    const title = String(entry.data?.title ?? '').trim();
+
+    return title !== '' ? title : fallback;
+}
+
+function entryLimit(entry: SidebarBlock, fallback: number): number {
+    const limit = Number(entry.data?.limit ?? 0);
+
+    return Number.isFinite(limit) && limit > 0 ? limit : fallback;
 }
 
 function Panel({
@@ -50,10 +72,15 @@ export default function SiteSidebar({
     widgets,
     toc = [],
     tocTitle = '',
+    blocks,
     modules = ['search', 'toc', 'user-card', 'site-card', 'recent-posts', 'categories', 'tags'],
+    offset = 0,
     api,
 }: Props) {
     const { stats, recent, categories, tags } = widgets;
+    const entries: SidebarBlock[] = blocks && blocks.length > 0
+        ? blocks
+        : modules.map((name) => ({ name, data: {} }));
     const counters = [
         { label: '文章', value: stats.posts },
         { label: '评论', value: stats.comments },
@@ -61,9 +88,9 @@ export default function SiteSidebar({
         { label: '标签', value: stats.tags },
     ];
 
-    const panels: Record<string, ReactNode> = {
-        search: (
-            <Panel title="搜索">
+    const panels: Record<string, (entry: SidebarBlock) => ReactNode> = {
+        search: (entry) => (
+            <Panel title={entryTitle(entry, '搜索')}>
                 <button
                     type="button"
                     className="flex w-full items-center gap-2 rounded-[8px] border border-line bg-surface-2 px-3 py-2 text-left text-[12px] text-ink-faint transition-colors hover:border-brand hover:text-brand"
@@ -74,8 +101,8 @@ export default function SiteSidebar({
                 </button>
             </Panel>
         ),
-        stats: (
-            <Panel title="站点统计" aside={<span>实时</span>}>
+        stats: (entry) => (
+            <Panel title={entryTitle(entry, '站点统计')} aside={<span>实时</span>}>
                 <dl className="grid grid-cols-2 gap-2">
                     {counters.map((counter) => (
                         <div
@@ -93,14 +120,14 @@ export default function SiteSidebar({
                 </dl>
             </Panel>
         ),
-        toc:
+        toc: (entry) =>
             toc.length > 0 ? (
-                <Panel title={tocTitle || '本页目录'}>
+                <Panel title={entryTitle(entry, tocTitle || '本页目录')}>
                     <Toc items={toc} title="" />
                 </Panel>
             ) : null,
-        'user-card': <SidebarUserCard api={api} />,
-        'site-card': (
+        'user-card': () => <SidebarUserCard api={api} />,
+        'site-card': () => (
             <Card className="surface-card gap-0 overflow-hidden p-0">
                 <div className="site-profile-cover relative h-[84px]" aria-hidden="true">
                     <span className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.2),transparent_38%)]" />
@@ -157,11 +184,11 @@ export default function SiteSidebar({
                 </div>
             </Card>
         ),
-        'recent-posts':
+        'recent-posts': (entry) =>
             recent.length > 0 ? (
-                <Panel title="最新文章" aside={<span>最近更新</span>} contentClassName="-mx-[5px]">
+                <Panel title={entryTitle(entry, '最新文章')} aside={<span>最近更新</span>} contentClassName="-mx-[5px]">
                     <ul>
-                        {recent.map((post) => (
+                        {recent.slice(0, entryLimit(entry, recent.length)).map((post) => (
                             <li key={post.url} className="group flex gap-2.5 p-2.5">
                                 <a
                                     className="relative block w-24 shrink-0 overflow-hidden rounded-[8px] bg-surface-3 aspect-[10/7]"
@@ -203,11 +230,11 @@ export default function SiteSidebar({
                     </ul>
                 </Panel>
             ) : null,
-        categories:
+        categories: (entry) =>
             categories.length > 0 ? (
-                <Panel title="文章分类" aside={<span>{categories.length} 个</span>}>
+                <Panel title={entryTitle(entry, '文章分类')} aside={<span>{categories.length} 个</span>}>
                     <ul>
-                        {categories.map((category) => (
+                        {categories.slice(0, entryLimit(entry, categories.length)).map((category) => (
                             <li key={category.url + category.label}>
                                 <a
                                     className="group flex items-center justify-between gap-3 py-1.5 text-[14px] text-ink-soft transition-colors hover:text-brand"
@@ -224,10 +251,10 @@ export default function SiteSidebar({
                     </ul>
                 </Panel>
             ) : null,
-        tags:
+        tags: (entry) =>
             tags.length > 0 ? (
                 <Panel
-                    title="热门标签"
+                    title={entryTitle(entry, '热门标签')}
                     aside={
                         <a className="inline-flex items-center gap-0.5 hover:text-brand" href={site.url}>
                             全部
@@ -236,7 +263,7 @@ export default function SiteSidebar({
                     }
                 >
                     <ul className="flex flex-wrap gap-[5px]">
-                        {tags.map((tag) => (
+                        {tags.slice(0, entryLimit(entry, tags.length)).map((tag) => (
                             <li key={tag.url + tag.label}>
                                 <Badge
                                     asChild
@@ -253,19 +280,35 @@ export default function SiteSidebar({
     };
 
     if (import.meta.env.DEV) {
-        const unknown = modules.filter(
-            (module) => !Object.prototype.hasOwnProperty.call(panels, module)
-        );
+        const unknown = entries
+            .map((entry) => entry.name)
+            .filter((name) => !Object.prototype.hasOwnProperty.call(panels, name));
         if (unknown.length > 0) {
             console.warn('[TTDF] Unknown sidebar modules', unknown);
         }
     }
 
     return (
-        <div className="grid gap-5">
-            {modules.map((module) => (
-                <Fragment key={module}>{panels[module] ?? null}</Fragment>
-            ))}
+        <div className="grid gap-5" data-block-slot="sidebar">
+            {entries.map((entry, index) => {
+                const panel = panels[entry.name];
+                if (!panel) {
+                    return null;
+                }
+
+                return (
+                    <Fragment key={`${entry.name}-${index}`}>
+                        <div
+                            className="sidebar-block"
+                            data-block={entry.name}
+                            data-block-index={offset + index}
+                            data-block-field="Sidebar_Modules"
+                        >
+                            {panel(entry)}
+                        </div>
+                    </Fragment>
+                );
+            })}
         </div>
     );
 }

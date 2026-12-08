@@ -32,6 +32,12 @@ final class AccountCustomizer
             'kind' => 'account',
             'slot' => 'main',
         ];
+        // The sidebar renders on several page types, so it is a global zone:
+        // `kind: any` keeps whatever page the customizer is previewing.
+        $map['Sidebar_Modules'] = [
+            'kind' => 'any',
+            'slot' => 'sidebar',
+        ];
 
         return $map;
     }

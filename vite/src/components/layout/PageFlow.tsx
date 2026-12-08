@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { splitSegments } from '../../lib/segments';
+import type { SidebarBlock } from './SiteSidebar';
 
 export interface PageFlowItem {
     key: string;
@@ -22,8 +23,8 @@ interface Props {
 }
 
 export interface PageFlowSidebar {
-    modules: string[];
-    render: (modules: string[]) => ReactNode;
+    blocks: SidebarBlock[];
+    render: (blocks: SidebarBlock[], offset: number) => ReactNode;
 }
 
 interface FlowEntry {
@@ -96,17 +97,24 @@ export default function PageFlow({
         return acc;
     }, []);
     const sidebarConfig =
-        sidebar && sidebar.modules.length > 0 ? sidebar : undefined;
+        sidebar && sidebar.blocks.length > 0 ? sidebar : undefined;
     const hasSidebar = Boolean(sidebarConfig) && groupRows.length > 0;
-    const sidebarModules =
-        sidebarConfig && hasSidebar
-            ? splitSegments(sidebarConfig.modules, groupRows.length)
-            : [];
-    const sidebarByRow = new Map<number, string[]>();
+    // Segments keep the original settings offset so the customizer can bind a
+    // rendered widget back to the right row of the sidebar field.
+    const segments: Array<{ blocks: SidebarBlock[]; offset: number }> = [];
+    let cursor = 0;
+    (sidebarConfig && hasSidebar
+        ? splitSegments(sidebarConfig.blocks, groupRows.length)
+        : []
+    ).forEach((blocks) => {
+        segments.push({ blocks, offset: cursor });
+        cursor += blocks.length;
+    });
+    const sidebarByRow = new Map<number, { blocks: SidebarBlock[]; offset: number }>();
     groupRows.forEach((rowIndex, index) => {
-        const modules = sidebarModules[index] ?? [];
-        if (modules.length > 0) {
-            sidebarByRow.set(rowIndex, modules);
+        const segment = segments[index];
+        if (segment && segment.blocks.length > 0) {
+            sidebarByRow.set(rowIndex, segment);
         }
     });
 
@@ -182,7 +190,7 @@ export default function PageFlow({
                                 style={{ gridRow: rowIndex + 1 }}
                             >
                                 <div className={sidebarSticky ? 'sidebar-sticky' : ''}>
-                                    {sidebarConfig?.render(segmentModules)}
+                                    {sidebarConfig?.render(segmentModules.blocks, segmentModules.offset)}
                                 </div>
                             </aside>
                         ) : null}

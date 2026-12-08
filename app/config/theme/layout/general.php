@@ -88,14 +88,47 @@ return [
                 'placeholder' => '选择侧栏模块…',
                 'reorder' => ['drag', 'buttons'],
                 'options' => [
-                    'search' => ['label' => '搜索框'],
-                    'toc' => ['label' => '文章目录'],
+                    'search' => [
+                        'label' => '搜索框',
+                        'fields' => [
+                            ['type' => 'Text', 'name' => 'title', 'label' => '标题', 'placeholder' => '留空使用默认标题'],
+                        ],
+                    ],
+                    'toc' => [
+                        'label' => '文章目录',
+                        'fields' => [
+                            ['type' => 'Text', 'name' => 'title', 'label' => '标题', 'placeholder' => '留空使用默认标题'],
+                        ],
+                    ],
                     'user-card' => ['label' => '用户信息'],
                     'site-card' => ['label' => '站点卡片'],
-                    'stats' => ['label' => '站点统计'],
-                    'recent-posts' => ['label' => '最新文章'],
-                    'categories' => ['label' => '文章分类'],
-                    'tags' => ['label' => '热门标签'],
+                    'stats' => [
+                        'label' => '站点统计',
+                        'fields' => [
+                            ['type' => 'Text', 'name' => 'title', 'label' => '标题', 'placeholder' => '留空使用默认标题'],
+                        ],
+                    ],
+                    'recent-posts' => [
+                        'label' => '最新文章',
+                        'fields' => [
+                            ['type' => 'Text', 'name' => 'title', 'label' => '标题', 'placeholder' => '留空使用默认标题'],
+                            ['type' => 'Number', 'name' => 'limit', 'label' => '显示数量', 'value' => 0, 'min' => 0, 'max' => 20, 'step' => 1, 'description' => '0 表示使用主题默认数量。'],
+                        ],
+                    ],
+                    'categories' => [
+                        'label' => '文章分类',
+                        'fields' => [
+                            ['type' => 'Text', 'name' => 'title', 'label' => '标题', 'placeholder' => '留空使用默认标题'],
+                            ['type' => 'Number', 'name' => 'limit', 'label' => '显示数量', 'value' => 0, 'min' => 0, 'max' => 20, 'step' => 1, 'description' => '0 表示全部分类。'],
+                        ],
+                    ],
+                    'tags' => [
+                        'label' => '热门标签',
+                        'fields' => [
+                            ['type' => 'Text', 'name' => 'title', 'label' => '标题', 'placeholder' => '留空使用默认标题'],
+                            ['type' => 'Number', 'name' => 'limit', 'label' => '显示数量', 'value' => 0, 'min' => 0, 'max' => 20, 'step' => 1, 'description' => '0 表示全部标签。'],
+                        ],
+                    ],
                 ],
             ],
             [
