@@ -15,6 +15,7 @@ import {
 import type { LoaderFunctionArgs } from 'react-router-dom';
 import NProgress from 'nprogress';
 import App from '../App';
+import PageSkeleton from '../components/layout/PageSkeleton';
 import { parsePageData } from '../types';
 import type { PageData } from '../types';
 import { Button } from '../components/ui/button';
@@ -456,6 +457,7 @@ function RouteLinkInterceptor() {
                 return;
             }
 
+            window.dispatchEvent(new CustomEvent('ttdf:route-pending'));
             navigate(url.pathname + url.search + url.hash, { viewTransition: true });
         };
 
@@ -564,7 +566,31 @@ function RouteAppNavigationBridge() {
 function RoutePage() {
     const payload = useLoaderData() as RoutePayload;
     const location = useLocation();
+    const navigation = useNavigation();
+    const [booting, setBooting] = useState(true);
+    const [pending, setPending] = useState(false);
     const [previewPayload, setPreviewPayload] = useState<RoutePayload | null>(null);
+
+    useEffect(() => {
+        // The PHP boot overlay is removed after 420ms; keep the skeleton up
+        // until it is gone so the first visible paint is already structured.
+        const timer = window.setTimeout(() => setBooting(false), 520);
+        return () => window.clearTimeout(timer);
+    }, []);
+
+    useEffect(() => {
+        const onPending = () => setPending(true);
+        window.addEventListener('ttdf:route-pending', onPending);
+        return () => window.removeEventListener('ttdf:route-pending', onPending);
+    }, []);
+
+    useEffect(() => {
+        if (navigation.state !== 'idle' || !pending) {
+            return;
+        }
+        const timer = window.setTimeout(() => setPending(false), 140);
+        return () => window.clearTimeout(timer);
+    }, [navigation.state, pending]);
 
     useEffect(() => {
         if (window.parent === window) {
@@ -660,6 +686,10 @@ function RoutePage() {
     }, [location.key]);
 
     const activePayload = previewPayload ?? payload;
+
+    if (booting || pending || navigation.state !== 'idle') {
+        return <PageSkeleton kind={activePayload.data.kind} />;
+    }
 
     return (
         <>

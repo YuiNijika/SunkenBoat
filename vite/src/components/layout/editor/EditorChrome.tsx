@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Badge } from '../../ui/badge';
+import { Button } from '../../ui/button';
+import { Separator } from '../../ui/separator';
 
 interface TopbarProps {
     backHref: string;
@@ -13,6 +15,7 @@ interface TopbarProps {
     shortcut: ReactNode;
 }
 
+/** Shared shadcn header for both the forum-post and article editors. */
 export function EditorTopbar({
     backHref,
     documentLabel,
@@ -24,32 +27,44 @@ export function EditorTopbar({
     shortcut,
 }: TopbarProps) {
     return (
-        <header className="editor-topbar">
-            <div className="editor-topbar-row">
-                <div className="editor-topbar-left">
-                    <a className="editor-back" href={backHref}>
+        <header className="sticky top-0 z-40 border-b bg-background/95">
+            <div className="mx-auto flex w-full max-w-[var(--container-page)] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+                <Button variant="ghost" size="sm" asChild>
+                    <a href={backHref}>
                         <ArrowLeft aria-hidden="true" />
                         <span>内容管理</span>
                     </a>
-                    <span className="editor-topbar-sep" aria-hidden="true">
-                        /
+                </Button>
+
+                <Separator orientation="vertical" className="hidden h-4 sm:block" />
+
+                <h1 className="truncate text-sm font-medium text-foreground">{documentLabel}</h1>
+
+                <Badge variant={statusActive ? 'default' : 'secondary'} className="shrink-0">
+                    {statusLabel}
+                </Badge>
+
+                {dirty ? (
+                    <span className="shrink-0 text-xs text-muted-foreground">未保存</span>
+                ) : null}
+
+                <div className="ml-auto flex shrink-0 items-center gap-2">{actions}</div>
+
+                <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                    <span>{note}</span>
+                    <span className="flex flex-wrap items-center gap-1 [&>kbd]:rounded [&>kbd]:border [&>kbd]:bg-muted [&>kbd]:px-1.5 [&>kbd]:py-0.5 [&>kbd]:font-mono [&>kbd]:text-[10px] [&>kbd]:text-foreground">
+                        {shortcut}
                     </span>
-                    <span className="editor-topbar-doc">{documentLabel}</span>
-                    <Badge variant={statusActive ? 'default' : 'secondary'}>
-                        {statusLabel}
-                    </Badge>
-                    {dirty ? <span className="editor-dirty">未保存</span> : null}
                 </div>
-                <div className="editor-toolbar-actions">{actions}</div>
-            </div>
-            <div className="editor-topbar-sub">
-                <span>{note}</span>
-                <span className="editor-shortcut">{shortcut}</span>
             </div>
         </header>
     );
 }
 
 export function EditorMobileBar({ children }: { children: ReactNode }) {
-    return <div className="editor-mobile-bar">{children}</div>;
+    return (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t bg-background/95 px-4 py-3 lg:hidden">
+            {children}
+        </div>
+    );
 }
