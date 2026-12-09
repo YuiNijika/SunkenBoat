@@ -123,7 +123,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
             id="ttdf-search-panel"
             className="search-panel absolute inset-x-0 top-full z-50 border-t border-line bg-surface shadow-card"
         >
-            <div className="container-page py-4 sm:py-5">
+            <div className="mx-auto w-full max-w-3xl px-4 py-4 sm:py-5">
                 <form className="search-panel-form" role="search" onSubmit={(event) => void submit(event)}>
                     <div className="search-panel-input-wrap">
                         <Search

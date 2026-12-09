@@ -688,7 +688,19 @@ function RoutePage() {
     const activePayload = previewPayload ?? payload;
 
     if (booting || pending || navigation.state !== 'idle') {
-        return <PageSkeleton kind={activePayload.data.kind} />;
+        const data = activePayload.data;
+        const sidebarPages = Array.isArray(data.theme.sidebarPages) ? data.theme.sidebarPages : [];
+        const showSidebar =
+            data.theme.showSidebar === true &&
+            (sidebarPages.length === 0 || sidebarPages.includes(data.kind));
+
+        return (
+            <PageSkeleton
+                blocks={data.blocks}
+                kind={data.kind}
+                showSidebar={showSidebar}
+            />
+        );
     }
 
     return (

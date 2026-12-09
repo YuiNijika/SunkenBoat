@@ -1,6 +1,6 @@
 {
   "src/lib/highlight.ts": {
-    "file": "highlight-ZOaK39UD.js",
+    "file": "highlight-BBwwvO5O.js",
     "name": "highlight",
     "src": "src/lib/highlight.ts",
     "isDynamicEntry": true,
@@ -9,7 +9,7 @@
     ]
   },
   "src/main.tsx": {
-    "file": "main-Bh3QXWD0.js",
+    "file": "main-BejujSLQ.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
@@ -19,7 +19,7 @@
       "src/lib/highlight.ts"
     ],
     "css": [
-      "main-AwoAKzWl.css"
+      "main-E7-rWRT8.css"
     ]
   }
 }

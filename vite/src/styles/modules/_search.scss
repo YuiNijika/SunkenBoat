@@ -158,19 +158,36 @@
 
 .search-panel-results {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
 }
 
+@media (min-width: 768px) {
+    .search-panel-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+}
+
+/* The result is a shadcn Button; override its centred, fixed-height default. */
 .search-panel-result {
     display: flex;
+    width: 100%;
     min-width: 0;
+    height: auto;
+    min-height: 58px;
+    flex-shrink: 1;
     align-items: center;
+    justify-content: flex-start;
     gap: 10px;
-    padding: 6px;
+    padding: 8px;
     border: 0;
     border-radius: var(--radius);
     background: transparent;
+    color: inherit;
+    font-weight: 400;
+    text-align: left;
+    white-space: normal;
     cursor: pointer;
     transition: background-color 150ms ease;
 }
@@ -209,10 +226,6 @@
 }
 
 @media (max-width: 640px) {
-    .search-panel-results {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .search-panel-hint {
         display: none;
     }
