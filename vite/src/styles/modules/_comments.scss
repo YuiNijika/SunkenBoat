@@ -3,7 +3,7 @@
 .comment-panel {
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--elevation-card);
 }
@@ -34,7 +34,7 @@
     place-items: center;
     border-radius: 50%;
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-panel-icon svg {
@@ -89,7 +89,7 @@
     gap: 1px;
     padding: 2px;
     border: 1px solid var(--line);
-    border-radius: 5px;
+    border-radius: var(--radius);
     background: var(--surface-2);
 }
 
@@ -97,7 +97,7 @@
     height: 23px;
     padding: 0 8px;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--ink-faint);
     font: inherit;
@@ -114,7 +114,7 @@
 .comment-sort-button.is-active {
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 9%, transparent);
+    box-shadow: var(--elevation-card);
 }
 
 .comment-sort-button:focus-visible {
@@ -173,7 +173,7 @@
     display: grid;
     place-items: center;
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
     font-size: 15px;
     font-weight: 600;
 }
@@ -212,7 +212,7 @@
 }
 
 a.comment-author:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-verified {
@@ -230,7 +230,7 @@ a.comment-author:hover {
     flex: none;
     align-items: center;
     padding: 0 5px;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     color: var(--ink-faint);
     font-size: 9.5px;
@@ -241,7 +241,7 @@ a.comment-author:hover {
 
 .comment-badge-owner {
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-private-badge {
@@ -254,7 +254,7 @@ a.comment-author:hover {
     border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
     border-radius: 999px;
     background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface));
-    color: var(--accent);
+    color: var(--primary);
     font-size: 9.5px;
     font-weight: 600;
     line-height: 1;
@@ -267,7 +267,7 @@ a.comment-author:hover {
 }
 
 .comment-private-item {
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--accent-soft) 20%, transparent);
 }
 
@@ -275,7 +275,7 @@ a.comment-author:hover {
     margin: 6px 0 10px;
     padding: 8px 11px;
     border: 1px dashed color-mix(in srgb, var(--accent) 25%, var(--line));
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--accent-soft) 26%, var(--surface));
     color: var(--ink-faint);
     font-size: 10.5px;
@@ -284,7 +284,7 @@ a.comment-author:hover {
 
 .comment-private-reply-to {
     margin: 3px 0 0;
-    color: var(--accent);
+    color: var(--primary);
     font-size: 10.5px;
     line-height: 1.5;
 }
@@ -295,7 +295,7 @@ a.comment-author:hover {
     height: 17px;
     align-items: center;
     padding: 0 5px;
-    border-radius: 3px;
+    border-radius: var(--radius);
     font-size: 9.5px;
     line-height: 1;
     white-space: nowrap;
@@ -303,7 +303,7 @@ a.comment-author:hover {
 
 .comment-role {
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-status {
@@ -324,7 +324,7 @@ a.comment-author:hover {
 }
 
 a.comment-time:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-content {
@@ -377,7 +377,7 @@ a.comment-time:hover {
 }
 
 .comment-content a {
-    color: var(--accent);
+    color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -398,7 +398,7 @@ a.comment-time:hover {
     max-width: min(100%, 360px);
     height: auto;
     margin: 9px 0;
-    border-radius: 5px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     object-fit: contain;
 }
@@ -420,10 +420,10 @@ a.comment-time:hover {
 .comment-content :not(pre) > code {
     padding: 1px 4px;
     border: 1px solid var(--line);
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     color: var(--ink);
-    font-family: var(--font-mono-stack);
+    font-family: var(--font-sans-stack);
     font-size: 0.9em;
 }
 
@@ -431,10 +431,10 @@ a.comment-time:hover {
     overflow-x: auto;
     margin: 10px 0;
     padding: 12px 14px;
-    border: 1px solid var(--code-border);
-    border-radius: 6px;
-    background: var(--code-bg);
-    color: var(--code-ink);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 12px;
     line-height: 1.65;
     overscroll-behavior-x: contain;
@@ -472,7 +472,7 @@ a.comment-time:hover {
     height: 1px;
     margin: 12px 0;
     border: 0;
-    background: var(--line);
+    background: var(--surface);
 }
 
 .comment-actions {
@@ -506,7 +506,7 @@ a.comment-time:hover {
 }
 
 .comment-action:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-action a {
@@ -518,14 +518,14 @@ a.comment-time:hover {
 }
 
 .comment-action a:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-replies {
     display: block;
     margin: 10px 0 0;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     list-style: none;
 }
@@ -533,7 +533,7 @@ a.comment-time:hover {
 .comment-item-main > .comment-list {
     margin: 10px 0 0;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     list-style: none;
 }
@@ -689,7 +689,7 @@ a.comment-time:hover {
 }
 
 .comment-reply-action:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-composer {
@@ -723,7 +723,7 @@ a.comment-time:hover {
     gap: 12px;
     margin-bottom: 8px;
     padding: 7px 10px;
-    border-radius: 5px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
     color: var(--ink-mute);
     font-size: 11.5px;
@@ -738,7 +738,7 @@ a.comment-time:hover {
 }
 
 .comment-composer-reply strong {
-    color: var(--accent);
+    color: var(--primary);
     font-weight: 600;
 }
 
@@ -747,7 +747,7 @@ a.comment-time:hover {
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--accent);
+    color: var(--primary);
     font: inherit;
     cursor: pointer;
 }
@@ -755,14 +755,14 @@ a.comment-time:hover {
 .comment-composer-box {
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface);
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .comment-composer-box:focus-within {
     border-color: color-mix(in srgb, var(--accent) 46%, var(--line));
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    box-shadow: var(--elevation-card);
 }
 
 .comment-composer-input {
@@ -771,10 +771,10 @@ a.comment-time:hover {
     min-height: 92px !important;
     resize: vertical;
     padding: 10px 12px !important;
-    border: 0 !important;
-    border-radius: 0 !important;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     background: transparent !important;
-    box-shadow: none !important;
+    box-shadow: var(--elevation-card);
     color: var(--ink) !important;
     font-size: 13px !important;
     line-height: 1.7 !important;
@@ -782,7 +782,7 @@ a.comment-time:hover {
 }
 
 .comment-composer-input::placeholder {
-    color: var(--ink-faint);
+    color: var(--muted-foreground);
 }
 
 .comment-composer-tools {
@@ -843,7 +843,7 @@ a.comment-time:hover {
     width: 15px;
     height: 15px;
     flex: none;
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-private-toggle > span {
@@ -892,14 +892,14 @@ a.comment-time:hover {
 }
 
 .comment-composer-note a:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-composer-submit {
     height: 30px !important;
     flex: none;
     padding: 0 14px !important;
-    border-radius: 4px !important;
+    border-radius: var(--radius);
     font-size: 12px !important;
 }
 
@@ -951,7 +951,7 @@ a.comment-time:hover {
     gap: 5px;
     padding: 22px 20px;
     border: 1px solid var(--line);
-    border-radius: 7px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     text-align: center;
 }
@@ -1003,9 +1003,9 @@ a.comment-time:hover {
 }
 
 .comment-login-button-primary {
-    border-color: var(--accent) !important;
+    border-color: var(--border);
     background: var(--accent) !important;
-    color: var(--accent-contrast) !important;
+    color: var(--primary);
 }
 
 .comment-skeleton {
@@ -1038,7 +1038,7 @@ a.comment-time:hover {
 
 .comment-skeleton-line {
     height: 10px;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: var(--surface-3);
     animation: comment-skeleton-pulse 1.4s ease-in-out infinite;
 }
@@ -1104,13 +1104,13 @@ a.comment-time:hover {
 
 .comment-reply a:hover,
 .cancel-comment-reply a:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-children {
     margin-top: 9px;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: var(--surface-2);
 }
 
@@ -1185,7 +1185,7 @@ a.comment-time:hover {
 .comment-field input,
 .comment-field textarea {
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
     font-size: 13px;
@@ -1193,7 +1193,7 @@ a.comment-time:hover {
 
 .comment-field input:focus-visible,
 .comment-field textarea:focus-visible {
-    border-color: var(--accent);
+    border-color: var(--border);
     outline: 2px solid var(--accent-soft);
     outline-offset: 0;
 }
@@ -1221,7 +1221,7 @@ a.comment-time:hover {
 }
 
 .comment-identity a:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-identity span {
@@ -1235,21 +1235,21 @@ a.comment-time:hover {
     justify-content: space-between;
     gap: 12px;
     padding: 8px 10px;
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
     color: var(--ink-mute);
     font-size: 12px;
 }
 
 .comment-replying strong {
-    color: var(--accent);
+    color: var(--primary);
     font-weight: 500;
 }
 
 .comment-replying button {
     border: 0;
     background: none;
-    color: var(--accent);
+    color: var(--primary);
     font-size: 12px;
     cursor: pointer;
 }
@@ -1257,18 +1257,18 @@ a.comment-time:hover {
 .comment-alert {
     margin: 12px 20px 0;
     padding: 8px 12px;
-    border-radius: 4px;
+    border-radius: var(--radius);
     font-size: 13px;
 }
 
 .comment-alert-error {
-    background: var(--status-danger-soft);
+    background: var(--surface);
     color: var(--status-danger);
 }
 
 .comment-alert-success {
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-respond {
@@ -1295,9 +1295,9 @@ a.comment-time:hover {
 .meme-picker {
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: var(--elevation-pop);
+    box-shadow: var(--elevation-card);
 }
 
 .meme-picker-title {
@@ -1329,8 +1329,8 @@ a.comment-time:hover {
     aspect-ratio: 1;
     place-items: center;
     padding: 6px;
-    border: 1px solid transparent;
-    border-radius: 7px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     background: transparent;
     cursor: pointer;
     transition: background-color 140ms ease, border-color 140ms ease;
@@ -1377,8 +1377,8 @@ a.comment-time:hover {
     flex: 0 0 36px;
     place-items: center;
     padding: 3px;
-    border: 1px solid transparent;
-    border-radius: 7px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     background: transparent;
     color: var(--ink-mute);
     cursor: pointer;
@@ -1415,7 +1415,7 @@ a.comment-time:hover {
     place-items: center;
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--ink-faint);
     cursor: pointer;

@@ -42,7 +42,7 @@
     border-left: 0;
     border-radius: 0;
     background: color-mix(in srgb, var(--surface) 92%, transparent);
-    box-shadow: 0 -8px 24px color-mix(in srgb, var(--ink) 8%, transparent);
+    box-shadow: var(--elevation-card);
 }
 
 .action-rail-mobile button {
@@ -71,7 +71,7 @@
 }
 
 .action-rail-mobile button + button {
-    box-shadow: -1px 0 0 color-mix(in srgb, var(--line) 72%, transparent);
+    box-shadow: var(--elevation-card);
 }
 
 .action-rail-mobile button > svg {
@@ -95,7 +95,7 @@
 }
 
 .action-rail-mobile.is-scrolled button:last-child {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .has-action-rail {
@@ -116,12 +116,12 @@
 
 @media (prefers-contrast: more) {
     .action-rail-mobile {
-        border-color: var(--ink-mute);
+        border-color: var(--border);
         background: var(--surface);
     }
 
     .action-rail-mobile button + button {
-        box-shadow: -1px 0 0 var(--line);
+        box-shadow: var(--elevation-card);
     }
 }
 

@@ -67,7 +67,7 @@ body {
 
 .hero-dots {
     opacity: 0.1;
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.66) 1px, transparent 1.2px);
+    background-image: none;
     background-size: 24px 24px;
     -webkit-mask-image: linear-gradient(100deg, #000 4%, rgba(0, 0, 0, 0.3) 58%, transparent 96%);
     mask-image: linear-gradient(100deg, #000 4%, rgba(0, 0, 0, 0.3) 58%, transparent 96%);
@@ -78,9 +78,8 @@ body {
 }
 
 .site-profile-cover {
-    background:
-        radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.22), transparent 34%),
-        linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    background: radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.22), transparent 34%),
+        linear-gradient(135deg, var(--hero-from), var(--hero-to))
 }
 
 .site-profile-cover::after {
@@ -88,7 +87,7 @@ body {
     position: absolute;
     inset: 0;
     opacity: 0.2;
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.75) 1px, transparent 1.1px);
+    background-image: none;
     background-size: 16px 16px;
     -webkit-mask-image: linear-gradient(90deg, #000, transparent);
     mask-image: linear-gradient(90deg, #000, transparent);
@@ -97,7 +96,7 @@ body {
 .site-profile-avatar {
     position: relative;
     z-index: 1;
-    box-shadow: 0 0 0 4px var(--surface), var(--elevation-card);
+    box-shadow: var(--elevation-card);
 }
 
 @layer properties, theme, base, components, utilities;

@@ -19,8 +19,8 @@
     margin: 3px;
     padding: 6px 9px 5px;
     border: 0;
-    border-radius: 3px;
-    background: rgba(136, 136, 136, 0.1);
+    border-radius: var(--radius);
+    background: var(--surface);
     color: var(--ink-mute);
     font-size: 14px;
     line-height: 1.4;
@@ -29,13 +29,13 @@
 }
 
 .page-navigator li > a:hover {
-    color: var(--accent);
+    color: var(--primary);
     background: var(--accent-soft);
 }
 
 .page-navigator li.current > a {
     background: var(--accent);
-    color: var(--accent-contrast);
+    color: var(--primary);
 }
 
 .post-nav-link a,
@@ -49,5 +49,5 @@
 .post-nav-link a:hover,
 .cancel-comment-reply a:hover,
 .comment-reply a:hover {
-    color: var(--accent);
+    color: var(--primary);
 }

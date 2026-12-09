@@ -4,7 +4,7 @@
 .site-footer {
     margin-top: 32px;
     background: var(--footer-bg);
-    color: var(--footer-ink);
+    color: var(--ink);
     font-size: 13px;
 }
 
@@ -48,7 +48,7 @@
 
 .footer-module-title {
     margin: 0 0 12px;
-    color: var(--footer-ink);
+    color: var(--ink);
     font-size: 14px;
     font-weight: 500;
 }
@@ -77,7 +77,7 @@
 }
 
 .footer-feed:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .footer-nav,
@@ -111,7 +111,7 @@
 
 .footer-nav a:hover,
 .footer-links a:hover {
-    color: var(--accent-contrast);
+    color: var(--primary);
 }
 
 .footer-count {
@@ -132,8 +132,8 @@
     display: inline-flex;
     align-items: center;
     padding: 2px 6px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius);
+    background: var(--surface);
     color: color-mix(in oklab, var(--footer-ink) 68%, transparent);
     font-size: 11px;
     line-height: 1.5;
@@ -145,7 +145,7 @@
 
 .footer-tags a:hover {
     background: var(--accent);
-    color: var(--accent-contrast);
+    color: var(--primary);
 }
 
 .footer-separator {

@@ -27,7 +27,7 @@
 .editor-gate svg {
     width: 24px;
     height: 24px;
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .editor-gate p {
@@ -49,7 +49,7 @@
 
 .editor-gate-link {
     margin-top: 6px;
-    color: var(--accent);
+    color: var(--primary);
     font-size: 12px;
     text-decoration: none;
 }
@@ -63,7 +63,7 @@
 
 .editor-loading span {
     height: 72px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     animation: comment-skeleton-pulse 1.4s ease-in-out infinite;
 }
@@ -92,7 +92,7 @@
 }
 
 .content-editor-back:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .content-editor-back svg {
@@ -219,10 +219,10 @@
 .editor-shortcut kbd {
     padding: 1px 4px;
     border: 1px solid var(--line);
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     color: var(--ink-mute);
-    font-family: var(--font-mono-stack);
+    font-family: var(--font-sans-stack);
     font-size: 9px;
 }
 
@@ -236,7 +236,7 @@
 }
 
 .editor-back:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .editor-back svg {
@@ -348,12 +348,12 @@
     width: min(320px, 100%);
     height: 28px;
     padding-inline: 8px;
-    font-family: var(--font-mono-stack);
+    font-family: var(--font-sans-stack);
     font-size: 11px;
 }
 
 .editor-permalink a {
-    color: var(--accent);
+    color: var(--primary);
     text-decoration: none;
 }
 
@@ -377,7 +377,7 @@
     gap: 2px;
     padding: 2px;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: var(--surface-3);
 }
 
@@ -387,7 +387,7 @@
     gap: 4px;
     padding: 5px 8px;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--ink-mute);
     font-size: 11px;
@@ -472,7 +472,7 @@
     border-radius: 0;
     background: transparent;
     box-shadow: none;
-    font-family: var(--font-mono-stack);
+    font-family: var(--font-sans-stack);
     font-size: 13px;
     line-height: 1.75;
     resize: vertical;
@@ -499,7 +499,7 @@
     margin: 10px 0;
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--accent) 5%, var(--surface));
 }
 
@@ -514,7 +514,7 @@
 }
 
 .editor-shortcode-gate-badge {
-    color: var(--accent);
+    color: var(--primary);
     font-size: 10px;
     font-weight: 600;
 }
@@ -576,7 +576,7 @@
     justify-items: center;
     gap: 8px;
     background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
-    color: var(--accent);
+    color: var(--primary);
     font-size: 12px;
     font-weight: 500;
 }
@@ -672,7 +672,7 @@
 .editor-publish-state svg {
     width: 14px;
     height: 14px;
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .editor-publish-actions {
@@ -691,7 +691,7 @@
     position: relative;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface-2);
 }
 
@@ -708,7 +708,7 @@
     padding: 1px 5px;
     border-radius: 999px;
     background: color-mix(in srgb, #000 62%, transparent);
-    color: #fff;
+    color: var(--primary-foreground);
     font-size: 9px;
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
@@ -725,7 +725,7 @@
     border: 0;
     border-radius: 999px;
     background: color-mix(in srgb, #000 58%, transparent);
-    color: #fff;
+    color: var(--primary-foreground);
     cursor: pointer;
     opacity: 0;
     transition: opacity 0.15s ease, background-color 0.15s ease;
@@ -737,7 +737,7 @@
 }
 
 .editor-attachment > button:hover {
-    background: var(--status-danger, #c53030);
+    background: var(--surface);
 }
 
 .editor-attachment > button svg {
@@ -755,9 +755,9 @@
     gap: 8px;
     padding: 8px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--surface) 94%, transparent);
-    box-shadow: var(--elevation-pop);
+    box-shadow: var(--elevation-card);
 }
 
 .editor-mobile-bar > * {

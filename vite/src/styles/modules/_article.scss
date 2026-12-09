@@ -3,14 +3,14 @@
 /* Article gates */
 .content-gate {
     margin: 12px 0;
-    border-radius: 10px;
+    border-radius: var(--radius);
 }
 
 .content-gate-hero {
     overflow: hidden;
     margin: 14px 0;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     color: var(--ink);
 }
@@ -59,7 +59,7 @@
     width: min(440px, 100%);
     height: 1px;
     margin: 6px 0;
-    background: var(--line);
+    background: var(--surface);
 }
 
 .content-gate-text {
@@ -81,9 +81,9 @@
     min-height: 28px;
     margin-top: 2px;
     padding: 0 12px;
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: var(--accent);
-    color: var(--accent-contrast);
+    color: var(--primary);
     font-size: 12px;
     font-weight: 500;
     text-decoration: none;
@@ -105,7 +105,7 @@
 .forum-prose .content-gate-btn:hover,
 .ttdf-seo .content-gate-btn:hover {
     background: var(--accent-strong);
-    color: var(--accent-contrast);
+    color: var(--primary);
 }
 
 .content-gate-open-head {
@@ -124,7 +124,7 @@
     height: 18px;
     flex: none;
     place-items: center;
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .content-gate-open-icon svg {
@@ -133,7 +133,7 @@
 }
 
 .content-gate-open-label {
-    color: var(--accent);
+    color: var(--primary);
     font-size: 11px;
     font-weight: 600;
     line-height: 1.4;
@@ -160,9 +160,8 @@
 
 /* Paid visibility */
 .paid-gate {
-    background:
-        radial-gradient(circle at 14% 12%, var(--accent-soft), transparent 28%),
-        var(--surface-2);
+    background: radial-gradient(circle at 14% 12%, var(--accent-soft), transparent 28%),
+        var(--surface-2)
 }
 
 .paid-gate-inner {
@@ -223,7 +222,7 @@
     border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
     border-radius: 999px;
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
     font-size: 10.5px;
     font-weight: 600;
     line-height: 18px;
@@ -308,7 +307,7 @@
     margin-top: 3px;
     padding: 0 14px;
     border: 0;
-    font-family: inherit;
+    font-family: var(--font-sans-stack);
     font-size: 12px;
     cursor: pointer;
 }
@@ -334,7 +333,7 @@
     margin-top: 9px;
     padding: 10px 12px;
     border: 1px dashed var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface-2);
 }
 
@@ -374,9 +373,9 @@
     --alert-soft: var(--status-info-soft);
     --alert-line: var(--status-info-line);
     padding: 16px 18px;
-    border: 1px solid var(--alert-line);
+    border: 1px solid var(--border);
     border-left: 3px solid var(--alert-ink);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--elevation-card);
 }
@@ -405,9 +404,9 @@
     height: 30px;
     flex: none;
     place-items: center;
-    border-radius: 7px;
-    background: var(--alert-soft);
-    color: var(--alert-ink);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
 }
 
 .alert-block-text {
@@ -420,9 +419,9 @@
     --notice-mute: var(--ink-mute);
     --notice-border: var(--line);
     overflow: hidden;
-    border: 1px solid var(--notice-border);
-    border-radius: 8px;
-    background: var(--notice-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
     box-shadow: var(--elevation-card);
 }
 
@@ -437,7 +436,7 @@
     --notice-ink: #ffffff;
     --notice-mute: rgba(255, 255, 255, 0.78);
     --notice-border: rgba(255, 255, 255, 0.12);
-    box-shadow: var(--elevation-pop);
+    box-shadow: var(--elevation-card);
 }
 
 .notice-block-inner {
@@ -454,21 +453,21 @@
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--notice-mute);
+    color: var(--ink);
 }
 
 .notice-title {
     margin-top: 2px;
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--notice-ink);
+    color: var(--ink);
 }
 
 .notice-text {
     margin-top: 2px;
     font-size: 0.8rem;
     line-height: 1.6;
-    color: var(--notice-mute);
+    color: var(--ink);
     white-space: pre-line;
 }
 
@@ -488,10 +487,10 @@
     position: absolute;
     top: 6px;
     left: 18px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-sans-stack);
     font-size: 3rem;
     line-height: 1;
-    color: var(--accent-soft);
+    color: var(--primary);
 }
 
 .quote-text {
@@ -524,7 +523,7 @@
 
 a.feature-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--elevation-pop);
+    box-shadow: var(--elevation-card);
 }
 
 .feature-icon {
@@ -532,9 +531,9 @@ a.feature-card:hover {
     width: 32px;
     height: 32px;
     place-items: center;
-    border-radius: 7px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .stat-card {
@@ -569,8 +568,8 @@ a.feature-card:hover {
     place-items: center;
     border-radius: 999px;
     background: var(--accent-soft);
-    color: var(--accent);
-    font-family: var(--font-mono-stack);
+    color: var(--primary);
+    font-family: var(--font-sans-stack);
     font-size: 0.72rem;
     font-weight: 600;
 }
@@ -638,7 +637,7 @@ a.feature-card:hover {
     bottom: 6px;
     left: 5px;
     width: 1px;
-    background: var(--line);
+    background: var(--surface);
 }
 
 .timeline-item {
@@ -651,10 +650,10 @@ a.feature-card:hover {
     left: -17px;
     width: 11px;
     height: 11px;
-    border: 2px solid var(--surface);
+    border: 1px solid var(--border);
     border-radius: 999px;
     background: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent);
+    box-shadow: var(--elevation-card);
 }
 
 .timeline-date {
@@ -662,7 +661,7 @@ a.feature-card:hover {
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.08em;
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .gallery-item {
@@ -671,7 +670,7 @@ a.feature-card:hover {
     overflow: hidden;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface-3);
     aspect-ratio: 4 / 3;
     cursor: zoom-in;
@@ -751,7 +750,7 @@ a.feature-card:hover {
 
 .author-link:hover {
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .subscribe-block {
@@ -768,9 +767,9 @@ a.feature-card:hover {
     height: 44px;
     flex: none;
     place-items: center;
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 @media (max-width: 640px) {
@@ -795,7 +794,7 @@ a.feature-card:hover {
     }
 
     .hero-block.hero-v2 .hero-search {
-        border-radius: 8px;
+        border-radius: var(--radius);
     }
 
     .hero-block.hero-v2 .hero-latest {
@@ -815,7 +814,7 @@ a.feature-card:hover {
     }
 
     .hero-search {
-        border-radius: 10px;
+        border-radius: var(--radius);
     }
 
     .carousel-shell.is-full .carousel-slide {
@@ -921,14 +920,14 @@ a.feature-card:hover {
     border-radius: var(--r-ctl);
     background: var(--surface);
     color: var(--ink);
-    font-family: inherit;
+    font-family: var(--font-sans-stack);
     font-size: 12px;
     outline: none;
 }
 
 .editor-field-select:focus-visible {
     border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    box-shadow: var(--elevation-card);
 }
 
 .editor-field-choices {
@@ -957,9 +956,9 @@ a.feature-card:hover {
 }
 
 .editor-field-choices button.is-active {
-    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    border-color: var(--border);
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .editor-field-hint {
@@ -1019,10 +1018,10 @@ a.feature-card:hover {
     --article-alert-line: var(--status-info-line);
     margin: 20px 0;
     padding: 14px 16px;
-    border: 1px solid var(--article-alert-line);
+    border: 1px solid var(--border);
     border-left: 3px solid var(--article-alert-ink);
-    border-radius: 7px;
-    background: var(--article-alert-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
 }
 
 .article-alert.is-success {
@@ -1045,7 +1044,7 @@ a.feature-card:hover {
 
 .article-alert-title {
     margin: 0 0 4px;
-    color: var(--article-alert-ink);
+    color: var(--ink);
     font-size: 13px;
     font-weight: 600;
 }

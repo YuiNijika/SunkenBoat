@@ -9,7 +9,7 @@
     padding: 3px;
     overflow-x: auto;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     scrollbar-width: thin;
 }
@@ -21,7 +21,7 @@
     gap: 6px;
     padding: 6px 11px;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--ink-mute);
     font-size: 12px;
@@ -63,7 +63,7 @@
 .comment-history-item {
     padding: 12px 14px;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface-2);
 }
 
@@ -86,7 +86,7 @@
 }
 
 .comment-history-title:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .comment-history-head time {

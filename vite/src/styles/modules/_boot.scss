@@ -38,7 +38,7 @@ html[data-ttdf-app="ready"] #ttdf-loader {
 .ttdf-loader-ring {
     width: 42px;
     height: 42px;
-    border: 3px solid color-mix(in oklab, var(--accent) 18%, transparent);
+    border: 1px solid var(--border);
     border-radius: 999px;
     border-top-color: var(--accent);
     animation: ttdf-loader-spin 0.8s linear infinite;
@@ -75,7 +75,7 @@ html[data-ttdf-app="ready"] #ttdf-loader {
 .ttdf-loader-bars i {
     width: 5px;
     height: 12px;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: var(--accent);
     animation: ttdf-loader-bars 1s ease-in-out infinite;
 }
@@ -107,7 +107,7 @@ html[data-ttdf-app="ready"] #ttdf-loader {
 .ttdf-loader-pulse i {
     position: absolute;
     inset: 0;
-    border: 2px solid var(--accent);
+    border: 1px solid var(--border);
     border-radius: 999px;
     opacity: 0;
     animation: ttdf-loader-pulse 1.8s ease-out infinite;
@@ -121,7 +121,7 @@ html[data-ttdf-app="ready"] #ttdf-loader {
     position: relative;
     width: 44px;
     height: 44px;
-    border: 2px solid color-mix(in oklab, var(--accent) 22%, transparent);
+    border: 1px solid var(--border);
     border-radius: 999px;
     animation: ttdf-loader-spin 1.2s linear infinite;
 }
@@ -234,9 +234,9 @@ html[data-ttdf-app="ready"] #ttdf-loader {
     top: 0;
     z-index: 100;
     padding: 0.65rem 1rem;
-    border-radius: 0 0 0.75rem 0;
+    border-radius: var(--radius);
     background: var(--accent);
-    color: var(--accent-contrast);
+    color: var(--primary);
     font-weight: 600;
     text-decoration: none;
 }
