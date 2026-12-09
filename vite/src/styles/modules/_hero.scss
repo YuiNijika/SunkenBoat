@@ -302,7 +302,6 @@
 .hero-featured:hover {
     border-color: var(--border);
     background: var(--surface);
-    transform: translateY(-2px);
 }
 
 .hero-featured-media {
@@ -989,7 +988,6 @@
 }
 
 .hero-card:hover {
-    transform: translateY(-2px);
     border-color: var(--border);
     box-shadow: var(--elevation-card);
 }

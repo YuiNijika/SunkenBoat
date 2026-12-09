@@ -36,7 +36,7 @@ return [
                     [
                         'type' => 'ColorPicker',
                         'name' => 'Color_Accent_Dark',
-                        'value' => '#fafafa',
+                        'value' => '#f4f4f5',
                         'inline' => true,
                         'label' => '深色模式主色',
                         'description' => '深色模式下的按钮、链接与强调元素；留空使用主题默认色。',
@@ -53,7 +53,7 @@ return [
                     [
                         'type' => 'ColorPicker',
                         'name' => 'Color_Background_Dark',
-                        'value' => '#0a0a0a',
+                        'value' => '#18181b',
                         'inline' => true,
                         'label' => '深色模式背景',
                         'description' => '深色模式下的页面底色；留空使用主题默认色。',

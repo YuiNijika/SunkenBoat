@@ -75,9 +75,7 @@
 }
 
 .post-text-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
     box-shadow: var(--elevation-card);
-    transform: translateY(-2px);
 }
 
 .post-text-card-head {

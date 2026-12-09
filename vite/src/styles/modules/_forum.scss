@@ -122,7 +122,6 @@
 .forum-rail-action:hover:not(:disabled) .forum-rail-icon {
     border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
     color: var(--primary);
-    transform: translateY(-2px);
 }
 
 .forum-rail-icon svg {

@@ -28,3 +28,17 @@
 @use 'modules/forum';
 @use 'modules/translate';
 @use 'modules/polish';
+
+/* Cards rely on surface + shadow, never an outline, in either theme. */
+.surface-card,
+.post-card,
+.post-text-card,
+.site-card,
+.sidebar-block,
+.feature-card,
+.category-card,
+.comment-card,
+.user-center-content-card,
+.ops-card {
+    border: 0 !important;
+}

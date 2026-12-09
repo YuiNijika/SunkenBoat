@@ -632,7 +632,7 @@
 /* Domain wrappers keep their names, but carry shadcn/ui Card / Badge / Button
    primitives verbatim so no bespoke visual language survives. */
 @utility surface-card {
-    @apply rounded-lg border border-border bg-card text-card-foreground shadow-sm;
+    @apply rounded-lg bg-card text-card-foreground shadow-sm;
 }
 
 @utility chip {
