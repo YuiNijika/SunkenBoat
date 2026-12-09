@@ -431,8 +431,8 @@
     flex: none;
     place-items: center;
     border-radius: var(--radius);
-    background: var(--accent);
-    color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
 }
 
 .user-center-checkin > span:first-child svg {

@@ -190,7 +190,7 @@ export default function MemePicker({ config, onPick, disabled = false }: Props) 
             <PopoverContent
                 align="start"
                 side="top"
-                className="meme-picker w-[min(92vw,392px)] gap-0 border-line bg-surface p-0"
+                className="meme-picker w-[min(92vw,460px)] gap-0 border-line bg-surface p-0"
             >
                 <div className="meme-picker-title" title={activeGroup || '表情包'}>
                     {activeGroup || '表情包'}

@@ -78,13 +78,13 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    min-height: 28px;
+    min-height: 40px;
     margin-top: 2px;
-    padding: 0 12px;
+    padding: 0 20px;
     border-radius: var(--radius);
-    background: var(--accent);
-    color: var(--primary);
-    font-size: 12px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 13px;
     font-weight: 500;
     text-decoration: none;
     transition: background-color 160ms ease;
@@ -94,9 +94,9 @@
     .content-gate-btn,
     .prose .content-gate-btn,
     .forum-prose .content-gate-btn {
-        min-height: 36px;
-        padding: 0 16px;
-        font-size: 12.5px;
+        min-height: 40px;
+        padding: 0 20px;
+        font-size: 13px;
     }
 }
 
@@ -651,7 +651,7 @@ a.feature-card:hover {
     height: 11px;
     border: 1px solid var(--border);
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--primary);
     box-shadow: var(--elevation-card);
 }
 

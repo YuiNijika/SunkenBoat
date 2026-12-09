@@ -34,8 +34,8 @@
 }
 
 .page-navigator li.current > a {
-    background: var(--accent);
-    color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
 }
 
 .post-nav-link a,
