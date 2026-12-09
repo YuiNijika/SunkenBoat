@@ -323,7 +323,7 @@ export default function MediaLibrary({
                                 aria-label="搜索媒体库"
                             />
                         </div>
-                        <input
+                        <Input
                             ref={fileInput}
                             type="file"
                             accept="image/*"
@@ -377,7 +377,7 @@ export default function MediaLibrary({
                                         key={item.id}
                                         className="group relative overflow-hidden rounded-lg border border-line bg-surface-2"
                                     >
-                                        <button
+                                        <Button variant="ghost" size="sm"
                                             type="button"
                                             className="block w-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                                             title={`${item.title} · ${formatBytes(item.size)}`}
@@ -413,7 +413,7 @@ export default function MediaLibrary({
                                                     aria-hidden="true"
                                                 />
                                             ) : null}
-                                        </button>
+                                        </Button>
 
                                         <div className="absolute top-1.5 right-1.5 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-sm:opacity-100">
                                             <Button

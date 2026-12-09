@@ -312,7 +312,7 @@ function LegacyComments({ data }: Props) {
                         {data.privateEnabled ? (
                             data.loggedIn ? (
                                 <label className="comment-private-toggle">
-                                    <input type="checkbox" name="private" value="1" />
+                                    <Input type="checkbox" name="private" value="1" />
                                     <LockKeyhole aria-hidden="true" />
                                     <span>
                                         <strong>私密评论</strong>
@@ -711,7 +711,7 @@ export default function CommentsBlock({ data }: Props) {
                                         + (parentIsPrivate ? ' is-locked' : '')
                                     }
                                 >
-                                    <input
+                                    <Input
                                         type="checkbox"
                                         checked={privateComment}
                                         disabled={parentIsPrivate}

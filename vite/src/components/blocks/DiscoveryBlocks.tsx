@@ -22,6 +22,7 @@ import type {
     QuickLinksBlock as QuickLinksData,
     TopicGridBlock as TopicGridData,
 } from '../../types';
+import { Input } from '../ui/input';
 
 const ICONS = {
     compass: Compass,
@@ -262,7 +263,7 @@ export function LinkDirectoryBlock({
                 {items.length > 5 ? (
                     <label className="link-directory-search">
                         <Search className="size-4" strokeWidth={1.8} aria-hidden="true" />
-                        <input
+                        <Input
                             type="search"
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}

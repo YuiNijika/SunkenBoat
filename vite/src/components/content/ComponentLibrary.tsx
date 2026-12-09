@@ -30,6 +30,7 @@ import { Textarea } from '../ui/textarea';
 import MediaLibrary from './MediaLibrary';
 import { renderMarkdown } from '../../lib/markdown';
 import type { MediaItem, UploadPurpose, UserApiEndpoints } from '../../types';
+import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 
 interface Props {
     open: boolean;
@@ -610,7 +611,7 @@ export default function ComponentLibrary({
 
         if (picked.length === 0) {
             return (
-                <button
+                <Button variant="ghost" size="sm"
                     type="button"
                     className="grid w-full place-items-center gap-2 rounded-lg border border-dashed border-line bg-surface-2 px-4 py-6 text-center transition-colors hover:border-brand/40 hover:bg-brand-soft/40"
                     onClick={() => setPicker({ field: field.key, multiple })}
@@ -622,7 +623,7 @@ export default function ComponentLibrary({
                     <span className="text-[10px] text-ink-faint">
                         使用 Typecho 附件，正文只写入文件名与附件 ID
                     </span>
-                </button>
+                </Button>
             );
         }
 
@@ -723,7 +724,7 @@ export default function ComponentLibrary({
                                 {FAMILIES.filter((family) =>
                                     available.some((item) => item.family === family.id)
                                 ).map((family) => (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         key={family.id}
                                         type="button"
                                         onClick={() => selectFamily(family.id)}
@@ -735,7 +736,7 @@ export default function ComponentLibrary({
                                         }
                                     >
                                         {family.label}
-                                    </button>
+                                    </Button>
                                 ))}
                             </div>
                         </nav>
@@ -755,7 +756,7 @@ export default function ComponentLibrary({
                                             const Icon = item.icon;
                                             const active = item.id === def.id;
                                             return (
-                                                <button
+                                                <Button variant="ghost" size="sm"
                                                     key={item.id}
                                                     type="button"
                                                     onClick={() => chooseType(item.id)}
@@ -784,7 +785,7 @@ export default function ComponentLibrary({
                                                             {item.hint}
                                                         </span>
                                                     </span>
-                                                </button>
+                                                </Button>
                                             );
                                         })}
                                     </div>
@@ -810,7 +811,7 @@ export default function ComponentLibrary({
                                                 field.kind === 'media-list' ? (
                                                     renderMediaField(field)
                                                 ) : field.kind === 'select' ? (
-                                                    <select
+                                                    <NativeSelect
                                                         id={`component-${field.key}`}
                                                         className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                                                         value={values[field.key] ?? ''}
@@ -819,14 +820,14 @@ export default function ComponentLibrary({
                                                         }
                                                     >
                                                         {field.options?.map((option) => (
-                                                            <option
+                                                            <NativeSelectOption
                                                                 key={option.value}
                                                                 value={option.value}
                                                             >
                                                                 {option.label}
-                                                            </option>
+                                                            </NativeSelectOption>
                                                         ))}
-                                                    </select>
+                                                    </NativeSelect>
                                                 ) : field.kind === 'textarea' ? (
                                                     <Textarea
                                                         id={`component-${field.key}`}

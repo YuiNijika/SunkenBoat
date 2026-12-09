@@ -252,7 +252,7 @@ export default function OpsComments({ config }: { config?: CommentConfig | null 
             <div className="ops-toolbar">
                 <div className="ops-filter-chips" role="tablist" aria-label="评论状态筛选">
                     {FILTERS.map((entry) => (
-                        <button
+                        <Button variant="ghost" size="sm"
                             key={entry.id}
                             type="button"
                             role="tab"
@@ -262,7 +262,7 @@ export default function OpsComments({ config }: { config?: CommentConfig | null 
                         >
                             {entry.label}
                             <small>{counts[entry.id]}</small>
-                        </button>
+                        </Button>
                     ))}
                 </div>
                 <div className="flex min-w-0 flex-1 items-center gap-2">

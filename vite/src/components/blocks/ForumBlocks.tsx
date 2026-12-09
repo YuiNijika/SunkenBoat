@@ -331,7 +331,7 @@ function TopicRow({
                     {topic.tags.length > 0 ? (
                         <div className="mt-1.5 flex flex-wrap items-center gap-1">
                             {topic.tags.map((tag) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={tag}
                                     type="button"
                                     className="inline-flex items-center gap-0.5 rounded-[3px] bg-brand-soft/70 px-1.5 py-0.5 text-[10px] text-brand"
@@ -339,7 +339,7 @@ function TopicRow({
                                 >
                                     <TagIcon className="size-2.5" strokeWidth={2} aria-hidden="true" />
                                     {tag}
-                                </button>
+                                </Button>
                             ))}
                         </div>
                     ) : null}
@@ -374,7 +374,7 @@ function TopicRow({
                             {topic.comments}
                         </span>
                         {canManage && forum ? (
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="inline-flex items-center gap-0.5 text-ink-faint hover:text-brand"
                                 onClick={() =>
@@ -383,7 +383,7 @@ function TopicRow({
                             >
                                 <Pencil className="size-3" strokeWidth={1.8} aria-hidden="true" />
                                 编辑
-                            </button>
+                            </Button>
                         ) : null}
                         <a className="ml-auto inline-flex items-center gap-0.5 text-brand" href={topic.url}>
                             参与讨论
@@ -1072,7 +1072,7 @@ export function ForumHomeBlock({
                                 ['created', '创建的圈子'],
                                 ['mine', '我的帖子'],
                             ].map(([key, label]) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={key}
                                     type="button"
                                     className={cx(
@@ -1084,7 +1084,7 @@ export function ForumHomeBlock({
                                     onClick={() => setTab(key as typeof tab)}
                                 >
                                     {label}
-                                </button>
+                                </Button>
                             ))}
 
                             <div className="ml-auto flex items-center gap-1">
@@ -1132,7 +1132,7 @@ export function ForumHomeBlock({
                                 ['featured', '精华'],
                                 ['pinned', '置顶'],
                             ].map(([key, label]) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={key}
                                     type="button"
                                     className={cx(
@@ -1144,7 +1144,7 @@ export function ForumHomeBlock({
                                     onClick={() => setFilter(key as typeof filter)}
                                 >
                                     {label}
-                                </button>
+                                </Button>
                             ))}
                             <span className="ml-auto inline-flex items-center gap-1 text-[10.5px] text-ink-faint">
                                 <TrendingUp className="size-3.5" strokeWidth={1.7} aria-hidden="true" />
@@ -1158,7 +1158,7 @@ export function ForumHomeBlock({
                                     <TagIcon className="size-3" strokeWidth={1.8} aria-hidden="true" />
                                     话题
                                 </span>
-                                <button
+                                <Button variant="ghost" size="sm"
                                     type="button"
                                     className={cx(
                                         'rounded-[999px] px-2.5 py-0.5 text-[10.5px] transition-colors',
@@ -1169,9 +1169,9 @@ export function ForumHomeBlock({
                                     onClick={() => setTagFilter('')}
                                 >
                                     全部
-                                </button>
+                                </Button>
                                 {tagOptions.map((tag) => (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         key={tag}
                                         type="button"
                                         className={cx(
@@ -1183,7 +1183,7 @@ export function ForumHomeBlock({
                                         onClick={() => setTagFilter(tag === tagFilter ? '' : tag)}
                                     >
                                         #{tag}
-                                    </button>
+                                    </Button>
                                 ))}
                             </div>
                         ) : null}
@@ -1390,7 +1390,7 @@ export function ForumCircleBlock({
                                         <TagIcon className="size-3" strokeWidth={1.8} aria-hidden="true" />
                                         话题
                                     </span>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className={cx(
                                             'rounded-[999px] px-2.5 py-0.5 text-[10.5px] transition-colors',
@@ -1401,9 +1401,9 @@ export function ForumCircleBlock({
                                         onClick={() => setTagFilter('')}
                                     >
                                         全部
-                                    </button>
+                                    </Button>
                                     {tagOptions.map((tag) => (
-                                        <button
+                                        <Button variant="ghost" size="sm"
                                             key={tag}
                                             type="button"
                                             className={cx(
@@ -1415,7 +1415,7 @@ export function ForumCircleBlock({
                                             onClick={() => setTagFilter(tag === tagFilter ? '' : tag)}
                                         >
                                             #{tag}
-                                        </button>
+                                        </Button>
                                     ))}
                                 </div>
                             ) : null}
@@ -1486,7 +1486,7 @@ function RailAction({
     onClick: () => void;
 }) {
     return (
-        <button
+        <Button variant="ghost" size="sm"
             type="button"
             className={cx('forum-rail-action', active ? 'is-active' : '', disabled ? 'is-disabled' : '')}
             aria-label={label}
@@ -1496,7 +1496,7 @@ function RailAction({
         >
             <span className="forum-rail-icon">{icon}</span>
             {value !== undefined ? <span className="forum-rail-count">{value}</span> : null}
-        </button>
+        </Button>
     );
 }
 
@@ -1570,7 +1570,7 @@ function QuickReplyPicker({
                     <TabsContent value="system" className="mt-0">
                         <div className="grid max-h-[240px] gap-1 overflow-y-auto">
                             {items.map((item, index) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={`${item}-${index}`}
                                     type="button"
                                     className="rounded-[5px] px-2.5 py-2 text-left text-[12px] leading-5 text-ink-mute transition-colors hover:bg-surface-2 hover:text-ink"
@@ -1580,7 +1580,7 @@ function QuickReplyPicker({
                                     }}
                                 >
                                     {item}
-                                </button>
+                                </Button>
                             ))}
                         </div>
                     </TabsContent>
@@ -1588,14 +1588,14 @@ function QuickReplyPicker({
                         {recent.length > 0 ? (
                             <div className="grid max-h-[240px] gap-1 overflow-y-auto">
                                 {recent.map((item, index) => (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         key={`${item}-${index}`}
                                         type="button"
                                         className="rounded-[5px] px-2.5 py-2 text-left text-[12px] leading-5 text-ink-mute transition-colors hover:bg-surface-2 hover:text-ink"
                                         onClick={() => onPick(item)}
                                     >
                                         {item}
-                                    </button>
+                                    </Button>
                                 ))}
                             </div>
                         ) : (
@@ -1650,7 +1650,7 @@ function RatingWidget({
                 onMouseLeave={() => setHoverValue(0)}
             >
                 {[1, 2, 3, 4, 5].map((value) => (
-                    <button
+                    <Button variant="ghost" size="sm"
                         key={value}
                         type="button"
                         className={cx(
@@ -1674,7 +1674,7 @@ function RatingWidget({
                             fill={value <= visibleValue ? 'currentColor' : 'none'}
                             aria-hidden="true"
                         />
-                    </button>
+                    </Button>
                 ))}
             </div>
             <p className="forum-rating-count">
@@ -2245,7 +2245,7 @@ export function ForumTopicBlock({
                                         <Eye className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
                                         {topic.views}
                                     </span>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className="inline-flex items-center gap-1 hover:text-brand"
                                         onClick={() =>
@@ -2260,7 +2260,7 @@ export function ForumTopicBlock({
                                             aria-hidden="true"
                                         />
                                         {replyCount}
-                                    </button>
+                                    </Button>
                                 </span>
                             </div>
                         </div>
@@ -2310,7 +2310,7 @@ export function ForumTopicBlock({
 
                         {!restricted ? (
                         <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3 text-[11px] text-ink-faint">
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className={cx(
                                     'inline-flex items-center gap-1',
@@ -2320,8 +2320,8 @@ export function ForumTopicBlock({
                             >
                                 <ThumbsUp className="size-3.5" strokeWidth={1.8} />
                                 {likes} 赞
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className={cx(
                                     'inline-flex items-center gap-1',
@@ -2331,8 +2331,8 @@ export function ForumTopicBlock({
                             >
                                 <Bookmark className="size-3.5" strokeWidth={1.8} />
                                 {favorites} 收藏
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className={cx(
                                     'inline-flex items-center gap-1',
@@ -2346,8 +2346,8 @@ export function ForumTopicBlock({
                             >
                                 <Star className="size-3.5" strokeWidth={1.8} />
                                 {ratingCount > 0 ? `${ratingAverage.toFixed(1)} 评分` : '评分'}
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="inline-flex items-center gap-1 hover:text-brand"
                                 onClick={() =>
@@ -2358,15 +2358,15 @@ export function ForumTopicBlock({
                             >
                                 <MessageCircle className="size-3.5" strokeWidth={1.8} />
                                 {replyCount} 回复
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="inline-flex items-center gap-1 hover:text-brand"
                                 onClick={() => void share()}
                             >
                                 <Share2 className="size-3.5" strokeWidth={1.8} />
                                 分享
-                            </button>
+                            </Button>
                             {topic.circle ? (
                                 <a
                                     className="ml-auto inline-flex items-center gap-1 text-brand"
@@ -2578,14 +2578,14 @@ export function ForumTopicBlock({
                             >
                                 <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
                                 {canEditCircle ? (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-[4px] bg-black/35 px-2 py-1 text-[10px] text-white backdrop-blur-sm transition-colors hover:bg-black/50"
                                         onClick={() => setCircleEditOpen(true)}
                                     >
                                         <Pencil className="size-3" strokeWidth={2} aria-hidden="true" />
                                         编辑圈子
-                                    </button>
+                                    </Button>
                                 ) : null}
                                 <a
                                     className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-[4px] bg-black/35 px-2 py-1 text-[10px] text-white backdrop-blur-sm"
@@ -2625,7 +2625,7 @@ export function ForumTopicBlock({
                                     </div>
                                 </dl>
                                 <div className="mt-3 grid grid-cols-2 gap-2">
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className="inline-flex h-8 items-center justify-center gap-1 rounded-[5px] bg-brand px-2 text-[11.5px] font-medium text-brand-contrast transition-colors hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-50"
                                         disabled={
@@ -2635,8 +2635,8 @@ export function ForumTopicBlock({
                                     >
                                         <Plus className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
                                         发布
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className={
                                             joined
@@ -2659,7 +2659,7 @@ export function ForumTopicBlock({
                                             : joined
                                               ? '已关注'
                                               : forum.followLabel}
-                                    </button>
+                                    </Button>
                                 </div>
                             </div>
                         </section>

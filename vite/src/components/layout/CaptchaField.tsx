@@ -524,7 +524,7 @@ export default function CaptchaField({
             }`}
         >
             <div className="flex min-h-[74px] items-center justify-between gap-3 px-3 py-2">
-                <button
+                <Button variant="ghost" size="sm"
                     type="button"
                     onClick={start}
                     disabled={loading || cloudBusy || started}
@@ -539,7 +539,7 @@ export default function CaptchaField({
                         ) : null}
                     </span>
                     <span className="text-[14px] leading-5">我不是机器人</span>
-                </button>
+                </Button>
                 <div className="flex shrink-0 flex-col items-end leading-none">
                     <RecaptchaMark />
                     <span className="mt-1 text-[9px] text-[#9aa0a6]">reCAPTCHA</span>
@@ -554,7 +554,7 @@ export default function CaptchaField({
                             <>
                                 <div className="flex items-center justify-between bg-[#4285f4] px-3 py-2 text-white">
                                     <span className="text-[13px]">请完成验证</span>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         aria-label="刷新验证码"
                                         onClick={() => void refresh()}
@@ -565,7 +565,7 @@ export default function CaptchaField({
                                             className={`size-4 ${loading ? 'animate-spin' : ''}`}
                                             aria-hidden="true"
                                         />
-                                    </button>
+                                    </Button>
                                 </div>
                                 <div className="bg-white p-3 text-[#202124] dark:bg-[#222] dark:text-[#e8eaed]">
                                     {challenge.provider === 'slider' ? (
@@ -670,7 +670,7 @@ export default function CaptchaField({
                                                     const selected = answer === option.id;
 
                                                     return (
-                                                        <button
+                                                        <Button variant="ghost" size="sm"
                                                             key={option.id}
                                                             type="button"
                                                             aria-pressed={selected}
@@ -691,7 +691,7 @@ export default function CaptchaField({
                                                                 draggable={false}
                                                                 className="size-full object-contain p-1"
                                                             />
-                                                        </button>
+                                                        </Button>
                                                     );
                                                 })}
                                             </div>
@@ -787,7 +787,7 @@ export default function CaptchaField({
                                     )}
                                 </div>
                                 <div className="flex items-center justify-between border-t border-[#e5e5e5] bg-[#f9f9f9] px-3 py-2 dark:border-[#3c4043] dark:bg-[#2d2d2d]">
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         aria-label="换一张"
                                         onClick={() => void refresh()}
@@ -798,7 +798,7 @@ export default function CaptchaField({
                                             className={`size-[18px] ${loading ? 'animate-spin' : ''}`}
                                             aria-hidden="true"
                                         />
-                                    </button>
+                                    </Button>
                                     <Button
                                         type="button"
                                         size="sm"
@@ -816,13 +816,13 @@ export default function CaptchaField({
                                     {loading ? '正在加载验证码…' : '验证码暂不可用，请重试。'}
                                 </span>
                                 {loading ? null : (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         onClick={start}
                                         className="text-[#4285f4] hover:underline"
                                     >
                                         重试
-                                    </button>
+                                    </Button>
                                 )}
                             </div>
                         )

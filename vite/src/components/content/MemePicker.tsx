@@ -210,7 +210,7 @@ export default function MemePicker({ config, onPick, disabled = false }: Props) 
                     ) : (
                         <div className="meme-picker-grid" role="tabpanel">
                             {items.map((item) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={`${item.name}-${item.url}`}
                                     type="button"
                                     className="meme-picker-item"
@@ -228,7 +228,7 @@ export default function MemePicker({ config, onPick, disabled = false }: Props) 
                                         decoding="async"
                                         referrerPolicy="no-referrer"
                                     />
-                                </button>
+                                </Button>
                             ))}
                         </div>
                     )}
@@ -246,7 +246,7 @@ export default function MemePicker({ config, onPick, disabled = false }: Props) 
                             {names.map((name) => {
                                 const preview = groups[name]?.[0];
                                 return (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         key={name}
                                         type="button"
                                         role="tab"
@@ -274,12 +274,12 @@ export default function MemePicker({ config, onPick, disabled = false }: Props) 
                                                 aria-hidden="true"
                                             />
                                         )}
-                                    </button>
+                                    </Button>
                                 );
                             })}
                         </div>
                         <div className="meme-picker-arrows">
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="meme-picker-arrow"
                                 aria-label="上一组表情"
@@ -287,8 +287,8 @@ export default function MemePicker({ config, onPick, disabled = false }: Props) 
                                 onClick={() => scrollGroups(-1)}
                             >
                                 <ChevronLeft aria-hidden="true" />
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="meme-picker-arrow"
                                 aria-label="下一组表情"
@@ -296,7 +296,7 @@ export default function MemePicker({ config, onPick, disabled = false }: Props) 
                                 onClick={() => scrollGroups(1)}
                             >
                                 <ChevronRight aria-hidden="true" />
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 ) : null}

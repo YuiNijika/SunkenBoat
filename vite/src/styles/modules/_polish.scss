@@ -43,7 +43,6 @@
     border-radius: 0;
     background: color-mix(in srgb, var(--surface) 92%, transparent);
     box-shadow: 0 -8px 24px color-mix(in srgb, var(--ink) 8%, transparent);
-    backdrop-filter: blur(20px) saturate(140%);
 }
 
 .action-rail-mobile button {
@@ -112,7 +111,6 @@
 @media (prefers-reduced-transparency: reduce) {
     .action-rail-mobile {
         background: var(--surface);
-        backdrop-filter: none;
     }
 }
 
@@ -120,7 +118,6 @@
     .action-rail-mobile {
         border-color: var(--ink-mute);
         background: var(--surface);
-        backdrop-filter: none;
     }
 
     .action-rail-mobile button + button {

@@ -18,6 +18,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import type { LucideProps } from 'lucide-react';
 import type { ShareConfig } from '../../types';
 import { notifyError, notifySuccess } from '../../lib/notify';
+import { Button } from '../ui/button';
 
 type ShareIcon = ComponentType<LucideProps>;
 
@@ -272,7 +273,7 @@ export default function ShareSheet({ open, onOpenChange, config, url, title, sit
                         const busy = channel.id === 'poster' && posterBusy;
 
                         return (
-                            <button
+                            <Button variant="ghost" size="sm"
                                 key={channel.id}
                                 type="button"
                                 className="share-sheet-row"
@@ -294,7 +295,7 @@ export default function ShareSheet({ open, onOpenChange, config, url, title, sit
                                 {channel.id === 'copy' && copied ? (
                                     <Check className="ml-auto size-4 text-brand" strokeWidth={2} />
                                 ) : null}
-                            </button>
+                            </Button>
                         );
                     })}
                 </div>
@@ -330,7 +331,7 @@ export function ShareButton({
 
     return (
         <>
-            <button
+            <Button variant="ghost" size="sm"
                 type="button"
                 className={
                     'inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-[12px] text-ink-mute transition-colors hover:bg-brand-soft hover:text-brand ' +
@@ -340,7 +341,7 @@ export function ShareButton({
             >
                 <Share2 className="size-3.5" strokeWidth={1.8} />
                 分享
-            </button>
+            </Button>
             <ShareSheet
                 open={open}
                 onOpenChange={setOpen}

@@ -51,6 +51,7 @@ import type {
     UserApiEndpoints,
     UserProfile,
 } from '../../types';
+import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 
 interface Props {
     api: UserApiEndpoints;
@@ -648,25 +649,25 @@ export default function ContentEditor({
 
         const control =
             type === 'select' ? (
-                <select
+                <NativeSelect
                     className="editor-field-select"
                     value={value}
                     onChange={(event) => setFieldValue(field.name, event.target.value)}
                     aria-label={field.label}
                 >
-                    <option value="">未选择</option>
+                    <NativeSelectOption value="">未选择</NativeSelectOption>
                     {field.options.map((option) => (
-                        <option key={option.value} value={option.value}>
+                        <NativeSelectOption key={option.value} value={option.value}>
                             {option.label}
-                        </option>
+                        </NativeSelectOption>
                     ))}
-                </select>
+                </NativeSelect>
             ) : type === 'radio' && field.options.length > 0 ? (
                 <div className="editor-field-choices" role="group" aria-label={field.label}>
                     {field.options.map((option) => {
                         const active = value === option.value;
                         return (
-                            <button
+                            <Button variant="ghost" size="sm"
                                 key={option.value}
                                 type="button"
                                 className={active ? 'is-active' : ''}
@@ -674,7 +675,7 @@ export default function ContentEditor({
                                 onClick={() => setFieldValue(field.name, option.value)}
                             >
                                 {option.label}
-                            </button>
+                            </Button>
                         );
                     })}
                 </div>
@@ -865,7 +866,7 @@ export default function ContentEditor({
                                     role="group"
                                     aria-label="编辑视图"
                                 >
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className={viewMode === 'write' ? 'is-active' : ''}
                                         aria-pressed={viewMode === 'write'}
@@ -873,8 +874,8 @@ export default function ContentEditor({
                                     >
                                         <PencilLine aria-hidden="true" />
                                         写作
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className={viewMode === 'split' ? 'is-active' : ''}
                                         aria-pressed={viewMode === 'split'}
@@ -882,8 +883,8 @@ export default function ContentEditor({
                                     >
                                         <Columns2 aria-hidden="true" />
                                         分屏
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className={viewMode === 'preview' ? 'is-active' : ''}
                                         aria-pressed={viewMode === 'preview'}
@@ -891,7 +892,7 @@ export default function ContentEditor({
                                     >
                                         <Eye aria-hidden="true" />
                                         预览
-                                    </button>
+                                    </Button>
                                 </div>
                                 <div className="editor-writing-tools">
                                     <Button
@@ -1058,13 +1059,13 @@ export default function ContentEditor({
                                     {bodyAttachments.map((item) => (
                                         <div key={item.id} className="editor-attachment">
                                             <img src={item.url} alt={item.title} loading="lazy" />
-                                            <button
+                                            <Button variant="ghost" size="sm"
                                                 type="button"
                                                 aria-label={`从正文移除 ${item.title}`}
                                                 onClick={() => removeAttachmentReference(item)}
                                             >
                                                 <Trash2 aria-hidden="true" />
-                                            </button>
+                                            </Button>
                                             <span title={item.title}>#{item.id}</span>
                                         </div>
                                     ))}
@@ -1143,7 +1144,7 @@ export default function ContentEditor({
                                             className="content-tag"
                                         >
                                             {tag}
-                                            <button
+                                            <Button variant="ghost" size="sm"
                                                 type="button"
                                                 className="content-tag-remove"
                                                 aria-label={`移除标签 ${tag}`}
@@ -1154,7 +1155,7 @@ export default function ContentEditor({
                                                 }
                                             >
                                                 <X aria-hidden="true" />
-                                            </button>
+                                            </Button>
                                         </Badge>
                                     ))}
                                 </div>

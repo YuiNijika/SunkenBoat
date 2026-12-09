@@ -35,6 +35,7 @@ import type {
     PromoGridBlock as PromoGridData,
     PartnerScrollBlock as PartnerScrollData,
 } from '../../types';
+import { Button } from '../ui/button';
 
 function BlockIntro({ title, text }: { title: string; text: string }) {
     if (title === '' && text === '') {
@@ -128,7 +129,7 @@ export function PostTabsBlock({ title, text, columns, tabs }: PostTabsData) {
                 </div>
                 <div className="post-tabs-nav" role="tablist" aria-label={title || '内容分类'}>
                     {available.map((tab, index) => (
-                        <button
+                        <Button variant="ghost" size="sm"
                             key={tab.label + index}
                             type="button"
                             role="tab"
@@ -137,7 +138,7 @@ export function PostTabsBlock({ title, text, columns, tabs }: PostTabsData) {
                             onClick={() => setActive(index)}
                         >
                             {tab.label}
-                        </button>
+                        </Button>
                     ))}
                 </div>
                 {current.url !== '' ? (
@@ -562,23 +563,23 @@ export function MediaSplitBlock({
                             )}
                             {slides.length > 1 ? (
                                 <div className="media-split-controls">
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         aria-label="上一张"
                                         onClick={() => setIndex((index - 1 + slides.length) % slides.length)}
                                     >
                                         <ChevronLeft className="size-4" strokeWidth={1.8} />
-                                    </button>
+                                    </Button>
                                     <span>
                                         {index + 1} / {slides.length}
                                     </span>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         aria-label="下一张"
                                         onClick={() => setIndex((index + 1) % slides.length)}
                                     >
                                         <ChevronRight className="size-4" strokeWidth={1.8} />
-                                    </button>
+                                    </Button>
                                 </div>
                             ) : null}
                         </>

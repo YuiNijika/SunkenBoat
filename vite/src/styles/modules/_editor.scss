@@ -80,7 +80,6 @@
     padding: 10px clamp(15px, 2vw, 24px);
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(12px);
 }
 
 .content-editor-back {
@@ -157,7 +156,6 @@
     padding: 9px clamp(15px, 2vw, 24px);
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--surface) 90%, transparent);
-    backdrop-filter: blur(14px);
 }
 
 .editor-topbar {
@@ -166,7 +164,6 @@
     z-index: 30;
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: blur(14px);
 }
 
 .editor-topbar-row {
@@ -582,7 +579,6 @@
     color: var(--accent);
     font-size: 12px;
     font-weight: 500;
-    backdrop-filter: blur(1px);
 }
 
 .editor-drop-overlay svg {
@@ -762,7 +758,6 @@
     border-radius: 10px;
     background: color-mix(in srgb, var(--surface) 94%, transparent);
     box-shadow: var(--elevation-pop);
-    backdrop-filter: blur(12px);
 }
 
 .editor-mobile-bar > * {

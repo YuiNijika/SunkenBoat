@@ -370,24 +370,24 @@ export default function AuthDialog({
                             {mode === 'reset' ? (
                                 <>
                                     输入注册邮箱收到的验证码。
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className="ml-1 font-medium text-brand transition-colors hover:text-brand-strong hover:underline"
                                         onClick={backToLogin}
                                     >
                                         返回登录
-                                    </button>
+                                    </Button>
                                 </>
                             ) : api.registerEnabled ? (
                                 <>
                                     {mode === 'login' ? '没有账号？' : '已有账号？'}
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         className="ml-1 font-medium text-brand transition-colors hover:text-brand-strong hover:underline"
                                         onClick={switchMode}
                                     >
                                         {mode === 'login' ? '立即注册' : '返回登录'}
-                                    </button>
+                                    </Button>
                                 </>
                             ) : (
                                 '使用你的站点账号登录。'
@@ -580,7 +580,7 @@ export default function AuthDialog({
                             {mode === 'login' ? (
                                 <div className="flex items-center justify-between gap-3">
                                     <label className="flex cursor-pointer items-center gap-2 text-[12px] text-ink-mute">
-                                        <input
+                                        <Input
                                             type="checkbox"
                                             className="size-3.5 rounded-[2px] accent-brand"
                                             checked={remember}
@@ -589,13 +589,13 @@ export default function AuthDialog({
                                         记住登录
                                     </label>
                                     {api.resetEnabled ? (
-                                        <button
+                                        <Button variant="ghost" size="sm"
                                             type="button"
                                             className="text-[12px] text-ink-mute transition-colors hover:text-brand"
                                             onClick={startReset}
                                         >
                                             忘记密码？
-                                        </button>
+                                        </Button>
                                     ) : null}
                                 </div>
                             ) : null}

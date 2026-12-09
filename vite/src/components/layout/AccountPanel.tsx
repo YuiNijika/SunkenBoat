@@ -53,6 +53,8 @@ import DownloadHistory from '../content/DownloadHistory';
 import MediaLibrary from '../content/MediaLibrary';
 import CaptchaDialog from './CaptchaDialog';
 import type { CaptchaValue } from './CaptchaField';
+import { Textarea } from '../ui/textarea';
+import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 
 type Status = 'loading' | 'guest' | 'ready' | 'error';
 
@@ -1099,9 +1101,9 @@ export default function AccountPanel({
                         aria-live="polite"
                     >
                         <span>{feedback.message}</span>
-                        <button type="button" onClick={clearFeedback}>
+                        <Button variant="ghost" size="sm" type="button" onClick={clearFeedback}>
                             关闭
-                        </button>
+                        </Button>
                     </div>
                 ) : null}
                 {loadError ? (
@@ -1371,7 +1373,7 @@ export default function AccountPanel({
                                             <div className="user-center-field-grid">
                                                 <label className="user-center-field">
                                                     <span>性别</span>
-                                                    <select
+                                                    <NativeSelect
                                                         id="account-gender"
                                                         name="gender"
                                                         className="h-10"
@@ -1385,16 +1387,16 @@ export default function AccountPanel({
                                                     >
                                                         {Object.entries(GENDER_LABELS).map(
                                                             ([value, label]) => (
-                                                                <option key={value} value={value}>
+                                                                <NativeSelectOption key={value} value={value}>
                                                                     {label}
-                                                                </option>
+                                                                </NativeSelectOption>
                                                             )
                                                         )}
-                                                    </select>
+                                                    </NativeSelect>
                                                 </label>
                                                 <label className="user-center-field">
                                                     <span>隐私设置</span>
-                                                    <select
+                                                    <NativeSelect
                                                         id="account-privacy"
                                                         name="privacy"
                                                         className="h-10"
@@ -1408,12 +1410,12 @@ export default function AccountPanel({
                                                     >
                                                         {Object.entries(PRIVACY_LABELS).map(
                                                             ([value, label]) => (
-                                                                <option key={value} value={value}>
+                                                                <NativeSelectOption key={value} value={value}>
                                                                     {label}
-                                                                </option>
+                                                                </NativeSelectOption>
                                                             )
                                                         )}
-                                                    </select>
+                                                    </NativeSelect>
                                                 </label>
                                             </div>
                                         </section>
@@ -1522,7 +1524,7 @@ export default function AccountPanel({
                                             <div className="grid gap-3 sm:grid-cols-[180px_minmax(0,1fr)]">
                                                 <label className="user-center-field">
                                                     <span className="text-[12px] font-medium text-ink-soft">认证类型</span>
-                                                    <select
+                                                    <NativeSelect
                                                         id="account-certification-type"
                                                         name="certificationType"
                                                         className="h-10 rounded-[4px] border border-line bg-surface px-3 text-[13px] text-ink outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20"
@@ -1535,9 +1537,9 @@ export default function AccountPanel({
                                                             )
                                                         }
                                                     >
-                                                        <option value="personal">个人认证</option>
-                                                        <option value="organization">组织认证</option>
-                                                    </select>
+                                                        <NativeSelectOption value="personal">个人认证</NativeSelectOption>
+                                                        <NativeSelectOption value="organization">组织认证</NativeSelectOption>
+                                                    </NativeSelect>
                                                 </label>
                                                 <label className="user-center-field">
                                                     <span className="text-[12px] font-medium text-ink-soft">
@@ -1579,7 +1581,7 @@ export default function AccountPanel({
                                             </div>
                                             <label className="user-center-field">
                                                 <span className="text-[12px] font-medium text-ink-soft">认证说明</span>
-                                                <textarea
+                                                <Textarea
                                                     id="account-certification-note"
                                                     name="certificationNote"
                                                     className="min-h-[88px] rounded-[4px] border border-line bg-surface px-3 py-2 text-[13px] text-ink outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20"

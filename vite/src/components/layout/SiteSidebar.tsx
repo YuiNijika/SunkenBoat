@@ -91,14 +91,14 @@ export default function SiteSidebar({
     const panels: Record<string, (entry: SidebarBlock) => ReactNode> = {
         search: (entry) => (
             <Panel title={entryTitle(entry, '搜索')}>
-                <button
+                <Button variant="ghost" size="sm"
                     type="button"
                     className="flex w-full items-center gap-2 rounded-[8px] border border-line bg-surface-2 px-3 py-2 text-left text-[12px] text-ink-faint transition-colors hover:border-brand hover:text-brand"
                     onClick={() => openSearch()}
                 >
                     <Search className="size-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                     <span className="min-w-0 flex-1 truncate">搜索文章、圈子与页面…</span>
-                </button>
+                </Button>
             </Panel>
         ),
         stats: (entry) => (

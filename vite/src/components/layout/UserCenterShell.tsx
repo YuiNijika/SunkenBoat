@@ -239,7 +239,7 @@ export default function UserCenterShell({
                                 />
                             ) : null}
                             {certificationApproved ? (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     type="button"
                                     className="user-center-certification"
                                     onClick={onCertificationClick}
@@ -247,7 +247,7 @@ export default function UserCenterShell({
                                 >
                                     <ShieldCheck aria-hidden="true" />
                                     {profile.certification?.name || '已认证'}
-                                </button>
+                                </Button>
                             ) : null}
                         </div>
                     </div>
@@ -327,7 +327,7 @@ export default function UserCenterShell({
                 ) : null}
 
                 {economy && checkinReady ? (
-                    <button
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className={
                             'user-center-checkin'
@@ -352,7 +352,7 @@ export default function UserCenterShell({
                             </small>
                         </span>
                         <ArrowUpRight aria-hidden="true" />
-                    </button>
+                    </Button>
                 ) : null}
 
                 {userCenter.showLinks ? (
@@ -428,7 +428,7 @@ export default function UserCenterShell({
                         </Button>
                     </div>
                     {economy && checkinReady ? (
-                        <button
+                        <Button variant="ghost" size="sm"
                             type="button"
                             className="user-center-mobile-checkin"
                             disabled={checkinBusy || economy.checkin.checkedIn}
@@ -441,7 +441,7 @@ export default function UserCenterShell({
                                     +{economy.checkin.rewards.points} {economy.labels.points}
                                 </small>
                             ) : null}
-                        </button>
+                        </Button>
                     ) : null}
                 </div>
             ) : null}

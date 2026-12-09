@@ -68,30 +68,32 @@
     --color-accent: var(--surface-3);
     --color-accent-foreground: var(--ink);
 
-    --color-background: var(--bg);
-    --color-foreground: var(--ink);
-    --color-card: var(--surface);
-    --color-card-foreground: var(--ink);
-    --color-popover: var(--surface);
-    --color-popover-foreground: var(--ink);
-    --color-primary: var(--accent);
-    --color-primary-foreground: var(--accent-contrast);
-    --color-secondary: var(--surface-3);
-    --color-secondary-foreground: var(--ink-soft);
-    --color-muted: var(--surface-3);
-    --color-muted-foreground: var(--ink-mute);
-    --color-destructive: #d94848;
-    --color-border: var(--line);
-    --color-input: var(--line);
-    --color-ring: var(--accent);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-accent-foreground: var(--ink);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
 
     --font-sans: var(--font-sans-stack);
     --font-mono: var(--font-mono-stack);
 
     --container-page: 81.25rem;
 
-    --radius-card: var(--r-card);
-    --radius-ctl: var(--r-ctl);
+    --radius-card: var(--radius);
+    --radius-ctl: var(--radius);
 
     --shadow-card: var(--elevation-card);
     --shadow-pop: var(--elevation-pop);
@@ -627,30 +629,30 @@
     }
 }
 
+/* Domain wrappers keep their names, but carry shadcn/ui Card / Badge / Button
+   primitives verbatim so no bespoke visual language survives. */
 @utility surface-card {
-    border: 0 !important;
-    border-radius: var(--r-card) !important;
-    background-color: var(--surface) !important;
-    box-shadow: var(--elevation-card) !important;
+    @apply rounded-lg border border-border bg-card text-card-foreground shadow-sm;
 }
 
 @utility chip {
-    @apply inline-flex items-center gap-1 rounded-[4px] bg-[rgba(136,136,136,0.1)]
-        px-[5px] py-[2px] text-[11px] leading-[1.44] text-ink-faint;
+    @apply inline-flex items-center gap-1 rounded-md border border-transparent bg-secondary
+        px-2 py-0.5 text-xs font-medium leading-5 text-secondary-foreground;
 }
 
 @utility rail-btn {
-    @apply inline-flex size-11 items-center justify-center rounded-full border border-line
-        bg-surface text-ink-mute shadow-card transition-colors duration-150
-        hover:border-brand hover:text-brand;
+    @apply inline-flex size-9 items-center justify-center rounded-md border border-input
+        bg-background text-sm text-foreground transition-colors hover:bg-accent
+        hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2
+        focus-visible:ring-ring;
 }
 
 @utility card-pad {
-    @apply p-5;
+    @apply p-6;
 }
 
 @utility section-label {
-    @apply text-[0.72rem] font-medium tracking-[0.16em] text-ink-mute uppercase;
+    @apply text-xs font-medium text-muted-foreground;
 }
 
 /* Code blocks are always dark cards, matching the reference language bar. */

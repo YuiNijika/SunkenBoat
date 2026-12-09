@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { notifyError } from '../../lib/notify';
 import type { PostSummary, SearchScope, SiteInfo, WidgetsData } from '../../types';
+import { Input } from '../ui/input';
 
 interface Props {
     site: SiteInfo;
@@ -130,7 +131,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                             strokeWidth={1.8}
                             aria-hidden="true"
                         />
-                        <input
+                        <Input
                             ref={inputRef}
                             className="search-panel-input"
                             type="search"
@@ -142,7 +143,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                             spellCheck={false}
                         />
                         {query !== '' ? (
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="search-panel-clear"
                                 aria-label="清空搜索"
@@ -152,7 +153,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                 }}
                             >
                                 <X className="size-4" strokeWidth={1.8} aria-hidden="true" />
-                            </button>
+                            </Button>
                         ) : (
                             <kbd className="search-panel-kbd">Enter</kbd>
                         )}
@@ -183,7 +184,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                     </p>
                                     <div className="search-panel-results">
                                         {remoteResults.map((post) => (
-                                            <button
+                                            <Button variant="ghost" size="sm"
                                                 key={post.url + post.title}
                                                 type="button"
                                                 className="search-panel-result"
@@ -218,7 +219,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                                         {post.date}
                                                     </span>
                                                 </span>
-                                            </button>
+                                            </Button>
                                         ))}
                                     </div>
                                 </div>
@@ -229,7 +230,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                         : `「${scope.label}」中没有匹配内容。`}
                                 </p>
                             )}
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="search-panel-all"
                                 onClick={() => goToSiteSearch(query.trim())}
@@ -241,11 +242,11 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                     strokeWidth={1.8}
                                     aria-hidden="true"
                                 />
-                            </button>
+                            </Button>
                         </>
                     ) : normalized !== '' ? (
                         <>
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="search-panel-all"
                                 onClick={() => void submit()}
@@ -259,14 +260,14 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                     strokeWidth={1.8}
                                     aria-hidden="true"
                                 />
-                            </button>
+                            </Button>
 
                             {matchedTerms.length > 0 ? (
                                 <div className="search-panel-group">
                                     <p className="search-panel-label">匹配分类与标签</p>
                                     <div className="flex flex-wrap gap-1.5">
                                         {matchedTerms.map((term) => (
-                                            <button
+                                            <Button variant="ghost" size="sm"
                                                 key={term}
                                                 type="button"
                                                 className="search-panel-chip"
@@ -278,7 +279,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                                     aria-hidden="true"
                                                 />
                                                 {term}
-                                            </button>
+                                            </Button>
                                         ))}
                                     </div>
                                 </div>
@@ -289,7 +290,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                     <p className="search-panel-label">匹配文章</p>
                                     <div className="search-panel-results">
                                         {matchedRecent.map((post) => (
-                                            <button
+                                            <Button variant="ghost" size="sm"
                                                 key={post.url + post.title}
                                                 type="button"
                                                 className="search-panel-result"
@@ -324,7 +325,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                                         {post.date}
                                                     </span>
                                                 </span>
-                                            </button>
+                                            </Button>
                                         ))}
                                     </div>
                                 </div>
@@ -343,7 +344,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                     <p className="search-panel-label">热门搜索</p>
                                     <div className="flex flex-wrap gap-1.5">
                                         {terms.map((term) => (
-                                            <button
+                                            <Button variant="ghost" size="sm"
                                                 key={term}
                                                 type="button"
                                                 className="search-panel-chip"
@@ -355,7 +356,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                                     aria-hidden="true"
                                                 />
                                                 {term}
-                                            </button>
+                                            </Button>
                                         ))}
                                     </div>
                                 </div>
@@ -366,7 +367,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                     <p className="search-panel-label">最近更新</p>
                                     <div className="search-panel-results">
                                         {recent.map((post) => (
-                                            <button
+                                            <Button variant="ghost" size="sm"
                                                 key={post.url + post.title}
                                                 type="button"
                                                 className="search-panel-result"
@@ -401,7 +402,7 @@ export default function SearchPanel({ site, widgets, scope = null, onClose }: Pr
                                                         {post.date}
                                                     </span>
                                                 </span>
-                                            </button>
+                                            </Button>
                                         ))}
                                     </div>
                                 </div>

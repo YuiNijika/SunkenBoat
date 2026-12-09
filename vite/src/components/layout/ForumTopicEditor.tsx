@@ -35,6 +35,7 @@ import { Checkbox } from '../ui/checkbox';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import type { ForumEditorData, MediaItem, PageData } from '../../types';
+import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 
 type ViewMode = 'write' | 'split' | 'preview';
 
@@ -505,7 +506,7 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                             <section className="editor-card editor-writing-card">
                                 <div className="editor-writing-head">
                                     <div className="editor-view-switch" role="group" aria-label="编辑视图">
-                                        <button
+                                        <Button variant="ghost" size="sm"
                                             type="button"
                                             className={viewMode === 'write' ? 'is-active' : ''}
                                             aria-pressed={viewMode === 'write'}
@@ -513,8 +514,8 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                         >
                                             <PencilLine aria-hidden="true" />
                                             写作
-                                        </button>
-                                        <button
+                                        </Button>
+                                        <Button variant="ghost" size="sm"
                                             type="button"
                                             className={viewMode === 'split' ? 'is-active' : ''}
                                             aria-pressed={viewMode === 'split'}
@@ -522,8 +523,8 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                         >
                                             <Columns2 aria-hidden="true" />
                                             分屏
-                                        </button>
-                                        <button
+                                        </Button>
+                                        <Button variant="ghost" size="sm"
                                             type="button"
                                             className={viewMode === 'preview' ? 'is-active' : ''}
                                             aria-pressed={viewMode === 'preview'}
@@ -531,7 +532,7 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                         >
                                             <Eye aria-hidden="true" />
                                             预览
-                                        </button>
+                                        </Button>
                                     </div>
                                     <div className="editor-writing-tools">
                                         <Button
@@ -704,7 +705,7 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                 <div className="grid gap-3">
                                     <label className="editor-field">
                                         <span className="editor-field-head">发布到圈子</span>
-                                        <select
+                                        <NativeSelect
                                             className="editor-field-select"
                                             value={selectedCircle}
                                             onChange={(event) =>
@@ -713,18 +714,18 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                             required
                                         >
                                             {editor.circles.map((item) => (
-                                                <option key={item.id} value={item.id}>
+                                                <NativeSelectOption key={item.id} value={item.id}>
                                                     {item.name}
-                                                </option>
+                                                </NativeSelectOption>
                                             ))}
-                                        </select>
+                                        </NativeSelect>
                                     </label>
 
                                     <div className="editor-field">
                                         <span className="editor-field-head">帖子类型</span>
                                         <div className="editor-field-choices" role="group" aria-label="帖子类型">
                                             {editor.topicKinds.map((item) => (
-                                                <button
+                                                <Button variant="ghost" size="sm"
                                                     key={item.value}
                                                     type="button"
                                                     className={kind === item.value ? 'is-active' : ''}
@@ -732,7 +733,7 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                                     onClick={() => setKind(item.value)}
                                                 >
                                                     {item.label}
-                                                </button>
+                                                </Button>
                                             ))}
                                         </div>
                                     </div>
@@ -748,14 +749,14 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                                     >
                                                         <TagIcon className="size-3" strokeWidth={1.8} aria-hidden="true" />
                                                         {tag}
-                                                        <button
+                                                        <Button variant="ghost" size="sm"
                                                             type="button"
                                                             className="ml-0.5 rounded-[2px] text-brand/70 hover:text-brand"
                                                             onClick={() => removeTag(tag)}
                                                             aria-label={`移除话题 ${tag}`}
                                                         >
                                                             <X className="size-3" strokeWidth={2} aria-hidden="true" />
-                                                        </button>
+                                                        </Button>
                                                     </span>
                                                 ))}
                                                 <Input
@@ -778,14 +779,14 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                                         .filter((tag) => !tags.includes(tag))
                                                         .slice(0, 8)
                                                         .map((tag) => (
-                                                            <button
+                                                            <Button variant="ghost" size="sm"
                                                                 key={tag}
                                                                 type="button"
                                                                 className="rounded-[999px] bg-surface-2 px-2 py-0.5 text-[10.5px] text-ink-mute hover:text-brand"
                                                                 onClick={() => addTag(tag)}
                                                             >
                                                                 #{tag}
-                                                            </button>
+                                                            </Button>
                                                         ))}
                                                 </div>
                                             ) : null}
@@ -800,17 +801,17 @@ function TopicEditor({ editor }: { editor: ForumEditorData }) {
                                     <div className="grid gap-3">
                                         <label className="editor-field">
                                             <span className="editor-field-head">帖子状态</span>
-                                            <select
+                                            <NativeSelect
                                                 className="editor-field-select"
                                                 value={status}
                                                 onChange={(event) => setStatus(event.target.value)}
                                             >
                                                 {editor.statusOptions.map((option) => (
-                                                    <option key={option.value} value={option.value}>
+                                                    <NativeSelectOption key={option.value} value={option.value}>
                                                         {option.label}
-                                                    </option>
+                                                    </NativeSelectOption>
                                                 ))}
-                                            </select>
+                                            </NativeSelect>
                                         </label>
                                         <label className="flex items-center gap-2 text-[12px] text-ink-mute">
                                             <Checkbox

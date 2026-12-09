@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUp, Home, Moon, Search, Sun } from 'lucide-react';
 import { useTheme } from '../../lib/theme';
 import { openSearch } from '../../lib/search';
+import { Button } from '../ui/button';
 
 interface Props {
     colorMode: string;
@@ -105,25 +106,25 @@ export default function ActionRail({
 
         if (item === 'home') {
             return (
-                <button key={item} type="button" aria-label="返回首页" onClick={goHome}>
+                <Button variant="ghost" size="sm" key={item} type="button" aria-label="返回首页" onClick={goHome}>
                     <Home className="size-4" strokeWidth={1.8} aria-hidden="true" />
                     <span>{label}</span>
-                </button>
+                </Button>
             );
         }
 
         if (item === 'search') {
             return (
-                <button key={item} type="button" aria-label="搜索文章" onClick={() => openSearch()}>
+                <Button variant="ghost" size="sm" key={item} type="button" aria-label="搜索文章" onClick={() => openSearch()}>
                     <Search className="size-4" strokeWidth={1.8} aria-hidden="true" />
                     <span>{label}</span>
-                </button>
+                </Button>
             );
         }
 
         if (item === 'theme') {
             return (
-                <button
+                <Button variant="ghost" size="sm"
                     key={item}
                     type="button"
                     aria-label={theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
@@ -136,15 +137,15 @@ export default function ActionRail({
                         <Moon className="size-4" strokeWidth={1.8} aria-hidden="true" />
                     )}
                     <span>{label}</span>
-                </button>
+                </Button>
             );
         }
 
         return (
-            <button key={item} type="button" aria-label="回到页面顶部" onClick={scrollToTop}>
+            <Button variant="ghost" size="sm" key={item} type="button" aria-label="回到页面顶部" onClick={scrollToTop}>
                 <ArrowUp className="size-4" strokeWidth={1.8} aria-hidden="true" />
                 <span>{label}</span>
-            </button>
+            </Button>
         );
     };
 
@@ -155,7 +156,7 @@ export default function ActionRail({
                     className="fixed right-4 top-1/3 z-30 flex flex-col gap-2"
                     aria-label="页面快捷操作"
                 >
-                    <button
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className="rail-btn size-11"
                         aria-label="搜索"
@@ -163,9 +164,9 @@ export default function ActionRail({
                         onClick={() => openSearch()}
                     >
                         <Search className="size-4" strokeWidth={1.8} aria-hidden="true" />
-                    </button>
+                    </Button>
 
-                    <button
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className="rail-btn size-11"
                         aria-label="切换深浅色"
@@ -178,9 +179,9 @@ export default function ActionRail({
                         ) : (
                             <Moon className="size-4" strokeWidth={1.8} aria-hidden="true" />
                         )}
-                    </button>
+                    </Button>
 
-                    <button
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className={
                             'rail-btn transition-opacity duration-200 ' +
@@ -192,7 +193,7 @@ export default function ActionRail({
                         onClick={scrollToTop}
                     >
                         <ArrowUp className="size-4" strokeWidth={1.8} aria-hidden="true" />
-                    </button>
+                    </Button>
                 </nav>
             ) : null}
 

@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { Button } from '../ui/button';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 export interface LightboxImage {
     src: string;
@@ -16,22 +17,7 @@ interface Props {
 }
 
 export default function ImageLightbox({ images, index, onClose, onIndexChange }: Props) {
-    const closeRef = useRef<HTMLButtonElement>(null);
     const open = index !== null && index >= 0 && index < images.length;
-
-    useEffect(() => {
-        if (!open) {
-            return;
-        }
-
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        closeRef.current?.focus({ preventScroll: true });
-
-        return () => {
-            document.body.style.overflow = previousOverflow;
-        };
-    }, [open]);
 
     useEffect(() => {
         if (!open || index === null) {
@@ -39,12 +25,6 @@ export default function ImageLightbox({ images, index, onClose, onIndexChange }:
         }
 
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                onClose();
-                return;
-            }
-
             if (images.length < 2) {
                 return;
             }
@@ -63,7 +43,7 @@ export default function ImageLightbox({ images, index, onClose, onIndexChange }:
         document.addEventListener('keydown', onKeyDown);
 
         return () => document.removeEventListener('keydown', onKeyDown);
-    }, [images.length, index, onClose, onIndexChange, open]);
+    }, [images.length, index, onIndexChange, open]);
 
     if (!open || index === null) {
         return null;
@@ -71,75 +51,63 @@ export default function ImageLightbox({ images, index, onClose, onIndexChange }:
 
     const image = images[index];
     const multiple = images.length > 1;
-    const previous = () => onIndexChange((index - 1 + images.length) % images.length);
-    const next = () => onIndexChange((index + 1) % images.length);
 
-    return createPortal(
-        <div
-            className="article-lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={image.alt !== '' ? `查看图片：${image.alt}` : '查看正文图片'}
-            onMouseDown={(event) => {
-                if (event.target === event.currentTarget) {
-                    onClose();
-                }
-            }}
-        >
-            <button
-                ref={closeRef}
-                type="button"
-                className="article-lightbox-btn article-lightbox-close"
-                aria-label="关闭图片预览"
-                onClick={onClose}
+    return (
+        <Dialog open={open} onOpenChange={(next) => (next ? undefined : onClose())}>
+            <DialogContent
+                className="article-lightbox max-w-[min(92vw,1200px)] border-0 bg-transparent p-0 shadow-none"
+                aria-label={image.alt !== '' ? `查看图片：${image.alt}` : '查看正文图片'}
             >
-                <X aria-hidden="true" />
-            </button>
+                <DialogTitle className="sr-only">{image.alt || '正文图片'}</DialogTitle>
 
-            {multiple ? (
-                <button
-                    type="button"
-                    className="article-lightbox-btn article-lightbox-prev"
-                    aria-label="上一张图片"
-                    onClick={previous}
-                >
-                    <ChevronLeft aria-hidden="true" />
-                </button>
-            ) : null}
+                {multiple ? (
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        type="button"
+                        className="article-lightbox-btn article-lightbox-prev"
+                        aria-label="上一张图片"
+                        onClick={() => onIndexChange((index - 1 + images.length) % images.length)}
+                    >
+                        <ChevronLeft aria-hidden="true" />
+                    </Button>
+                ) : null}
 
-            <figure className="article-lightbox-figure" onMouseDown={(event) => event.stopPropagation()}>
-                <img src={image.src} alt={image.alt} draggable={false} />
-                <figcaption>
-                    {image.caption || image.alt ? (
-                        <p>{image.caption || image.alt}</p>
-                    ) : (
-                        <span aria-hidden="true" />
-                    )}
-                    <div className="article-lightbox-meta">
-                        {multiple ? (
-                            <span>
-                                {index + 1} / {images.length}
-                            </span>
-                        ) : null}
-                        <a href={image.src} target="_blank" rel="noreferrer">
-                            <ExternalLink aria-hidden="true" />
-                            查看原图
-                        </a>
-                    </div>
-                </figcaption>
-            </figure>
+                <figure className="article-lightbox-figure">
+                    <img src={image.src} alt={image.alt} draggable={false} />
+                    <figcaption>
+                        {image.caption || image.alt ? (
+                            <p>{image.caption || image.alt}</p>
+                        ) : (
+                            <span aria-hidden="true" />
+                        )}
+                        <div className="article-lightbox-meta">
+                            {multiple ? (
+                                <span>
+                                    {index + 1} / {images.length}
+                                </span>
+                            ) : null}
+                            <a href={image.src} target="_blank" rel="noreferrer">
+                                <ExternalLink aria-hidden="true" />
+                                查看原图
+                            </a>
+                        </div>
+                    </figcaption>
+                </figure>
 
-            {multiple ? (
-                <button
-                    type="button"
-                    className="article-lightbox-btn article-lightbox-next"
-                    aria-label="下一张图片"
-                    onClick={next}
-                >
-                    <ChevronRight aria-hidden="true" />
-                </button>
-            ) : null}
-        </div>,
-        document.body
+                {multiple ? (
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        type="button"
+                        className="article-lightbox-btn article-lightbox-next"
+                        aria-label="下一张图片"
+                        onClick={() => onIndexChange((index + 1) % images.length)}
+                    >
+                        <ChevronRight aria-hidden="true" />
+                    </Button>
+                ) : null}
+            </DialogContent>
+        </Dialog>
     );
 }

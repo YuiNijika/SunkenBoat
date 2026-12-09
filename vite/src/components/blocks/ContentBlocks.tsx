@@ -303,7 +303,7 @@ export function GalleryBlock({ variant, title, text, images }: GalleryBlockData)
             <SectionIntro title={title} text={text} />
             <div className={`grid gap-2 ${GRID_COLUMNS[variant ?? 'three'] ?? GRID_COLUMNS.three}`}>
                 {images.map((src, position) => (
-                    <button
+                    <Button variant="ghost" size="sm"
                         key={`${src}-${position}`}
                         type="button"
                         className="gallery-item"
@@ -316,7 +316,7 @@ export function GalleryBlock({ variant, title, text, images }: GalleryBlockData)
                             loading="lazy"
                             decoding="async"
                         />
-                    </button>
+                    </Button>
                 ))}
             </div>
             <ImageLightbox

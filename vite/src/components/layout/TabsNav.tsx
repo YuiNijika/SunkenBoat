@@ -1,4 +1,5 @@
 import type { KeyboardEvent, ReactNode } from 'react';
+import { Button } from '../ui/button';
 
 export interface TabsNavItem {
     id: string;
@@ -55,7 +56,7 @@ export default function TabsNav({
         return (
             <nav className={className} aria-label={ariaLabel}>
                 {items.map((item) => (
-                    <button
+                    <Button variant="ghost" size="sm"
                         key={item.id}
                         type="button"
                         className={active === item.id ? 'is-active' : ''}
@@ -65,7 +66,7 @@ export default function TabsNav({
                         {item.icon}
                         {item.label}
                         {typeof item.count === 'number' ? <span>{item.count}</span> : null}
-                    </button>
+                    </Button>
                 ))}
                 {trailing}
             </nav>
@@ -113,7 +114,7 @@ export default function TabsNav({
     return (
         <div className={className} role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown}>
             {items.map((item, index) => (
-                <button
+                <Button variant="ghost" size="sm"
                     key={item.id}
                     id={`${idPrefix}-tab-${item.id}`}
                     type="button"
@@ -127,7 +128,7 @@ export default function TabsNav({
                     {item.icon}
                     {item.label}
                     {typeof item.count === 'number' ? <span>{item.count}</span> : null}
-                </button>
+                </Button>
             ))}
             {trailing}
         </div>

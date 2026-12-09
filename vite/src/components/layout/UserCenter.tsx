@@ -369,7 +369,7 @@ export default function UserCenter({ api, show, site }: Props) {
                             ) : null}
 
                             {economy?.enabled && economy.checkin.enabled ? (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     type="button"
                                     onClick={checkin}
                                     disabled={checkinBusy || economy.checkin.checkedIn}
@@ -400,7 +400,7 @@ export default function UserCenter({ api, show, site }: Props) {
                                               ? '签到中…'
                                               : '立即签到'}
                                     </span>
-                                </button>
+                                </Button>
                             ) : null}
 
                             <div className="user-menu-stats">

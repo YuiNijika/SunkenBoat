@@ -327,7 +327,7 @@ export function ForumTopicList(props: ForumTopicListBlock) {
                         ['created', '创建的圈子'],
                         ['mine', '我的帖子'],
                     ].map(([key, label]) => (
-                        <button
+                        <Button variant="ghost" size="sm"
                             key={key}
                             type="button"
                             className={cx(
@@ -339,7 +339,7 @@ export function ForumTopicList(props: ForumTopicListBlock) {
                             onClick={() => setTab(key as typeof tab)}
                         >
                             {label}
-                        </button>
+                        </Button>
                     ))}
                 </div>
             ) : null}
@@ -352,7 +352,7 @@ export function ForumTopicList(props: ForumTopicListBlock) {
                         ['featured', '精华'],
                         ['pinned', '置顶'],
                     ].map(([key, label]) => (
-                        <button
+                        <Button variant="ghost" size="sm"
                             key={key}
                             type="button"
                             className={cx(
@@ -364,7 +364,7 @@ export function ForumTopicList(props: ForumTopicListBlock) {
                             onClick={() => setFilter(key as typeof filter)}
                         >
                             {label}
-                        </button>
+                        </Button>
                     ))}
                     {circle === null ? (
                         <span className="ml-auto inline-flex items-center gap-1 text-[10.5px] text-ink-faint">
@@ -381,7 +381,7 @@ export function ForumTopicList(props: ForumTopicListBlock) {
                         <TagIcon className="size-3" strokeWidth={1.8} aria-hidden="true" />
                         话题
                     </span>
-                    <button
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className={cx(
                             'rounded-[999px] px-2.5 py-0.5 text-[10.5px] transition-colors',
@@ -392,9 +392,9 @@ export function ForumTopicList(props: ForumTopicListBlock) {
                         onClick={() => setTagFilter('')}
                     >
                         全部
-                    </button>
+                    </Button>
                     {tagOptions.map((tag) => (
-                        <button
+                        <Button variant="ghost" size="sm"
                             key={tag}
                             type="button"
                             className={cx(
@@ -406,7 +406,7 @@ export function ForumTopicList(props: ForumTopicListBlock) {
                             onClick={() => setTagFilter(tag === tagFilter ? '' : tag)}
                         >
                             #{tag}
-                        </button>
+                        </Button>
                     ))}
                 </div>
             ) : null}

@@ -87,6 +87,8 @@ import type {
 import LevelBadge from '../content/LevelBadge';
 import OpsComments from './OpsComments';
 import TabsNav from './TabsNav';
+import { Textarea } from '../ui/textarea';
+import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 
 type Tab = 'overview' | 'moderation' | 'comments' | 'articles' | 'certification' | 'users';
 type TopicFilter = 'all' | 'waiting' | 'rejected' | 'deleted' | 'pinned' | 'featured';
@@ -1511,7 +1513,7 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                     <div className="ops-toolbar">
                         <div className="ops-filter-chips" role="tablist" aria-label="审核状态筛选">
                             {TOPIC_FILTERS.map((entry) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={entry.id}
                                     type="button"
                                     role="tab"
@@ -1521,7 +1523,7 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                                 >
                                     {entry.label}
                                     <small>{topicCounts[entry.id]}</small>
-                                </button>
+                                </Button>
                             ))}
                         </div>
                         <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -1684,18 +1686,18 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                                 </Button>
                                 <label className="grid gap-1 text-[10.5px] text-ink-faint">
                                     帖子类型
-                                    <select
+                                    <NativeSelect
                                         className="h-8 min-w-32 rounded-[4px] border border-line bg-surface px-2 text-[12px] text-ink outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20"
                                         value={topicKind}
                                         onChange={(event) => setTopicKind(event.target.value)}
                                     >
-                                        <option value="">选择类型</option>
+                                        <NativeSelectOption value="">选择类型</NativeSelectOption>
                                         {forum?.kinds.map((kind) => (
-                                            <option key={kind.value} value={kind.value}>
+                                            <NativeSelectOption key={kind.value} value={kind.value}>
                                                 {kind.label}
-                                            </option>
+                                            </NativeSelectOption>
                                         ))}
-                                    </select>
+                                    </NativeSelect>
                                 </label>
                                 <Button
                                     type="button"
@@ -1979,7 +1981,7 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                     <div className="ops-toolbar">
                         <div className="ops-filter-chips" aria-label="文章状态筛选">
                             {ARTICLE_FILTERS.map((filter) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={filter.id}
                                     type="button"
                                     className={articleFilter === filter.id ? 'is-active' : ''}
@@ -1990,7 +1992,7 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                                     }}
                                 >
                                     {filter.label}
-                                </button>
+                                </Button>
                             ))}
                         </div>
                         {articleQuery !== '' ? (
@@ -2055,18 +2057,18 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                                 </label>
                                 <label className="grid gap-1">
                                     <span className="text-[11px] text-ink-faint">正文布局</span>
-                                    <select
+                                    <NativeSelect
                                         className="h-8 min-w-28 rounded-[4px] border border-line bg-surface px-2 text-[12px] text-ink outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20"
                                         value={batchLayout}
                                         onChange={(event) =>
                                             setBatchLayout(event.target.value)
                                         }
                                     >
-                                        <option value="">不修改</option>
-                                        <option value="default">标准</option>
-                                        <option value="wide">宽屏</option>
-                                        <option value="narrow">窄屏</option>
-                                    </select>
+                                        <NativeSelectOption value="">不修改</NativeSelectOption>
+                                        <NativeSelectOption value="default">标准</NativeSelectOption>
+                                        <NativeSelectOption value="wide">宽屏</NativeSelectOption>
+                                        <NativeSelectOption value="narrow">窄屏</NativeSelectOption>
+                                    </NativeSelect>
                                 </label>
                                 <Button
                                     type="button"
@@ -2606,7 +2608,7 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                                     ? '（必填）'
                                     : '（可选）'}
                             </span>
-                            <textarea
+                            <Textarea
                                 className="min-h-[88px] rounded-[4px] border border-line bg-surface px-3 py-2 text-[13px] text-ink outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20"
                                 value={certificationReason}
                                 onChange={(event) =>
@@ -2719,7 +2721,7 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                     <form className="grid gap-3" onSubmit={(event) => void saveBan(event)}>
                         <div className="grid gap-2">
                             <Label htmlFor="operations-ban-type">封禁类型</Label>
-                            <select
+                            <NativeSelect
                                 id="operations-ban-type"
                                 className="h-9 rounded-md border border-line bg-surface px-2 text-sm"
                                 value={banType}
@@ -2731,9 +2733,9 @@ export default function OperationsCenter({ api, enabled, comments }: Props) {
                                     )
                                 }
                             >
-                                <option value="permanent">永久封禁</option>
-                                <option value="temporary">限时封禁</option>
-                            </select>
+                                <NativeSelectOption value="permanent">永久封禁</NativeSelectOption>
+                                <NativeSelectOption value="temporary">限时封禁</NativeSelectOption>
+                            </NativeSelect>
                         </div>
                         {banType === 'temporary' ? (
                             <div className="grid gap-2">

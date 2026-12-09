@@ -317,7 +317,7 @@ function PaymentDialog({
                     <div className="grid gap-2">
                         <p className="text-[11px] font-medium text-ink">选择支付方式</p>
                         {order.balanceEnabled ? (
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 role="radio"
                                 aria-checked={selected === 'balance'}
@@ -356,11 +356,11 @@ function PaymentDialog({
                                         <CheckCircle2 className="size-2.5" strokeWidth={3} />
                                     ) : null}
                                 </span>
-                            </button>
+                            </Button>
                         ) : null}
 
                         {order.pointsEnabled ? (
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 role="radio"
                                 aria-checked={selected === 'points'}
@@ -399,11 +399,11 @@ function PaymentDialog({
                                         <CheckCircle2 className="size-2.5" strokeWidth={3} />
                                     ) : null}
                                 </span>
-                            </button>
+                            </Button>
                         ) : null}
 
                         {order.paymentOptions.map((option, index) => (
-                            <button
+                            <Button variant="ghost" size="sm"
                                 key={option.method + ':' + option.url}
                                 type="button"
                                 role="radio"
@@ -440,7 +440,7 @@ function PaymentDialog({
                                         <CheckCircle2 className="size-2.5" strokeWidth={3} />
                                     ) : null}
                                 </span>
-                            </button>
+                            </Button>
                         ))}
 
                         {!order.balanceEnabled && !order.pointsEnabled && !hasGateway ? (

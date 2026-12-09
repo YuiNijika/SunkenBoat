@@ -9,6 +9,7 @@ import {
     type CarouselApi,
 } from '../ui/carousel';
 import type { CarouselSlide } from '../../types';
+import { Button } from '../ui/button';
 
 interface Props {
     title: string;
@@ -159,7 +160,7 @@ export default function CarouselBlock({
                         <CarouselNext className="right-3 border-0 bg-black/35 text-white hover:bg-black/50 hover:text-white" />
                         <div className="carousel-dots">
                             {slides.map((slide, index) => (
-                                <button
+                                <Button variant="ghost" size="sm"
                                     key={`${slide.title}-${index}`}
                                     type="button"
                                     className={index === current ? 'is-active' : ''}

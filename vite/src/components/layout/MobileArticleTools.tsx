@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ListTree, Minus, Plus, RotateCcw, TextCursorInput, X } from 'lucide-react';
+import { ChevronDown, ListTree, Minus, Plus, RotateCcw, TextCursorInput } from 'lucide-react';
 import type { TocItem } from '../content/Toc';
+import { Button } from '../ui/button';
+import { Sheet, SheetContent, SheetTitle } from '../ui/sheet';
 
 const SCALES = [0.9, 1, 1.1, 1.2, 1.3];
 const STORAGE_KEY = 'ttdf:prose-scale';
@@ -36,7 +38,6 @@ interface Props {
 export default function MobileArticleTools({ toc, tocTitle }: Props) {
     const [open, setOpen] = useState(false);
     const [scale, setScale] = useState(1);
-    const closeRef = useRef<HTMLButtonElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
@@ -56,8 +57,6 @@ export default function MobileArticleTools({ toc, tocTitle }: Props) {
         if (!open) {
             return;
         }
-
-        closeRef.current?.focus();
 
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
@@ -107,7 +106,7 @@ export default function MobileArticleTools({ toc, tocTitle }: Props) {
         <>
             <div className="mobile-reading-tools" role="toolbar" aria-label="阅读工具">
                 {toc.length > 0 ? (
-                    <button
+                    <Button variant="ghost" size="sm"
                         ref={triggerRef}
                         type="button"
                         className="mobile-reading-tool"
@@ -117,12 +116,12 @@ export default function MobileArticleTools({ toc, tocTitle }: Props) {
                     >
                         <ListTree aria-hidden="true" />
                         <span>目录</span>
-                    </button>
+                    </Button>
                 ) : null}
 
                 <div className="mobile-reading-scale" role="group" aria-label="正文字号">
                     <TextCursorInput aria-hidden="true" className="mobile-reading-scale-icon" />
-                    <button
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className="mobile-reading-tool mobile-reading-tool-icon"
                         onClick={() => step(-1)}
@@ -130,8 +129,8 @@ export default function MobileArticleTools({ toc, tocTitle }: Props) {
                         aria-label="减小正文字号"
                     >
                         <Minus aria-hidden="true" />
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className="mobile-reading-tool mobile-reading-tool-icon"
                         onClick={() => updateScale(1)}
@@ -139,8 +138,8 @@ export default function MobileArticleTools({ toc, tocTitle }: Props) {
                         title="恢复默认"
                     >
                         <RotateCcw aria-hidden="true" />
-                    </button>
-                    <button
+                    </Button>
+                    <Button variant="ghost" size="sm"
                         type="button"
                         className="mobile-reading-tool mobile-reading-tool-icon"
                         onClick={() => step(1)}
@@ -148,10 +147,10 @@ export default function MobileArticleTools({ toc, tocTitle }: Props) {
                         aria-label="增大正文字号"
                     >
                         <Plus aria-hidden="true" />
-                    </button>
+                    </Button>
                 </div>
 
-                <button
+                <Button variant="ghost" size="sm"
                     type="button"
                     className="mobile-reading-tool"
                     onClick={backToTop}
@@ -159,42 +158,25 @@ export default function MobileArticleTools({ toc, tocTitle }: Props) {
                 >
                     <ChevronDown aria-hidden="true" className="mobile-reading-top-icon" />
                     <span>顶部</span>
-                </button>
+                </Button>
             </div>
 
-            {open ? (
-                <div className="mobile-toc-layer" role="presentation" onClick={() => setOpen(false)}>
-                    <div
-                        className="mobile-toc-sheet"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label={tocTitle || '文章目录'}
-                        onClick={(event) => event.stopPropagation()}
-                    >
-                        <div className="mobile-toc-head">
-                            <h2>{tocTitle || '文章目录'}</h2>
-                            <button
-                                ref={closeRef}
-                                type="button"
-                                className="mobile-toc-close"
-                                onClick={() => setOpen(false)}
-                                aria-label="关闭目录"
-                            >
-                                <X aria-hidden="true" />
-                            </button>
-                        </div>
-                        <ul className="mobile-toc-list">
-                            {toc.map((item) => (
-                                <li key={item.id} data-level={item.level}>
-                                    <button type="button" onClick={() => goTo(item.id)}>
-                                        {item.label}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-            ) : null}
+            <Sheet open={open} onOpenChange={setOpen}>
+                <SheetContent side="bottom" className="mobile-toc-sheet">
+                    <SheetTitle className="mobile-toc-head">
+                        <span>{tocTitle || '文章目录'}</span>
+                    </SheetTitle>
+                    <ul className="mobile-toc-list">
+                        {toc.map((item) => (
+                            <li key={item.id} data-level={item.level}>
+                                <Button variant="ghost" size="sm" type="button" onClick={() => goTo(item.id)}>
+                                    {item.label}
+                                </Button>
+                            </li>
+                        ))}
+                    </ul>
+                </SheetContent>
+            </Sheet>
         </>
     );
 }

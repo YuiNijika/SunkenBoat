@@ -101,7 +101,7 @@ export function CommentSection({
                             role="group"
                             aria-label="评论排序"
                         >
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className={
                                     sortOrder === 'latest'
@@ -112,8 +112,8 @@ export function CommentSection({
                                 onClick={() => onSortChange('latest')}
                             >
                                 最新
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className={
                                     sortOrder === 'oldest'
@@ -124,7 +124,7 @@ export function CommentSection({
                                 onClick={() => onSortChange('oldest')}
                             >
                                 最早
-                            </button>
+                            </Button>
                         </div>
                     ) : null}
                 </div>
@@ -214,9 +214,9 @@ export function CommentComposer({
                             <span>
                                 正在回复 <strong>@{replyTo.label}</strong>
                             </span>
-                            <button type="button" onClick={replyTo.onCancel}>
+                            <Button variant="ghost" size="sm" type="button" onClick={replyTo.onCancel}>
                                 取消
-                            </button>
+                            </Button>
                         </div>
                     ) : null}
 
@@ -389,7 +389,7 @@ export function CommentEntry({
                         />
                     </div>
                     {onReply ? (
-                        <button
+                        <Button variant="ghost" size="sm"
                             type="button"
                             className="comment-reply-action"
                             onClick={onReply}
@@ -397,7 +397,7 @@ export function CommentEntry({
                             aria-label={replyLabel}
                         >
                             <MessageCircle strokeWidth={1.8} />
-                        </button>
+                        </Button>
                     ) : null}
                 </div>
                 {hasChildren ? children : null}
@@ -443,14 +443,14 @@ export function CommentEntry({
 
                     {onReply ? (
                         <div className="comment-actions">
-                            <button
+                            <Button variant="ghost" size="sm"
                                 type="button"
                                 className="comment-action"
                                 onClick={onReply}
                             >
                                 <MessageCircle strokeWidth={1.8} />
                                 <span>{replyLabel}</span>
-                            </button>
+                            </Button>
                         </div>
                     ) : null}
 

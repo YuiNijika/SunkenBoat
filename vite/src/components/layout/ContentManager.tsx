@@ -62,6 +62,7 @@ import type {
     UserProfile,
 } from '../../types';
 import TabsNav from './TabsNav';
+import { NativeSelect, NativeSelectOption } from '../ui/native-select';
 
 interface Props {
     api: UserApiEndpoints;
@@ -800,7 +801,7 @@ export default function ContentManager({ api, profile }: Props) {
                         ) : (
                             <div className="content-dashboard-list">
                                 {recentArticles.map((item) => (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         key={item.cid}
                                         type="button"
                                         className="content-dashboard-row"
@@ -813,7 +814,7 @@ export default function ContentManager({ api, profile }: Props) {
                                             </small>
                                         </span>
                                         <Pencil aria-hidden="true" />
-                                    </button>
+                                    </Button>
                                 ))}
                             </div>
                         )}
@@ -890,7 +891,7 @@ export default function ContentManager({ api, profile }: Props) {
                     placeholder="搜索标题、分类、标签或状态"
                     aria-label="搜索文章"
                 />
-                <select
+                <NativeSelect
                     className="h-8 min-w-32 rounded-[4px] border border-line bg-surface px-2 text-[12px] text-ink outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20"
                     value={articleFilter}
                     onChange={(event) =>
@@ -898,10 +899,10 @@ export default function ContentManager({ api, profile }: Props) {
                     }
                     aria-label="筛选文章状态"
                 >
-                    <option value="all">全部状态（{articleView.counts.all}）</option>
-                    <option value="publish">已发布（{articleView.counts.publish}）</option>
-                    <option value="draft">草稿（{articleView.counts.draft}）</option>
-                </select>
+                    <NativeSelectOption value="all">全部状态（{articleView.counts.all}）</NativeSelectOption>
+                    <NativeSelectOption value="publish">已发布（{articleView.counts.publish}）</NativeSelectOption>
+                    <NativeSelectOption value="draft">草稿（{articleView.counts.draft}）</NativeSelectOption>
+                </NativeSelect>
                 <span className="text-[10.5px] text-ink-faint">
                     {articleView.filtered.length} / {articleView.source.length} 条
                 </span>
@@ -938,20 +939,20 @@ export default function ContentManager({ api, profile }: Props) {
                     placeholder={`搜索标题、作者、${forumLabel}或话题`}
                     aria-label={`搜索${forumLabel}帖子`}
                 />
-                <select
+                <NativeSelect
                     className="h-8 min-w-32 rounded-[4px] border border-line bg-surface px-2 text-[12px] text-ink outline-none transition-[border-color,box-shadow] focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/20"
                     value={topicFilter}
                     onChange={(event) => setTopicFilter(event.target.value as TopicFilter)}
                     aria-label="筛选帖子状态"
                 >
-                    <option value="all">全部状态（{topicView.counts.all}）</option>
-                    <option value="waiting">待审核（{topicView.counts.waiting}）</option>
-                    <option value="publish">已发布（{topicView.counts.publish}）</option>
-                    <option value="rejected">已驳回（{topicView.counts.rejected}）</option>
-                    <option value="deleted">回收站（{topicView.counts.deleted}）</option>
-                    <option value="pinned">已置顶（{topicView.counts.pinned}）</option>
-                    <option value="featured">精华（{topicView.counts.featured}）</option>
-                </select>
+                    <NativeSelectOption value="all">全部状态（{topicView.counts.all}）</NativeSelectOption>
+                    <NativeSelectOption value="waiting">待审核（{topicView.counts.waiting}）</NativeSelectOption>
+                    <NativeSelectOption value="publish">已发布（{topicView.counts.publish}）</NativeSelectOption>
+                    <NativeSelectOption value="rejected">已驳回（{topicView.counts.rejected}）</NativeSelectOption>
+                    <NativeSelectOption value="deleted">回收站（{topicView.counts.deleted}）</NativeSelectOption>
+                    <NativeSelectOption value="pinned">已置顶（{topicView.counts.pinned}）</NativeSelectOption>
+                    <NativeSelectOption value="featured">精华（{topicView.counts.featured}）</NativeSelectOption>
+                </NativeSelect>
                 <span className="text-[10.5px] text-ink-faint">
                     {topicView.filtered.length} / {topicView.source.length} 条
                 </span>
